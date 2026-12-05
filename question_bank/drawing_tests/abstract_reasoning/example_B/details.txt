@@ -1,0 +1,3 @@
+Abstract Reasoning Example B
+Problem: Vertical line addition series
+Correct Answer: K

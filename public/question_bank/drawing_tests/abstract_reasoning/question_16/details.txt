@@ -1,0 +1,4 @@
+Abstract Reasoning Question 16
+Question Drawing: question.png (4 problem figures in sequence)
+Answer Options: ans_F.png, ans_G.png, ans_H.png, ans_J.png, ans_K.png
+Correct Answer: K

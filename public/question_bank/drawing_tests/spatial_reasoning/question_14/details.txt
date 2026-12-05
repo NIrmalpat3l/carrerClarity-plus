@@ -1,0 +1,4 @@
+Spatial Reasoning Question 14
+Question Drawing: question.png (Unfolded 2D pattern)
+Answer Options: ans_F.png, ans_G.png, ans_H.png, ans_J.png
+Correct Answer: J

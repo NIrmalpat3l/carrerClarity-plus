@@ -1,0 +1,22 @@
+# dependencies & build output
+node_modules/
+dist/
+
+# python
+__pycache__/
+*.pyc
+
+# scratch / intermediate extraction output
+scratch/
+extracted_images/
+
+# raw third-party test manuals (copyrighted source material, 23 MB) - kept local only
+docs/
+
+# env & editor
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+*.log

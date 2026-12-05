@@ -1,0 +1,3 @@
+Mechanical Reasoning Question 15
+Drawing: question.png
+Correct Answer: A

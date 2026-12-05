@@ -1,0 +1,3 @@
+Mechanical Reasoning Question 06
+Drawing: question.png
+Correct Answer: C

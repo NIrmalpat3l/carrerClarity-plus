@@ -1,0 +1,3 @@
+Mechanical Reasoning Example B
+Prompt: Which weighs more? (If equal, mark C.)
+Correct Answer: C
