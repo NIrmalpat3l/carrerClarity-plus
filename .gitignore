@@ -27,3 +27,9 @@ Thumbs.db
 next-env.d.ts
 src/generated/
 *.tsbuildinfo
+
+.vercel
+.env*
+
+# supabase cli cache
+supabase/.temp/

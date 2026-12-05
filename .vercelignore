@@ -1,0 +1,12 @@
+# Never upload secrets or the copyrighted source manuals
+.env
+.env.*
+!.env.example
+docs/
+scratch/
+extracted_images/
+.claude/
+node_modules/
+.next/
+src/generated/
+*.tmp.*
