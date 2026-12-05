@@ -11,5 +11,5 @@ export default defineConfig({
       'server-only': path.join(root, 'src/test/server-only-stub.ts'),
     },
   },
-  test: { include: ['src/**/*.test.ts'] },
+  test: { include: ['src/**/*.test.ts', 'src/**/*.test.tsx'] },
 });

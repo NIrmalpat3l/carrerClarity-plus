@@ -7,12 +7,15 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from
 import type { InstrumentFamily } from '@/instruments/catalog';
 import type { PublicItem } from '@/instruments/types';
 import { Button, buttonClass, cx } from '@/components/ui';
+import { MathText } from '@/components/math-text';
 import { submitTestAction } from '../actions';
 
 type Answers = Record<string, string>;
 type SaveState = 'idle' | 'saving' | 'saved' | 'offline';
 
 const AUTOSAVE_DELAY_MS = 1200;
+// Long enough to see the choice register, short enough not to feel like waiting.
+const AUTO_ADVANCE_MS = 90;
 
 export function Runner({
   attemptId,
@@ -49,6 +52,15 @@ export function Runner({
   const autoAdvance = family !== 'aptitude';
 
   const item = items[index];
+
+  // Fetch this and the next two questions' figures in the background so they appear instantly.
+  useEffect(() => {
+    for (const next of items.slice(index, index + 3)) {
+      for (const src of [next.image, ...next.options.map((o) => o.image)]) {
+        if (src) new window.Image().src = src;
+      }
+    }
+  }, [index, items]);
   const answeredCount = useMemo(() => items.filter((it) => answers[String(it.id)]).length, [answers, items]);
   const unanswered = items.length - answeredCount;
 
@@ -134,7 +146,7 @@ export function Runner({
       if (!item) return;
       dirty.current = true;
       setAnswers((prev) => ({ ...prev, [String(item.id)]: key }));
-      if (autoAdvance && index < items.length - 1) setTimeout(() => setIndex((i) => Math.min(i + 1, items.length - 1)), 220);
+      if (autoAdvance && index < items.length - 1) setTimeout(() => setIndex((i) => Math.min(i + 1, items.length - 1)), AUTO_ADVANCE_MS);
     },
     [autoAdvance, index, item, items.length],
   );
@@ -287,10 +299,10 @@ function Question({
     family === 'interest' ? 'Which would you rather do?' : family === 'personality' ? 'Which is more like you?' : null;
 
   return (
-    <fieldset key={item.id} className="animate-[fadein_.2s_ease-out]">
+    <fieldset key={item.id} className="animate-[fadein_.12s_ease-out]">
       <legend className="mb-6 w-full">
         {heading && <span className="block text-sm font-medium text-muted">{heading}</span>}
-        {item.prompt && <span className="mt-1 block text-xl font-semibold leading-snug tracking-tight sm:text-2xl">{item.prompt}</span>}
+        {item.prompt && <span className="mt-1 block text-xl font-semibold leading-snug tracking-tight sm:text-2xl"><MathText text={item.prompt} /></span>}
         {item.detail && <span className="mt-1.5 block text-[15px] text-muted">{item.detail}</span>}
       </legend>
 
@@ -325,7 +337,7 @@ function Question({
               {o.image ? (
                 <Image src={o.image} alt={`Option ${o.key}`} width={160} height={160} className="h-auto max-h-28 w-auto object-contain" unoptimized />
               ) : (
-                <span className="self-center text-[15px] leading-relaxed sm:text-base">{o.text}</span>
+                <span className="self-center text-[15px] leading-relaxed sm:text-base"><MathText text={o.text ?? ''} /></span>
               )}
             </label>
           );

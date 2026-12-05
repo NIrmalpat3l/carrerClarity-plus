@@ -64,7 +64,7 @@ prisma/schema.prisma    User, Session, Invite, Room, Participant, Attempt
 - **Time limits are enforced on the server.** A timed attempt is refused after its deadline plus 30 s of grace, and is automatically scored from its saved answers.
 - **Students are identified by roll number within a room.** Rejoining with the same name and roll number resumes, and signs out the old device. A different name with a taken roll number is refused.
 - **Counsellors see only their own rooms.** Admins see all rooms. Every room action re-checks ownership.
-- Sessions and invite tokens are stored as SHA-256 hashes. Passwords use bcrypt. Login, join and invite acceptance are rate-limited (in memory: use Redis if you run more than one instance).
+- Sessions and invite tokens are stored as SHA-256 hashes. Passwords use bcrypt. Login, join and invite acceptance are rate-limited in Postgres, so the limits hold across serverless instances.
 
 ## Scoring: known limits
 
@@ -76,6 +76,12 @@ See [src/instruments/SCORING-SOURCES.md](src/instruments/SCORING-SOURCES.md). In
 - **Work Values:** lists the values rated "always important". The instrument has no numeric scoring.
 
 Bump `SCORING_VERSION` in `scoring.ts` whenever keys or rules change. Every stored result records the version that produced it.
+
+## Deployment
+
+Production runs on Vercel (region `bom1`) with Supabase Postgres in Mumbai. Production secrets live in `.env.supabase` (git-ignored). Don't name it `.env.production.local`: `next start` loads that file, and a local server would then talk to the production database.
+
+To migrate production, run `npx prisma migrate deploy` with `DATABASE_URL` set to the `MIGRATE_URL` value from `.env.supabase` (the session pooler, port 5432). Then deploy with `npx vercel deploy --prod`.
 
 ## Not in the repo
 
