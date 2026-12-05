@@ -1,3 +1,0 @@
-Mechanical Reasoning Example A
-Prompt: Which ball will fly higher when the bat hits it? (If no difference, mark C.)
-Correct Answer: A

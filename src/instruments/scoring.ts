@@ -1,0 +1,151 @@
+import 'server-only';
+import bands from './content/aptitude-bands.json';
+import { getMeta, type AptitudeSubtest, type InstrumentId } from './catalog';
+import { aptitudeItems, interestContent, personalityContent, valuesContent } from './content';
+import type {
+  Answers,
+  AptitudeResult,
+  InstrumentResult,
+  InterestResult,
+  PersonalityResult,
+  ScoredAttempt,
+  ValuesResult,
+} from './types';
+
+/**
+ * Bump when scoring logic or keys change, so stored results can be traced
+ * back to the rules that produced them.
+ */
+export const SCORING_VERSION = '2026.12.1';
+
+export function scoreInterest(answers: Answers): InterestResult {
+  const { factors, items } = interestContent;
+  const counts = new Map(factors.map((f) => [f.symbol, 0]));
+  const max = new Map(factors.map((f) => [f.symbol, 0]));
+  let answered = 0;
+
+  for (const item of items) {
+    for (const o of item.options) max.set(o.factor, (max.get(o.factor) ?? 0) + 1);
+    const chosen = item.options.find((o) => o.key === answers[String(item.id)]);
+    if (!chosen) continue;
+    answered++;
+    counts.set(chosen.factor, (counts.get(chosen.factor) ?? 0) + 1);
+  }
+
+  return {
+    kind: 'interest',
+    answered,
+    total: items.length,
+    factors: factors
+      .map((f) => ({ symbol: f.symbol, name: f.name, title: f.title, score: counts.get(f.symbol) ?? 0, max: max.get(f.symbol) ?? 0 }))
+      .sort((a, b) => b.score - a.score),
+  };
+}
+
+export function scorePersonality(answers: Answers): PersonalityResult {
+  const { scales, items, consistencyPairs } = personalityContent;
+  const counts = new Map(scales.map((s) => [s.symbol, 0]));
+  const max = new Map(scales.map((s) => [s.symbol, 0]));
+  let answered = 0;
+
+  for (const item of items) {
+    const given = answers[String(item.id)];
+    if (given) answered++;
+    // Repeated items only feed the consistency check, never the need scores.
+    if (!item.scored) continue;
+    for (const o of item.options) max.set(o.scale, (max.get(o.scale) ?? 0) + 1);
+    const chosen = item.options.find((o) => o.key === given);
+    if (chosen) counts.set(chosen.scale, (counts.get(chosen.scale) ?? 0) + 1);
+  }
+
+  let matched = 0;
+  let compared = 0;
+  for (const [a, b] of consistencyPairs) {
+    const x = answers[String(a)];
+    const y = answers[String(b)];
+    if (!x || !y) continue;
+    compared++;
+    if (x === y) matched++;
+  }
+
+  return {
+    kind: 'personality',
+    answered,
+    total: items.length,
+    scales: scales
+      .map((s) => ({ symbol: s.symbol, name: s.name, description: s.description, score: counts.get(s.symbol) ?? 0, max: max.get(s.symbol) ?? 0 }))
+      .sort((a, b) => b.score - a.score),
+    consistency: { matched, compared },
+  };
+}
+
+export function scoreValues(answers: Answers): ValuesResult {
+  const sections = new Map<number, ValuesResult['sections'][number]>();
+  let answered = 0;
+  for (const item of valuesContent.items) {
+    let section = sections.get(item.section);
+    if (!section) {
+      section = { section: item.section, title: item.sectionTitle, always: [], sometimes: 0, not: 0 };
+      sections.set(item.section, section);
+    }
+    const rating = answers[String(item.id)];
+    if (!rating) continue;
+    answered++;
+    if (rating === 'ALWAYS') section.always.push({ id: item.id, name: item.name, definition: item.definition });
+    else if (rating === 'SOMETIMES') section.sometimes++;
+    else if (rating === 'NOT') section.not++;
+  }
+  return {
+    kind: 'values',
+    answered,
+    total: valuesContent.items.length,
+    sections: [...sections.values()].sort((a, b) => a.section - b.section),
+  };
+}
+
+export function aptitudeLevel(subtest: AptitudeSubtest, correct: number): string {
+  const band = bands.subtests[subtest].bands.find((b) => correct >= b.rawMin && correct <= b.rawMax);
+  return band?.level ?? 'Unrated';
+}
+
+export function scoreAptitude(subtest: AptitudeSubtest, answers: Answers): AptitudeResult {
+  const items = aptitudeItems(subtest);
+  let correct = 0;
+  let answered = 0;
+  const breakdown = items.map((item) => {
+    const given = answers[String(item.id)] ?? null;
+    if (given) answered++;
+    const isCorrect = given === item.answer;
+    if (isCorrect) correct++;
+    return { id: item.id, given, correct: item.answer, isCorrect };
+  });
+  return {
+    kind: 'aptitude',
+    subtest,
+    answered,
+    total: items.length,
+    correct,
+    level: aptitudeLevel(subtest, correct),
+    items: breakdown,
+  };
+}
+
+export function scoreAttempt(instrument: InstrumentId, answers: Answers): ScoredAttempt {
+  const meta = getMeta(instrument);
+  let result: InstrumentResult;
+  switch (meta.family) {
+    case 'interest':
+      result = scoreInterest(answers);
+      break;
+    case 'personality':
+      result = scorePersonality(answers);
+      break;
+    case 'values':
+      result = scoreValues(answers);
+      break;
+    case 'aptitude':
+      result = scoreAptitude(meta.subtest!, answers);
+      break;
+  }
+  return { instrument, result, scoringVersion: SCORING_VERSION };
+}

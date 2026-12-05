@@ -1,0 +1,118 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  COUNSELLOR
+}
+
+/// Counsellors and admins. Students never get a User row.
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         Role      @default(COUNSELLOR)
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  sessions     Session[]
+  rooms        Room[]
+  invitesSent  Invite[]
+}
+
+/// Counsellor login session. `id` is the SHA-256 of the cookie token, so a DB leak can't be replayed.
+model Session {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+/// Admin-issued, single-use invitation for a counsellor account.
+model Invite {
+  id          String    @id @default(cuid())
+  email       String
+  role        Role      @default(COUNSELLOR)
+  tokenHash   String    @unique
+  invitedById String
+  invitedBy   User      @relation(fields: [invitedById], references: [id], onDelete: Cascade)
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+enum RoomStatus {
+  OPEN
+  CLOSED
+}
+
+/// A test room. Students join with `code`.
+model Room {
+  id                    String        @id @default(cuid())
+  code                  String        @unique
+  name                  String
+  className             String?
+  counsellorId          String
+  counsellor            User          @relation(fields: [counsellorId], references: [id], onDelete: Cascade)
+  /// Instrument ids from src/instruments/catalog.ts, in the order students see them.
+  instruments           String[]
+  status                RoomStatus    @default(OPEN)
+  capacity              Int?
+  closesAt              DateTime?
+  showResultsToStudents Boolean       @default(false)
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  participants          Participant[]
+
+  @@index([counsellorId])
+}
+
+/// A student inside one room. Identified by roll number; holds a device session.
+model Participant {
+  id          String    @id @default(cuid())
+  roomId      String
+  room        Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  name        String
+  rollNo      String
+  className   String?
+  sessionHash String?   @unique
+  joinedAt    DateTime  @default(now())
+  lastSeenAt  DateTime  @default(now())
+  attempts    Attempt[]
+
+  @@unique([roomId, rollNo])
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+}
+
+/// One student's run through one instrument.
+model Attempt {
+  id             String        @id @default(cuid())
+  participantId  String
+  participant    Participant   @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  instrument     String
+  status         AttemptStatus @default(IN_PROGRESS)
+  /// { [itemId]: answer }
+  answers        Json          @default("{}")
+  startedAt      DateTime      @default(now())
+  /// Null for untimed instruments.
+  deadlineAt     DateTime?
+  submittedAt    DateTime?
+  /// Set by the server on submit; never computed in the browser.
+  result         Json?
+  scoringVersion String?
+
+  @@unique([participantId, instrument])
+}

@@ -1,0 +1,159 @@
+{
+  "source": "docs/aptitude/Scoring table.docx",
+  "assumptions": [
+    "raw 0 assigned to Low",
+    "overlapping boundaries resolved to the lower band (e.g. 18 = Above Average)"
+  ],
+  "subtests": {
+    "verbal": {
+      "itemCount": 20,
+      "bands": [
+        {
+          "rawMin": 0,
+          "rawMax": 2,
+          "level": "Low"
+        },
+        {
+          "rawMin": 3,
+          "rawMax": 6,
+          "level": "Below Average"
+        },
+        {
+          "rawMin": 7,
+          "rawMax": 14,
+          "level": "Average"
+        },
+        {
+          "rawMin": 15,
+          "rawMax": 18,
+          "level": "Above Average"
+        },
+        {
+          "rawMin": 19,
+          "rawMax": 20,
+          "level": "High"
+        }
+      ]
+    },
+    "numerical": {
+      "itemCount": 20,
+      "bands": [
+        {
+          "rawMin": 0,
+          "rawMax": 2,
+          "level": "Low"
+        },
+        {
+          "rawMin": 3,
+          "rawMax": 6,
+          "level": "Below Average"
+        },
+        {
+          "rawMin": 7,
+          "rawMax": 14,
+          "level": "Average"
+        },
+        {
+          "rawMin": 15,
+          "rawMax": 18,
+          "level": "Above Average"
+        },
+        {
+          "rawMin": 19,
+          "rawMax": 20,
+          "level": "High"
+        }
+      ]
+    },
+    "abstract": {
+      "itemCount": 20,
+      "bands": [
+        {
+          "rawMin": 0,
+          "rawMax": 2,
+          "level": "Low"
+        },
+        {
+          "rawMin": 3,
+          "rawMax": 6,
+          "level": "Below Average"
+        },
+        {
+          "rawMin": 7,
+          "rawMax": 14,
+          "level": "Average"
+        },
+        {
+          "rawMin": 15,
+          "rawMax": 18,
+          "level": "Above Average"
+        },
+        {
+          "rawMin": 19,
+          "rawMax": 20,
+          "level": "High"
+        }
+      ]
+    },
+    "mechanical": {
+      "itemCount": 30,
+      "bands": [
+        {
+          "rawMin": 0,
+          "rawMax": 3,
+          "level": "Low"
+        },
+        {
+          "rawMin": 4,
+          "rawMax": 8,
+          "level": "Below Average"
+        },
+        {
+          "rawMin": 9,
+          "rawMax": 21,
+          "level": "Average"
+        },
+        {
+          "rawMin": 22,
+          "rawMax": 26,
+          "level": "Above Average"
+        },
+        {
+          "rawMin": 27,
+          "rawMax": 30,
+          "level": "High"
+        }
+      ]
+    },
+    "spatial": {
+      "itemCount": 25,
+      "bands": [
+        {
+          "rawMin": 0,
+          "rawMax": 2,
+          "level": "Low"
+        },
+        {
+          "rawMin": 3,
+          "rawMax": 6,
+          "level": "Below Average"
+        },
+        {
+          "rawMin": 7,
+          "rawMax": 19,
+          "level": "Average"
+        },
+        {
+          "rawMin": 20,
+          "rawMax": 23,
+          "level": "Above Average"
+        },
+        {
+          "rawMin": 24,
+          "rawMax": 25,
+          "level": "High"
+        }
+      ]
+    }
+  }
+}

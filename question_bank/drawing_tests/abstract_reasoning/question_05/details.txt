@@ -1,4 +1,0 @@
-Abstract Reasoning Question 05
-Question Drawing: question.png (4 problem figures in sequence)
-Answer Options: ans_A.png, ans_B.png, ans_C.png, ans_D.png, ans_E.png
-Correct Answer: C

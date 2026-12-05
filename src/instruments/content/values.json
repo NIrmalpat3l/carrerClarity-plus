@@ -1,0 +1,284 @@
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "Achievement",
+      "definition": "Being able to meet your goals.",
+      "section": 1,
+      "sectionTitle": "Core Life Values"
+    },
+    {
+      "id": 2,
+      "name": "Balance",
+      "definition": "Time for family, work and play.",
+      "section": 1,
+      "sectionTitle": "Core Life Values"
+    },
+    {
+      "id": 3,
+      "name": "Independence",
+      "definition": "Control of your own destiny.",
+      "section": 1,
+      "sectionTitle": "Core Life Values"
+    },
+    {
+      "id": 4,
+      "name": "Influence",
+      "definition": "Able to have an impact on others.",
+      "section": 1,
+      "sectionTitle": "Core Life Values"
+    },
+    {
+      "id": 5,
+      "name": "Integrity",
+      "definition": "Stand up for your beliefs.",
+      "section": 1,
+      "sectionTitle": "Core Life Values"
+    },
+    {
+      "id": 6,
+      "name": "Honesty",
+      "definition": "Telling the truth and knowing that others are telling the truth.",
+      "section": 1,
+      "sectionTitle": "Core Life Values"
+    },
+    {
+      "id": 7,
+      "name": "Power",
+      "definition": "Control over others.",
+      "section": 1,
+      "sectionTitle": "Core Life Values"
+    },
+    {
+      "id": 8,
+      "name": "Respect",
+      "definition": "Care and trust of self and others.",
+      "section": 1,
+      "sectionTitle": "Core Life Values"
+    },
+    {
+      "id": 9,
+      "name": "Spirituality",
+      "definition": "Believing in your core beliefs.",
+      "section": 1,
+      "sectionTitle": "Core Life Values"
+    },
+    {
+      "id": 10,
+      "name": "Status",
+      "definition": "Having influence and power over others.",
+      "section": 1,
+      "sectionTitle": "Core Life Values"
+    },
+    {
+      "id": 11,
+      "name": "Fast Paced",
+      "definition": "Work that has many things happening at one time.",
+      "section": 2,
+      "sectionTitle": "Work Environments"
+    },
+    {
+      "id": 12,
+      "name": "Flexible",
+      "definition": "Work that is not set to a specific time schedule.",
+      "section": 2,
+      "sectionTitle": "Work Environments"
+    },
+    {
+      "id": 13,
+      "name": "High Earnings",
+      "definition": "Work that has the potential to make a lot of money.",
+      "section": 2,
+      "sectionTitle": "Work Environments"
+    },
+    {
+      "id": 14,
+      "name": "Learning",
+      "definition": "Work that is intellectually challenging to you.",
+      "section": 2,
+      "sectionTitle": "Work Environments"
+    },
+    {
+      "id": 15,
+      "name": "Location",
+      "definition": "Work that is in a convenient place and an easy commute.",
+      "section": 2,
+      "sectionTitle": "Work Environments"
+    },
+    {
+      "id": 16,
+      "name": "Predictable",
+      "definition": "Work where you know what is going to happen day after day.",
+      "section": 2,
+      "sectionTitle": "Work Environments"
+    },
+    {
+      "id": 17,
+      "name": "Quiet",
+      "definition": "Work where there are few disruptions throughout the day.",
+      "section": 2,
+      "sectionTitle": "Work Environments"
+    },
+    {
+      "id": 18,
+      "name": "Relaxed",
+      "definition": "Work where there are few pressures to get things done.",
+      "section": 2,
+      "sectionTitle": "Work Environments"
+    },
+    {
+      "id": 19,
+      "name": "Structured",
+      "definition": "Work where it is organized and has a specific set time.",
+      "section": 2,
+      "sectionTitle": "Work Environments"
+    },
+    {
+      "id": 20,
+      "name": "Time Freedom",
+      "definition": "Work where you set your own schedule and plan how and when you do your work.",
+      "section": 2,
+      "sectionTitle": "Work Environments"
+    },
+    {
+      "id": 21,
+      "name": "Competition",
+      "definition": "Work where you compete with others.",
+      "section": 3,
+      "sectionTitle": "Work Interactions"
+    },
+    {
+      "id": 22,
+      "name": "Diversity",
+      "definition": "Work where there are people with different ethnic backgrounds.",
+      "section": 3,
+      "sectionTitle": "Work Interactions"
+    },
+    {
+      "id": 23,
+      "name": "Friendships",
+      "definition": "Work where you socialize with your co-workers.",
+      "section": 3,
+      "sectionTitle": "Work Interactions"
+    },
+    {
+      "id": 24,
+      "name": "Leadership",
+      "definition": "Work where there are good leaders managing the organization.",
+      "section": 3,
+      "sectionTitle": "Work Interactions"
+    },
+    {
+      "id": 25,
+      "name": "Management",
+      "definition": "Work where there is strong management.",
+      "section": 3,
+      "sectionTitle": "Work Interactions"
+    },
+    {
+      "id": 26,
+      "name": "Open Communication",
+      "definition": "Work where information is not held back from employees.",
+      "section": 3,
+      "sectionTitle": "Work Interactions"
+    },
+    {
+      "id": 27,
+      "name": "Recognition",
+      "definition": "Work where you are acknowledged for your work and contribution.",
+      "section": 3,
+      "sectionTitle": "Work Interactions"
+    },
+    {
+      "id": 28,
+      "name": "Support",
+      "definition": "Work where you help and support each other.",
+      "section": 3,
+      "sectionTitle": "Work Interactions"
+    },
+    {
+      "id": 29,
+      "name": "Teamwork",
+      "definition": "Work where working together is important.",
+      "section": 3,
+      "sectionTitle": "Work Interactions"
+    },
+    {
+      "id": 30,
+      "name": "Trust",
+      "definition": "Work where you can count on each other.",
+      "section": 3,
+      "sectionTitle": "Work Interactions"
+    },
+    {
+      "id": 31,
+      "name": "Analytical",
+      "definition": "Work that requires interpretation of data and information.",
+      "section": 4,
+      "sectionTitle": "Work Activities"
+    },
+    {
+      "id": 32,
+      "name": "Challenging",
+      "definition": "Work that is mentally or physically challenging.",
+      "section": 4,
+      "sectionTitle": "Work Activities"
+    },
+    {
+      "id": 33,
+      "name": "Creative",
+      "definition": "Work that uses imagination and creative talents to produce results.",
+      "section": 4,
+      "sectionTitle": "Work Activities"
+    },
+    {
+      "id": 34,
+      "name": "Helping",
+      "definition": "Work that is helping people.",
+      "section": 4,
+      "sectionTitle": "Work Activities"
+    },
+    {
+      "id": 35,
+      "name": "Leading Edge",
+      "definition": "Work on new and innovative products or projects.",
+      "section": 4,
+      "sectionTitle": "Work Activities"
+    },
+    {
+      "id": 36,
+      "name": "Physical",
+      "definition": "Work that has a lot of physical activity.",
+      "section": 4,
+      "sectionTitle": "Work Activities"
+    },
+    {
+      "id": 37,
+      "name": "Public Contact",
+      "definition": "Work that has daily interaction with the public.",
+      "section": 4,
+      "sectionTitle": "Work Activities"
+    },
+    {
+      "id": 38,
+      "name": "Research",
+      "definition": "Work that searches for new information.",
+      "section": 4,
+      "sectionTitle": "Work Activities"
+    },
+    {
+      "id": 39,
+      "name": "Risk Taking",
+      "definition": "Work that may be dangerous or risky.",
+      "section": 4,
+      "sectionTitle": "Work Activities"
+    },
+    {
+      "id": 40,
+      "name": "Variety",
+      "definition": "Work where many different tasks are done during the day.",
+      "section": 4,
+      "sectionTitle": "Work Activities"
+    }
+  ]
+}

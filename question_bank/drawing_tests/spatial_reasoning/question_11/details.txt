@@ -1,4 +1,0 @@
-Spatial Reasoning Question 11
-Question Drawing: question.png (Unfolded 2D pattern)
-Answer Options: ans_A.png, ans_B.png, ans_C.png, ans_D.png
-Correct Answer: A

@@ -16,7 +16,14 @@ docs/
 # env & editor
 .env
 .env.*
+!.env.example
 .DS_Store
 Thumbs.db
 .vscode/
 *.log
+
+# next / prisma
+.next/
+next-env.d.ts
+src/generated/
+*.tsbuildinfo

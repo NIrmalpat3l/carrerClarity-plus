@@ -1,3 +1,0 @@
-Abstract Reasoning Example A
-Problem: Clockwise rotating arrow series (90 degrees)
-Correct Answer: B

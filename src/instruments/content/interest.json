@@ -1,0 +1,2678 @@
+{
+  "factors": [
+    {
+      "symbol": "A",
+      "name": "Mechanical",
+      "title": "Mechanical & Practical Engineering",
+      "description": "Strong interest in operating, assembling, maintaining, and repairing machinery, tools, electrical devices, and technical hardware.",
+      "attributes": "Hands-on dexterity, mechanical troubleshooting, practical spatial aptitude, system diagnostics.",
+      "careers": [
+        "Mechanical Engineer",
+        "Robotics Engineer",
+        "Automobile Designer",
+        "Aerospace Specialist",
+        "Mechatronics Lead"
+      ],
+      "courses": [
+        "B.Tech Mechanical / Mechatronics",
+        "Automobile Engineering",
+        "Industrial Robotics",
+        "Applied Physics"
+      ],
+      "color": "#0e7490"
+    },
+    {
+      "symbol": "B",
+      "name": "Business",
+      "title": "Commerce, Management & Entrepreneurship",
+      "description": "Interest in commercial transactions, financial trends, market operations, selling, negotiation, enterprise management, and resource allocation.",
+      "attributes": "Persuasion, financial literacy, commercial strategy, risk management, executive decision-making.",
+      "careers": [
+        "Entrepreneur",
+        "Investment Analyst",
+        "Business Development Director",
+        "Financial Strategist",
+        "Product Manager"
+      ],
+      "courses": [
+        "BBA / MBA",
+        "Commerce & Accounting (CA/CFA)",
+        "Economics (Hons)",
+        "International Trade"
+      ],
+      "color": "#059669"
+    },
+    {
+      "symbol": "C",
+      "name": "Scientific",
+      "title": "Scientific Research & Empirical Inquiry",
+      "description": "Interest in physical laws, biological phenomena, laboratory experimentation, data investigation, medical science, and research hypotheses.",
+      "attributes": "Analytical reasoning, hypothesis testing, empirical rigor, research methodology, scientific curiosity.",
+      "careers": [
+        "Research Scientist",
+        "Bio-Medical Specialist",
+        "Data Scientist",
+        "Physician",
+        "Laboratory Director"
+      ],
+      "courses": [
+        "B.Sc / M.Sc Pure Sciences",
+        "MBBS / Medicine",
+        "Biotechnology",
+        "Applied Data Science",
+        "Bioinformatics"
+      ],
+      "color": "#2563eb"
+    },
+    {
+      "symbol": "D",
+      "name": "Aesthetic",
+      "title": "Creative Arts, Design & Expression",
+      "description": "Interest in visual aesthetics, fine arts, creative writing, architectural composition, music, and decorative or multimedia crafts.",
+      "attributes": "Visual sensibility, storytelling, divergent creative thinking, aesthetic nuance, conceptual design.",
+      "careers": [
+        "Architect",
+        "UX/UI Designer",
+        "Fine Artist",
+        "Creative Director",
+        "Author / Screenwriter",
+        "Interior Architect"
+      ],
+      "courses": [
+        "B.Arch",
+        "Fine Arts (BFA)",
+        "Visual Communication",
+        "Fashion & Industrial Design",
+        "Creative Writing"
+      ],
+      "color": "#7c3aed"
+    },
+    {
+      "symbol": "E",
+      "name": "Social",
+      "title": "Human Services, Education & Guidance",
+      "description": "Interest in helping people grow, teaching, mentoring, community leadership, psychological counseling, and public welfare initiatives.",
+      "attributes": "Active listening, empathy, interpersonal communication, civic leadership, collaborative facilitation.",
+      "careers": [
+        "School / Career Counselor",
+        "Educator / Professor",
+        "Clinical Psychologist",
+        "HR Specialist",
+        "NGO Director"
+      ],
+      "courses": [
+        "B.A / M.A Psychology",
+        "Education (B.Ed/M.Ed)",
+        "Social Work (MSW)",
+        "Public Policy",
+        "Human Resource Dev"
+      ],
+      "color": "#ea580c"
+    },
+    {
+      "symbol": "F",
+      "name": "Clerical",
+      "title": "Administrative Systems & Organization",
+      "description": "Interest in meticulous documentation, accounting sheets, official correspondence, database records, and procedural accuracy.",
+      "attributes": "Attention to detail, organizational discipline, systematic data entry, precision, audit readiness.",
+      "careers": [
+        "Operations Director",
+        "Chartered Accountant",
+        "Records Manager",
+        "Compliance Officer",
+        "Information Registrar"
+      ],
+      "courses": [
+        "B.Com Accounting & Finance",
+        "Corporate Governance",
+        "Information Systems Management",
+        "Public Administration"
+      ],
+      "color": "#475569"
+    },
+    {
+      "symbol": "G",
+      "name": "Outdoor",
+      "title": "Field Operations & Natural Environment",
+      "description": "Interest in physical outdoor work, agriculture, wildlife conservation, forestry, athletics, geology, and fieldwork logistics.",
+      "attributes": "Physical resilience, environmental awareness, fieldwork adaptability, observational stamina.",
+      "careers": [
+        "Agricultural Officer",
+        "Environmental Consultant",
+        "Wildlife Biologist",
+        "Sports Coach",
+        "Geologist / Surveyor"
+      ],
+      "courses": [
+        "B.Sc Agriculture",
+        "Environmental Science",
+        "Forestry & Ecology",
+        "Geology",
+        "Sports Science"
+      ],
+      "color": "#65a30d"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "options": [
+        {
+          "key": "A",
+          "text": "Write good poems",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Find the cause for thunder in the sky",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "options": [
+        {
+          "key": "A",
+          "text": "Experiment on magnet",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Construct irrigation channels in fields",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "options": [
+        {
+          "key": "A",
+          "text": "Organise an exhibition of paintings in school",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Do physical exercise in a gymnasium",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "options": [
+        {
+          "key": "A",
+          "text": "Collect taxes on an octroi post",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Write essays on composition of colours",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "options": [
+        {
+          "key": "A",
+          "text": "Learn the use of a microscope",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Recite poems, in a melodious voice",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "options": [
+        {
+          "key": "A",
+          "text": "Repair a water tap",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Work as a village 'lekhpal' (record keeper)",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "options": [
+        {
+          "key": "A",
+          "text": "Canvass in an election campaign",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Prepare cycle licenses in a municipal office",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "options": [
+        {
+          "key": "A",
+          "text": "Collect beautiful pictures for one's album",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Solve arithmetic problems",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "options": [
+        {
+          "key": "A",
+          "text": "Collect data about price fluctuation",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Experiment on need of light for plants",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "options": [
+        {
+          "key": "A",
+          "text": "Work as an office clerk",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Work in a rice field",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "options": [
+        {
+          "key": "A",
+          "text": "Understand the parts of a steam locomotive",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Read biographies of renowned politicians",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "options": [
+        {
+          "key": "A",
+          "text": "Collect information about social organizations of other countries",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Find cause for malarial fever",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "options": [
+        {
+          "key": "A",
+          "text": "Have correct knowledge of money conversion tables",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Buy decoratives for one's drawing room",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "options": [
+        {
+          "key": "A",
+          "text": "Hunt birds",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Learn shop accounting",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "options": [
+        {
+          "key": "A",
+          "text": "Fix loud-speakers in public meetings",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Pilot the bombers",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "options": [
+        {
+          "key": "A",
+          "text": "Work as a village milkman",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Work as a hotel manager",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the educational system of other countries",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Work as a forest ranger",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "options": [
+        {
+          "key": "A",
+          "text": "Work for the improvement of agriculture",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Be the leader of a political party",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "options": [
+        {
+          "key": "A",
+          "text": "Write essays on scientific aspects of food",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Repair tractors",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "options": [
+        {
+          "key": "A",
+          "text": "Grow beautiful flowers in the garden",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Work as a machine man",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "options": [
+        {
+          "key": "A",
+          "text": "Perform experiments in a science laboratory",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Buy the best possible articles for the same price in the market",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be a petition writer in a court",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Write essays on utility of plants",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "options": [
+        {
+          "key": "A",
+          "text": "Work as a cinema machine operator",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Study politics",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "options": [
+        {
+          "key": "A",
+          "text": "Work as a postal peon",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Keep a shop of newspapers and magazines",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the effect of edibles like oil on human body",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Arrange files in an office",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "options": [
+        {
+          "key": "A",
+          "text": "Plant trees in an orchard",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Learn new ways of social service",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "options": [
+        {
+          "key": "A",
+          "text": "Examine a patient",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Work as a whole-sale cloth dealer",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "options": [
+        {
+          "key": "A",
+          "text": "Carry merchandise through river routes",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Do embroidery on cloth",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "options": [
+        {
+          "key": "A",
+          "text": "Arrange for the education of blind children",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Tour other countries for sale of goods",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study details about electricity",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Be a military officer",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be a musical instrument teacher",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Work as a clerk to a lawyer",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "options": [
+        {
+          "key": "A",
+          "text": "Sketch models of a steam engine",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Work on a river dam",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "options": [
+        {
+          "key": "A",
+          "text": "Harvest the crop with a machine",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Be a reader in a court",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the cause of variation in the length of day",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Go for sight seeing in the forest",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study banking",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Be a soldier in the army",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "options": [
+        {
+          "key": "A",
+          "text": "Tour distant places on a bicycle",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Store grains when market rates are low",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "options": [
+        {
+          "key": "A",
+          "text": "Learn the principle of generation of hydroelectricity",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Work as a telegraph operator",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "options": [
+        {
+          "key": "A",
+          "text": "Draw paintings on rural life",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Be a retail cloth dealer",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be a postmaster",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Learn barometer reading",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "options": [
+        {
+          "key": "A",
+          "text": "Teach science in the classroom",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Learn the new methods of physical exercise",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "options": [
+        {
+          "key": "A",
+          "text": "Write short plays for radio broadcast",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Operate and fix electrically run machines",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "options": [
+        {
+          "key": "A",
+          "text": "Go for a walk in a garden",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Prepare tin models of an aeroplane",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the causes of lightning",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Solve labour problems",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "options": [
+        {
+          "key": "A",
+          "text": "Learn the rules of office inspection",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Open schools for education of children",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "options": [
+        {
+          "key": "A",
+          "text": "Play musical instruments",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Learn fishing",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "options": [
+        {
+          "key": "A",
+          "text": "Work as a typist",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Keep information about exports and imports of the country",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "options": [
+        {
+          "key": "A",
+          "text": "Work as an office accountant",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Draw beautiful designs on sarees",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "options": [
+        {
+          "key": "A",
+          "text": "Go for outing to beautiful places",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Prepare beautiful water colour paintings",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "options": [
+        {
+          "key": "A",
+          "text": "Prepare small wooden toys",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Carve good designs on wood",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "options": [
+        {
+          "key": "A",
+          "text": "Repair science instruments",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Learn the construction of a telescope",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "options": [
+        {
+          "key": "A",
+          "text": "Learn the construction of a camera",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Teach accountancy to clerk",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "options": [
+        {
+          "key": "A",
+          "text": "Repair old locks",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Work in red cross or in Sarvodaya Samaj",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "options": [
+        {
+          "key": "A",
+          "text": "Save money by curtailing daily expenses",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Learn the principle of flying an aeroplane",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "options": [
+        {
+          "key": "A",
+          "text": "Carry on rice cultivation according to Japanese method",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Do electric wiring in buildings",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "options": [
+        {
+          "key": "A",
+          "text": "Purchase beautiful pictures for homes from the market",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Be a manager of an insurance company",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "options": [
+        {
+          "key": "A",
+          "text": "Repair and overhaul the machine of a motor car",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Learn about different types of agricultural implements",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be a famous social worker",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Prepare different types of dishes",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be a pilot",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Receive people, go to office and reply letters at the right time",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "options": [
+        {
+          "key": "A",
+          "text": "Learn about different types of cheques",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Be a captain of a volleyball team",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "options": [
+        {
+          "key": "A",
+          "text": "Prepare a list of people in different occupations",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Reform the marriage customs in India",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "options": [
+        {
+          "key": "A",
+          "text": "Draw maps of fields",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Work in the flood control team",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "options": [
+        {
+          "key": "A",
+          "text": "Acquire efficiency in office work",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Catalogue books in a library",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "options": [
+        {
+          "key": "A",
+          "text": "Learn shop accountancy",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Work as a cleaner of a railway engine",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "options": [
+        {
+          "key": "A",
+          "text": "Repair guns and other fire weapons",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Draw beautiful pictures for children",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "options": [
+        {
+          "key": "A",
+          "text": "Learn different methods of sculpture",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Advertise Brooke Bond Tea in newspapers",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "options": [
+        {
+          "key": "A",
+          "text": "Work as an electrician in a power house",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Write books on office work",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "options": [
+        {
+          "key": "A",
+          "text": "Work as a mechanic in a railway workshop",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Make drawings of beautiful buildings",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "options": [
+        {
+          "key": "A",
+          "text": "Hunt in a forest",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Prepare beautiful paper flowers",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "options": [
+        {
+          "key": "A",
+          "text": "Work as a life insurance agent",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Be a clerk in the secretariat",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "options": [
+        {
+          "key": "A",
+          "text": "Correspond with good artists",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Repair and clean a stove",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be a goods clerk in a railway office",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Write articles for newspapers on such social problems as 'entry of Harijans in temples'",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "options": [
+        {
+          "key": "A",
+          "text": "Collect population statistics and prepare charts",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Draw beautiful sketches for magazines",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "options": [
+        {
+          "key": "A",
+          "text": "Work as a weed cutter in forests",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Polish brass utensils",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the way of living of Tibetans",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Study the chemical composition of glass",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the biographies of famous saints",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Work as a fountain pen repairer",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the cause of rise and fall in prices",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Contribute towards the Harijans welfare fund",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "options": [
+        {
+          "key": "A",
+          "text": "Participate in music competitions",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Study the colour composition of rays",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the methods of office work of other countries",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Be a telephone operator",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be a manager of an educational institution",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Translate books in different languages",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "options": [
+        {
+          "key": "A",
+          "text": "Run a shop to repair electric fans",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Have information of leading cloth merchants of the town",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be the principal of a college",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Use machines to cut fodder for animals",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "options": [
+        {
+          "key": "A",
+          "text": "Tour other countries for trade and commerce",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Listen to programmes of instrumental music on radio",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "options": [
+        {
+          "key": "A",
+          "text": "Collect honey in the forests",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Be a Booking clerk in a railway office",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "options": [
+        {
+          "key": "A",
+          "text": "Collect flood relief funds",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Repair a gramophone",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "options": [
+        {
+          "key": "A",
+          "text": "Teach mathematics to higher classes",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Learn new methods of trade",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "options": [
+        {
+          "key": "A",
+          "text": "Prepare a new fountain pen ink",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Study the foreign policy of the country",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "options": [
+        {
+          "key": "A",
+          "text": "Keep accounts of the hostel",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Tour different places of the country",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the stars by a telescope",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Draw beautiful drawings on the walls of the room",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "options": [
+        {
+          "key": "A",
+          "text": "Have a stationery shop in the school",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Work as a bank accountant",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "options": [
+        {
+          "key": "A",
+          "text": "Listen to a talk on new methods in sculpture",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Arrange for the boarding and lodging of delegates to a conference",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "options": [
+        {
+          "key": "A",
+          "text": "Work in an aeroplane work-shop",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Be a shorthand clerk in an office",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "options": [
+        {
+          "key": "A",
+          "text": "Search for wild animals on the hills",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Experiment on the properties of water",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "options": [
+        {
+          "key": "A",
+          "text": "Raise crops in the fields",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Make electric fittings in buildings",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be a captain in airforce",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Be a mathematics teacher in a college",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the case of solar eclipse",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Be an inspector of schools",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "options": [
+        {
+          "key": "A",
+          "text": "Remember telephone numbers to avoid the frequent use of directory",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Inform the local newspapers of the important happenings of the locality",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "options": [
+        {
+          "key": "A",
+          "text": "Run a radio repair workshop",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Teach typewriting to students",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "options": [
+        {
+          "key": "A",
+          "text": "Collect information about the rates of interest of different banks",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Take part in social gatherings",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "options": [
+        {
+          "key": "A",
+          "text": "Prepare beautiful charts and pictures for school magazine",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Keep information of market rates",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "options": [
+        {
+          "key": "A",
+          "text": "Repair motor cycles",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Study the postal parcel rates",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "options": [
+        {
+          "key": "A",
+          "text": "Work with good artists",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Organise meetings against dowry system",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "options": [
+        {
+          "key": "A",
+          "text": "Repair a camera",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Devise new trade techniques",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "options": [
+        {
+          "key": "A",
+          "text": "Grow vegetables in the garden",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Be an interest teller in banks",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "options": [
+        {
+          "key": "A",
+          "text": "Play instruments in clubs or social gatherings",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Contest for prizes in cricket matches",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the method to measure rainfall",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Fix hand water pumps in building",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "options": [
+        {
+          "key": "A",
+          "text": "Learn how to deliver a speech",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Solve riders in geometry",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be a librarian",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Study the causes of rainfall",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "options": [
+        {
+          "key": "A",
+          "text": "Fix machines in tube-wells",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Buy new instruments for science laboratory",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be a music teacher",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Run a shop to frame pictures",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "options": [
+        {
+          "key": "A",
+          "text": "Compare the ways of living of different countries",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Prepare small brass plates",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "options": [
+        {
+          "key": "A",
+          "text": "Prepare beautiful clay toys",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Deliver a radio talk on the necessity of the girls' education",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "options": [
+        {
+          "key": "A",
+          "text": "Collect statistics about exports and imports of the country",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Construct roads through 'shramdan'",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "options": [
+        {
+          "key": "A",
+          "text": "Organise mohalla welfare committee",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Study the cause of fog",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "options": [
+        {
+          "key": "A",
+          "text": "Prepare drawings of a machine",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Study how the plants grow",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be a shareholder in big firms",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Fix a machine with the help of its paper design",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "options": [
+        {
+          "key": "A",
+          "text": "Plough the tractors in the field",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Investigate about the beginning of life on earth",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be a successful lawyer",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Be a well paid motor driver",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "options": [
+        {
+          "key": "A",
+          "text": "Participate in long races",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Learn how to be a good salesman",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "options": [
+        {
+          "key": "A",
+          "text": "Prepare profit and loss account of a firm",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Enlist new members for a political party",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "options": [
+        {
+          "key": "A",
+          "text": "Repair a cinema machine",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Buy clothes of good design from the market",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "options": [
+        {
+          "key": "A",
+          "text": "Educate farmers about the sowing of seeds",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Study the method of generation of electricity from atomic power",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "options": [
+        {
+          "key": "A",
+          "text": "Keep an account of home expenditure",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Fix electric bell in one's own house",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be a judge",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Award prizes for good pictures",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the functioning of a television set",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Know the mechanism of a telephone set",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "options": [
+        {
+          "key": "A",
+          "text": "Sell second hand books",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Run a dairy",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "options": [
+        {
+          "key": "A",
+          "text": "Keep cows and other domestic animals",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Study different methods of sculpture",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study about the growth and germination of a seed",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Work as a tea agent",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "options": [
+        {
+          "key": "A",
+          "text": "Inform strangers about the town",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Be a player in the football team of the college",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "options": [
+        {
+          "key": "A",
+          "text": "Place the problems of one's residential locality before authorities",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Run printing press machines",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study how to make a thermometer",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Be a head clerk in an office",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "options": [
+        {
+          "key": "A",
+          "text": "Know how to prepare family budgets",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Record speeches delivered at public meetings",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study about the different forms of government",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Sing songs in public functions",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study lives of good musicians",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Be a treasurer in a bank",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be a contractor for building and road work",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Study about the sea animals",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 135,
+      "options": [
+        {
+          "key": "A",
+          "text": "Prepare models of machine tools",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Be a captain of a steamship",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 136,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be a mechanical engineer",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Know the method of sending messages by wireless",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 137,
+      "options": [
+        {
+          "key": "A",
+          "text": "Keep accounts of public functions",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Carry on agitation against social evils",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the history of Congress",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Run a shop to sell milk, butter and other milk products",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 139,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the working of a diesel engine",
+          "factor": "A"
+        },
+        {
+          "key": "B",
+          "text": "Whitewash one's own house",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 140,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be a personal assistant to a minister",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Repair old chairs and cots",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "options": [
+        {
+          "key": "A",
+          "text": "Keep accounts of the sale of tickets at an exhibition",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Run a watch repair shop",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "options": [
+        {
+          "key": "A",
+          "text": "Carve flowers or designs on leather goods",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Study the reasons for falling of stars",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 143,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the digestive system of man",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Decorate room tastefully",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "options": [
+        {
+          "key": "A",
+          "text": "Write propaganda literature",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Repair old torches and lamps",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 145,
+      "options": [
+        {
+          "key": "A",
+          "text": "Keep a list of unlawful currency notes",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Work with hammer and chisel",
+          "factor": "A"
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "options": [
+        {
+          "key": "A",
+          "text": "Take part in radio programmes",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Help people during cholera epidemic",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 147,
+      "options": [
+        {
+          "key": "A",
+          "text": "Participate in school dramatic activities",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Teach shorthand to students",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "options": [
+        {
+          "key": "A",
+          "text": "Produce different crops in different seasons",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Contest election to legislative assembly",
+          "factor": "E"
+        }
+      ]
+    },
+    {
+      "id": 149,
+      "options": [
+        {
+          "key": "A",
+          "text": "Deliver radio talks about office work",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Make beautiful pencil drawings",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "options": [
+        {
+          "key": "A",
+          "text": "Keep contacts with leading business men",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Learn how to trim and maintain plants",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 151,
+      "options": [
+        {
+          "key": "A",
+          "text": "Learn business correspondence",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Solve mathematical riddles",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "options": [
+        {
+          "key": "A",
+          "text": "Propagate about women's education",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Listen to the radio announcement about market rates",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 153,
+      "options": [
+        {
+          "key": "A",
+          "text": "Know why ice floats on water",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Recognise voices of singers on the radio",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 154,
+      "options": [
+        {
+          "key": "A",
+          "text": "Deliver radio talks on unemployment",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Find about the mineral deposits on the mountains",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 155,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the properties of a lemon",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Arrange goods attractively in the shop for better sale",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 156,
+      "options": [
+        {
+          "key": "A",
+          "text": "Sell goods at shop",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Examine the arithmetic answer books",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 157,
+      "options": [
+        {
+          "key": "A",
+          "text": "Participate in picture drawing competitions",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Study the anatomy of a frog",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 158,
+      "options": [
+        {
+          "key": "A",
+          "text": "Study the cause for the change of season",
+          "factor": "C"
+        },
+        {
+          "key": "B",
+          "text": "Transplant the plants in a garden",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 159,
+      "options": [
+        {
+          "key": "A",
+          "text": "Prepare manure from leaves",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Carry on the money lending business",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 160,
+      "options": [
+        {
+          "key": "A",
+          "text": "Do horse riding",
+          "factor": "G"
+        },
+        {
+          "key": "B",
+          "text": "Find the speed of light",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 161,
+      "options": [
+        {
+          "key": "A",
+          "text": "Write essays on basic education",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Work as a bill clerk at a leading shop",
+          "factor": "F"
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "options": [
+        {
+          "key": "A",
+          "text": "Be an office superintendent",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Keep track of rise and fall of grain prices",
+          "factor": "B"
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "options": [
+        {
+          "key": "A",
+          "text": "Listen to instrumental music on a radio",
+          "factor": "D"
+        },
+        {
+          "key": "B",
+          "text": "Grow plants in one's garden",
+          "factor": "G"
+        }
+      ]
+    },
+    {
+      "id": 164,
+      "options": [
+        {
+          "key": "A",
+          "text": "Learn about office correspondence",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Study the blood circulation activity",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "options": [
+        {
+          "key": "A",
+          "text": "Arrange office files systematically",
+          "factor": "B"
+        },
+        {
+          "key": "B",
+          "text": "Draw good cartoons",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 166,
+      "options": [
+        {
+          "key": "A",
+          "text": "Write on the necessity to eradicate casteism",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Study the movement of stars",
+          "factor": "C"
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "options": [
+        {
+          "key": "A",
+          "text": "Work in Bhoodan movement",
+          "factor": "E"
+        },
+        {
+          "key": "B",
+          "text": "Make silken borders on sarees",
+          "factor": "D"
+        }
+      ]
+    },
+    {
+      "id": 168,
+      "options": [
+        {
+          "key": "A",
+          "text": "Work in population enumeration scheme",
+          "factor": "F"
+        },
+        {
+          "key": "B",
+          "text": "Work in a machine tool factory",
+          "factor": "A"
+        }
+      ]
+    }
+  ]
+}

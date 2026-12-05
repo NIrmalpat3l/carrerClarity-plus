@@ -1,0 +1,3744 @@
+{
+  "scales": [
+    {
+      "symbol": "ACH",
+      "name": "Achievement",
+      "description": "Drive to accomplish challenging tasks, solve difficult problems, and reach mastery."
+    },
+    {
+      "symbol": "DEF",
+      "name": "Deference",
+      "description": "Respect for established procedures, willingness to follow guidance from respected mentors."
+    },
+    {
+      "symbol": "ORD",
+      "name": "Order",
+      "description": "Preference for structured routines, tidy arrangements, and systematic planning."
+    },
+    {
+      "symbol": "EXH",
+      "name": "Exhibition",
+      "description": "Desire to be heard, share experiences, present ideas to groups, and stand out."
+    },
+    {
+      "symbol": "AUT",
+      "name": "Autonomy",
+      "description": "Need for independence, freedom of decision, and self-directed work arrangements."
+    },
+    {
+      "symbol": "AFF",
+      "name": "Affiliation",
+      "description": "Value placed on forming loyal friendships, teamwork, and strong social bonds."
+    },
+    {
+      "symbol": "INT",
+      "name": "Intraception",
+      "description": "Desire to analyze psychological motivations, understand why people behave as they do."
+    },
+    {
+      "symbol": "SUC",
+      "name": "Succorance",
+      "description": "Appreciation for supportive environments, encouragement, and empathetic peer feedback."
+    },
+    {
+      "symbol": "DOM",
+      "name": "Dominance",
+      "description": "Readiness to step into leadership, supervise workflows, and influence decisions."
+    },
+    {
+      "symbol": "ABA",
+      "name": "Abasement",
+      "description": "Self-reflective humility, willingness to acknowledge errors and accept responsibility."
+    },
+    {
+      "symbol": "NUR",
+      "name": "Nurturance",
+      "description": "Compassion for peers, eagerness to provide assistance and care to those in need."
+    },
+    {
+      "symbol": "CHG",
+      "name": "Change",
+      "description": "Enthusiasm for novelty, variety, travel, and exploring fresh methodologies."
+    },
+    {
+      "symbol": "END",
+      "name": "Endurance",
+      "description": "Grit, persistence, and staying focused on long-term goals despite obstacles."
+    },
+    {
+      "symbol": "HET",
+      "name": "Sociability",
+      "description": "Comfort and enjoyment in active co-ed social environments and community events."
+    },
+    {
+      "symbol": "AGG",
+      "name": "Assertiveness",
+      "description": "Directness in expressing viewpoints, challenging assumptions, and speaking out."
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "scored": false,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to help my friends when they are in trouble.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I like to do my very best in whatever I undertake.",
+          "scale": "ACH"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to find out what great men and women have thought about various problems in which I am interested.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I would like to accomplish something of great significance.",
+          "scale": "ACH"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "Any written work that I do I like to have precise, neat and well organized.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I would like to be a recognized authority in some job, profession or field of specialization.",
+          "scale": "ACH"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to tell amusing stories and jokes at parties.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I would like to write a great novel or play.",
+          "scale": "ACH"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be able to come and go as I want to.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I like to be able to say that I have done a difficult job well.",
+          "scale": "ACH"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to solve puzzles and problems that other people have difficulty with.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like to follow instructions and to do what is expected of me.",
+          "scale": "DEF"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "scored": false,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to experience novelty and change in my daily routine.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "I like to tell my superiors that they have done a good job on something, when I think they have.",
+          "scale": "DEF"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to plan and organize the details of any work that I have to undertake.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I like to be independent of others in deciding what I want to do.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like people to notice and to comment upon my appearance when I am out in public.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I like to read about the lives of great men and women.",
+          "scale": "DEF"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to avoid situations where I am expected to do things in a conventional way.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I like to read about the lives of great men and women.",
+          "scale": "DEF"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I would like to be a recognized authority in some job, profession, or field of specialization.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like to have my work organized and planned before beginning it.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to find out what great men and women have thought about various problems in which I am interested.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "If I have to take a trip, I like to have things planned in advance.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "scored": false,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to finish any job or task that I begin.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "I like to keep my things neat and orderly on my desk or workspace.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to tell other people about adventures and strange things that have happened to me.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I like to have my meals organized and a definite time set aside for eating.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be independent of others in deciding what I want to do.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I like to keep my things neat and orderly on my desk or workspace.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be able to do things better than other people can.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like to tell amusing stories and jokes at parties.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to conform to custom and to avoid doing things that people I respect might consider unconventional.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I like to talk about my achievements.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to have my life so arranged that it runs smoothly and without much change in my plans.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I like to tell other people about adventures and strange things that have happened to me.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "scored": false,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to read books and plays in which sex plays a major part.",
+          "scale": "HET"
+        },
+        {
+          "key": "B",
+          "text": "I like to be the center of attention in a group.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to criticize people who are in a position of authority.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I like to use words which other people often do not know the meaning of.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to accomplish tasks that others recognize as requiring skill and effort.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like to be able to come and go as I want to.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to praise someone I admire.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I like to feel free to do what I want to do.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to keep my letters, bills and other papers neatly arranged and filed according to some system.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I like to follow instructions and to do what is expected of me.",
+          "scale": "DEF"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to ask questions which I know no one will be able to answer.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I like to criticize people who are in a position of authority.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "scored": false,
+      "options": [
+        {
+          "key": "A",
+          "text": "I get so angry that I feel like throwing and breaking things.",
+          "scale": "AGG"
+        },
+        {
+          "key": "B",
+          "text": "I like to avoid responsibilities and obligations.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be successful in things undertaken.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like to form new friendships.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to follow instructions and to do what is expected of me.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I like to have strong attachments with my friends.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "Any written work that I do I like to have precise, neat and well organized.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I like to make as many friends as I can.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to tell amusing stories and jokes at parties.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I like to write letters to my friends.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be able to come and go as I want to.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I like to share things with my friends.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to solve puzzles and problems that other people have difficulty with.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like to judge people by why they do something, not by what they actually do.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to accept the leadership of people I admire.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I like to understand how my friends feel about various problems they have to face.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to have my meals organized and a definite time set aside for eating.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I like to study and to analyze the behavior of others.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to say things that are regarded as witty and clever by other people.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I like to put myself in someone else's place and to imagine how I would feel in the same situation.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to feel free to do what I want to do.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I like to observe how another individual feels in a given situation.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to accomplish tasks that others recognize as requiring skill and effort.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to encourage me when I meet with failure.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "When planning something, I like to get suggestions from other people whose opinions I respect.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to treat me kindly.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to have my life so arranged that it runs smoothly and without much change in my plans.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to feel sorry for me when I am sick.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be the center of attention in a group.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to make a fuss over me when I am hurt or sick.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to avoid situations where I am expected to do things in a conventional way.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to sympathize with me and to cheer me up when I am depressed.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I would like to write a great novel or play.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "When serving on a committee, I like to be appointed or elected chairperson.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "When I am in a group, I like to accept the leadership of someone else in deciding what the group is going to do.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I like to supervise and to direct the actions of other people whenever I can.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to keep my letters, bills, and other papers neatly arranged and filed according to some system.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I like to be one of the leaders in the organizations and groups to which I belong.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to ask questions which I know no one will be able to answer.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I like to tell other people how to do their jobs.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to avoid responsibilities and obligations.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I like to be called upon to settle arguments and disputes between others.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I would like to be a recognized authority in some job, profession, or field of specialization.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I feel guilty whenever I have done something I know is wrong.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to read about the lives of great men and women.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I feel that I should confess the things that I have done that I regard as wrong.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to plan and organize the details of any work that I have to undertake.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "When things go wrong for me, I feel that I am more to blame than anyone else.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to use words which other people often do not know the meaning of.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I feel that I am inferior to others in most respects.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to criticize people who are in a position of authority.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I feel timid in the presence of other people I regard as my superiors.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to do my very best in whatever I undertake.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like to help other people who are less fortunate than I am.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to find out what great men and women have thought about various problems in which I am interested.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I like to be generous with my friends.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to make a plan before starting in to do something difficult.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I like to do small favors for my friends.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to tell other people about adventures and strange things that have happened to me.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to confide in me and to tell me their troubles.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to say what I think about things.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I like to forgive my friends who may sometimes hurt me.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be able to do things better than other people can.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like to eat in new and strange restaurants.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to conform to custom and to avoid doing things that people I respect might consider unconventional.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I like to participate in new fads and fashions.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to have my work organized and planned before beginning it.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I like to travel and to see the country.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like people to notice and to comment upon my appearance when I am out in public.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I like to move about the country and to live in different places.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be independent of others in deciding what I want to do.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I like to do new and different things.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be able to say that I have done a difficult job well.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like to work hard at any job I undertake.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to tell my superiors that they have done a good job on something, when I think they have.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I like to complete a single job or task at a time before taking on others.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "If I have to take a trip, I like to have things planned in advance.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I like to keep working at a puzzle or problem until it is solved.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I sometimes like to do things just to see what effect it will have on others.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I like to stick at a job or problem even when it may seem as if I am not getting anywhere with it.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to do things that other people regard as unconventional.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I like to put in long hours of work without being distracted.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I would like to accomplish something of great significance.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like to kiss attractive persons of the opposite sex.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to praise someone I admire.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I like to be regarded as physically attractive by those of the opposite sex.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to keep my things neat and orderly on my desk or workspace.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I like to be in love with someone of the opposite sex.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to talk about my achievements.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I like to listen to or to tell jokes in which sex plays a major part.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to do things in my own way and without regard to what others may think.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I like to read books and plays in which sex plays a major part.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I would like to write a great novel or play.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like to attack points of view that are contrary to mine.",
+          "scale": "AGG"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "When I am in a group, I like to accept the leadership of someone else in deciding what the group is going to do.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I feel like criticizing someone publicly if he or she deserves it.",
+          "scale": "AGG"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to have my life so arranged that it runs smoothly and without much change in my plans.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I get so angry that I feel like throwing and breaking things.",
+          "scale": "AGG"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to ask questions which I know no one will be able to answer.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I like to tell other people what I think of them.",
+          "scale": "AGG"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to avoid responsibilities and obligations.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I feel like making fun of people who do things that I regard as stupid.",
+          "scale": "AGG"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be loyal to my friends.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I like to do my very best in whatever I undertake.",
+          "scale": "ACH"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to observe how another individual feels in a given situation.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "I like to be able to say that I have done a difficult job well.",
+          "scale": "ACH"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like my friends to encourage me when I meet with failure.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I like to be successful in things undertaken.",
+          "scale": "ACH"
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be one of the leaders in the organizations and groups to which I belong.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I like to be able to do things better than other people can.",
+          "scale": "ACH"
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "When things go wrong for me, I feel that I am more to blame than anyone else.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I like to solve puzzles and problems that other people have difficulty with.",
+          "scale": "ACH"
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to do things for my friends.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "When planning something, I like to get suggestions from other people whose opinions I respect.",
+          "scale": "DEF"
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to put myself in someone else's place and to imagine how I would feel in the same situation.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "I like to tell my superiors that they have done a good job on something, when I think they have.",
+          "scale": "DEF"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like my friends to be sympathetic and understanding when I have problems.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I like to accept the leadership of people I admire.",
+          "scale": "DEF"
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "When serving on a committee, I like to be appointed or elected chairperson.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "When I am in a group, I like to accept the leadership of someone else in deciding what the group is going to do.",
+          "scale": "DEF"
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "If I do something that is wrong, I feel that I should be punished for it.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I like to conform to custom and to avoid doing things that people I respect might consider unconventional.",
+          "scale": "DEF"
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to share things with my friends.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I like to make a plan before starting in to do something difficult.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to understand how my friends feel about various problems they have to face.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "If I have to take a trip, I like to have things planned in advance.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like my friends to treat me kindly.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I like to have my work organized and planned before beginning it.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be regarded by others as a leader.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I like to keep my letters, bills, and other papers neatly arranged and filed according to some system.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel that the pain and misery that I have suffered has done me more good than harm.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I like to have my life so arranged that it runs smoothly and without much change in my plans.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to have strong attachments with my friends.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I like to say things that are regarded as witty and clever by other people.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to think about the personalities of my friends and to try to figure out what makes them as they are.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "I sometimes like to do things just to see what effect it will have on others.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like my friends to make a fuss over me when I am hurt or sick.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I like to talk about my achievements.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to tell other people how to do their jobs.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I like to be the center of attention in a group.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel timid in the presence of other people I regard as my superiors.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I like to use words which other people often do not know the meaning of.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to do things with my friends rather than by myself.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I like to say what I think about things.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to study and to analyze the behavior of others.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "I like to do things that other people regard as unconventional.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like my friends to feel sorry for me when I am sick.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I like to avoid situations where I am expected to do things in a conventional way.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to supervise and to direct the actions of other people whenever I can.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I like to do things in my own way without regard to what others may think.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel that I am inferior to others in most respects.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I like to avoid responsibilities and obligations.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "scored": false,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be successful in things undertaken.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like to form new friendships.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to analyze my own motives and feelings.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "I like to make as many friends as I can.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like my friends to help me when I am in trouble.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I like to do things for my friends.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to argue for my point of view when it is attacked by others.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I like to write letters to my friends.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel guilty whenever I have done something I know is wrong.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I like to have strong attachments with my friends.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to share things with my friends.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I like to analyze my own motives and feelings.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "scored": false,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to accept the leadership of people I admire.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I like to understand how my friends feel about various problems they have to face.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like my friends to do many small favors for me cheerfully.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I like to judge people by why they do something, not by what they actually do.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "When with a group of people, I like to make the decisions about what we are going to do.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I like to predict how my friends will act in various situations.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel better when I give in and avoid a fight than I would if I tried to have my own way.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I like to analyze the feelings and motives of others.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to form new friendships.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to help me when I am in trouble.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to judge people by why they do something, not by what they actually do.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to show a great deal of affection toward me.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "scored": false,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to have my life so arranged that it runs smoothly and without much change in my plans.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to feel sorry for me when I am sick.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be called upon to settle arguments and disputes between others.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to do many small favors for me cheerfully.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel that I should confess the things that I have done that I regard as wrong.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to sympathize with me and to cheer me up when I am depressed.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to do things with my friends rather than by myself.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I like to argue for my point of view when it is attacked by others.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 117,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to think about the personalities of my friends and to try to figure out what makes them as they are.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "I like to be able to persuade and influence others to do what I want to do.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 118,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like my friends to sympathize with me and to cheer me up when I am depressed.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "When with a group of people, I like to make the decisions about what we are going to do.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "scored": false,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to ask questions which I know no one will be able to answer.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I like to tell other people how to do their jobs.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel timid in the presence of other people I regard as my superiors.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I like to supervise and to direct the actions of other people whenever I can.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 121,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to participate in groups in which the members have warm and friendly feelings toward one another.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I feel guilty whenever I have done something I know is wrong.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 122,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to analyze the feelings and motives of others.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "I feel depressed by my own inability to handle various situations.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 123,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like my friends to feel sorry for me when I am sick.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I feel better when I give in and avoid a fight than I would if I tried to have my own way.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 124,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be able to persuade and influence others to do what I want.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I feel depressed by my own inability to handle various situations.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 125,
+      "scored": false,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to criticize people who are in a position of authority.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I feel timid in the presence of other people I regard as my superiors.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to participate in groups in which the members have warm and friendly feelings toward one another.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I like to help my friends when they are in trouble.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 127,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to analyze my own motives and feelings.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "I like to sympathize with my friends when they are hurt or sick.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 128,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like my friends to help me when I am in trouble.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I like to treat other people with kindness and sympathy.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 129,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be one of the leaders in the organizations and groups to which I belong.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I like to sympathize with my friends when they are hurt or sick.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel that the pain and misery that I have suffered has done me more good than harm.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I like to show a great deal of affection toward my friends.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 131,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to do things with my friends rather than by myself.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I like to experiment and to try new things.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 132,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to think about the personalities of my friends and to try to figure out what makes them as they are.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "I like to try new and different jobs, rather than to continue doing the same old things.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 133,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like my friends to be sympathetic and understanding when I have problems.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I like to meet new people.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 134,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to argue for my point of view when it is attacked by others.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I like to experience novelty and change in my daily routine.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 135,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel better when I give in and avoid a fight, than I would if I tried to have my own way.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I like to move about the country and to live in different places.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 136,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to do things for my friends.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "When I have some assignment to do, I like to start in and keep working on it until it is completed.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 137,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to analyze the feelings and motives of others.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "I like to avoid being interrupted while at my work.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 138,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like my friends to do many small favors for me cheerfully.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I like to stay up late working in order to get a job done.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 139,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be regarded by others as a leader.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I like to put in long hours of work without being distracted.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 140,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "If I do something that is wrong, I feel that I should be punished for it.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I like to stick at a job or problem even when it may seem as if I am not getting anywhere with it.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 141,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be loyal to my friends.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I like to go out with attractive persons of the opposite sex.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 142,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to predict how my friends will act in various situations.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "I like to participate in discussions about sex and sexual activities.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 143,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like my friends to show a great deal of affection toward me.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I like to become sexually excited.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 144,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "When with a group of people, I like to make the decisions about what we are going to do.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I like to engage in social activities with persons of the opposite sex.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 145,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel depressed by my own inability to handle various situations.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I like to read books and plays in which sex plays a major part.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 146,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to write letters to my friends.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I like to read newspaper accounts of murders and other forms of violence.",
+          "scale": "AGG"
+        }
+      ]
+    },
+    {
+      "id": 147,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to predict how my friends will act in various situations.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "I like to attack points of view that are contrary to mine.",
+          "scale": "AGG"
+        }
+      ]
+    },
+    {
+      "id": 148,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like my friends to make a fuss over me when I am hurt or sick.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I feel like blaming others when things go wrong for me.",
+          "scale": "AGG"
+        }
+      ]
+    },
+    {
+      "id": 149,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to tell other people how to do their jobs.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I feel like getting revenge when someone has insulted me.",
+          "scale": "AGG"
+        }
+      ]
+    },
+    {
+      "id": 150,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel that I am inferior to others in most respects.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I feel like telling other people off when I disagree with them.",
+          "scale": "AGG"
+        }
+      ]
+    },
+    {
+      "id": 151,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to help my friends when they are in trouble.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I like to do my very best in whatever I undertake.",
+          "scale": "ACH"
+        }
+      ]
+    },
+    {
+      "id": 152,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to travel and to see the country.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "I like to accomplish tasks that others recognize as requiring skill and effort.",
+          "scale": "ACH"
+        }
+      ]
+    },
+    {
+      "id": 153,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to work hard at any job I undertake.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "I would like to accomplish something of great significance.",
+          "scale": "ACH"
+        }
+      ]
+    },
+    {
+      "id": 154,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to go out with attractive persons of the opposite sex.",
+          "scale": "HET"
+        },
+        {
+          "key": "B",
+          "text": "I like to be successful in things undertaken.",
+          "scale": "ACH"
+        }
+      ]
+    },
+    {
+      "id": 155,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to read newspaper accounts of murders and other forms of violence.",
+          "scale": "AGG"
+        },
+        {
+          "key": "B",
+          "text": "I would like to write a great novel or play.",
+          "scale": "ACH"
+        }
+      ]
+    },
+    {
+      "id": 156,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to do small favors for my friends.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "When planning something, I like to get suggestions from other people whose opinions I respect.",
+          "scale": "DEF"
+        }
+      ]
+    },
+    {
+      "id": 157,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to experience novelty and change in my daily routine.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "I like to tell my superiors that they have done a good job on something, when I think they have.",
+          "scale": "DEF"
+        }
+      ]
+    },
+    {
+      "id": 158,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to stay up late working in order to get a job done.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "I like to praise someone I admire.",
+          "scale": "DEF"
+        }
+      ]
+    },
+    {
+      "id": 159,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to become sexually excited.",
+          "scale": "HET"
+        },
+        {
+          "key": "B",
+          "text": "I like to accept the leadership of people I admire.",
+          "scale": "DEF"
+        }
+      ]
+    },
+    {
+      "id": 160,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel like getting revenge when someone has insulted me.",
+          "scale": "AGG"
+        },
+        {
+          "key": "B",
+          "text": "When I am in a group, I like to accept the leadership of someone else in deciding what the group is going to do.",
+          "scale": "DEF"
+        }
+      ]
+    },
+    {
+      "id": 161,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be generous with my friends.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I like to make a plan before starting in to do something difficult.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 162,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to meet new people.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "Any written work that I do I like to have precise, neat and well organized.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 163,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to finish any job or task that I begin.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "I like to keep my things neat and orderly on my desk or workspace.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 164,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be regarded as physically attractive by those of the opposite sex.",
+          "scale": "HET"
+        },
+        {
+          "key": "B",
+          "text": "I like to plan and organize the details of any work that I have to undertake.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 165,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to tell other people what I think of them.",
+          "scale": "AGG"
+        },
+        {
+          "key": "B",
+          "text": "I like to have my meals organized and a definite time set aside for eating.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 166,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to show a great deal of affection toward my friends.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I like to say things that are regarded as witty and clever by other people.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 167,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to try new and different jobs, rather than to continue doing the same old things.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "I sometimes like to do things just to see what effect it will have on others.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 168,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to stick at a job or problem even when it may seem as if I am not getting anywhere with it.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "I like people to notice and to comment upon my appearance when I am out in public.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 169,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to read books and plays in which sex plays a major part.",
+          "scale": "HET"
+        },
+        {
+          "key": "B",
+          "text": "I like to be the center of attention in a group.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 170,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel like blaming others when things go wrong for me.",
+          "scale": "AGG"
+        },
+        {
+          "key": "B",
+          "text": "I like to ask questions which I know no one will be able to answer.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 171,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to sympathize with my friends when they are hurt or sick.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I like to say what I think about things.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 172,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to eat in new and strange restaurants.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "I like to do things that other people regard as unconventional.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 173,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to complete a single job or task at a time before taking on others.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "I like to feel free to do what I want to do.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 174,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to participate in discussions about sex and sexual activities.",
+          "scale": "HET"
+        },
+        {
+          "key": "B",
+          "text": "I like to do things in my own way without regard to what others may think.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 175,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I get so angry that I feel like throwing and breaking things.",
+          "scale": "AGG"
+        },
+        {
+          "key": "B",
+          "text": "I like to avoid responsibilities and obligations.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 176,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to help my friends when they are in trouble.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I like to be loyal to my friends.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 177,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to do new and different things.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "I like to form new friendships.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 178,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "When I have some assignment to do, I like to start in and keep working on it until it is completed.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "I like to participate in groups in which the members have warm and friendly feelings toward one another.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 179,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to go out with attractive persons of the opposite sex.",
+          "scale": "HET"
+        },
+        {
+          "key": "B",
+          "text": "I like to make as many friends as I can.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 180,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to attack points of view that are contrary to mine.",
+          "scale": "AGG"
+        },
+        {
+          "key": "B",
+          "text": "I like to write letters to my friends.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 181,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be generous with my friends.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I like to observe how another individual feels in a given situation.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 182,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to eat in new and strange restaurants.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "I like to put myself in someone else's place and to imagine how I would feel in the same situation.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 183,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to stay up late working in order to get a job done.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "I like to understand how my friends feel about various problems they have to face.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 184,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to become sexually excited.",
+          "scale": "HET"
+        },
+        {
+          "key": "B",
+          "text": "I like to study and to analyze the behavior of others.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 185,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel like making fun of people who do things that I regard as stupid.",
+          "scale": "AGG"
+        },
+        {
+          "key": "B",
+          "text": "I like to predict how my friends will act in various situations.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 186,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to forgive my friends who may sometimes hurt me.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to encourage me when I meet with failure.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 187,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to experiment and to try new things.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to be sympathetic and understanding when I have problems.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 188,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to keep working at a puzzle or problem until it is solved.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to treat me kindly.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 189,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be regarded as physically attractive by those of the opposite sex.",
+          "scale": "HET"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to show a great deal of affection toward me.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 190,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel like criticizing someone publicly if he or she deserves it.",
+          "scale": "AGG"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to make a fuss over me when I am hurt or sick.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 191,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to show a great deal of affection toward my friends.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I like to be regarded by others as a leader.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 192,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to try new and different jobs, rather than to continue doing the same old things.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "When serving on a committee, I like to be appointed or elected chairperson.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 193,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to finish any job or task that I begin.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "I like to be able to persuade and influence others to do what I want.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 194,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to participate in discussions about sex and sexual activities.",
+          "scale": "HET"
+        },
+        {
+          "key": "B",
+          "text": "I like to be called upon to settle arguments and disputes between others.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 195,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I get so angry that I feel like throwing and breaking things.",
+          "scale": "AGG"
+        },
+        {
+          "key": "B",
+          "text": "I like to tell other people how to do their jobs.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 196,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to show a great deal of affection toward my friends.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "When things go wrong for me, I feel that I am more to blame than anyone else.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 197,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to move about the country and to live in different places.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "If I do something that is wrong, I feel that I should be punished for it.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 198,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to stick at a job or problem even when it may seem as if I am not getting anywhere with it.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "I feel that the pain and misery that I have suffered has done me more good than harm.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 199,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to read books and plays in which sex plays a major part.",
+          "scale": "HET"
+        },
+        {
+          "key": "B",
+          "text": "I feel that I should confess the things that I have done that I regard as wrong.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 200,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel like blaming others when things go wrong for me.",
+          "scale": "AGG"
+        },
+        {
+          "key": "B",
+          "text": "I feel that I am inferior to others in most respects.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 201,
+      "scored": false,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to do my very best in whatever I undertake.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like to help other people who are less fortunate than I am.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 202,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to do new and different things.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "I like to treat other people with kindness and sympathy.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 203,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "When I have some assignment to do, I like to start in and keep working on it until it is completed.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "I like to help other people who are less fortunate than I am.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 204,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to engage in social activities with persons of the opposite sex.",
+          "scale": "HET"
+        },
+        {
+          "key": "B",
+          "text": "I like to forgive my friends who may sometimes hurt me.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 205,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to attack points of view that are contrary to mine.",
+          "scale": "AGG"
+        },
+        {
+          "key": "B",
+          "text": "I like my friends to confide in me and to tell me their troubles.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 206,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to treat other people with kindness and sympathy.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I like to travel and to see the country.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 207,
+      "scored": false,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to conform to custom and to avoid doing things that people I respect might consider unconventional.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I like to participate in new fads and fashions.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 208,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to work hard at any job I undertake.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "I like to experience novelty and change in my daily routine.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 209,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to kiss attractive persons of the opposite sex.",
+          "scale": "HET"
+        },
+        {
+          "key": "B",
+          "text": "I like to experiment and to try new things.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 210,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel like telling other people off when I disagree with them.",
+          "scale": "AGG"
+        },
+        {
+          "key": "B",
+          "text": "I like to participate in new fads and fashions.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 211,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to help other people who are less fortunate than I am.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I like to finish any job or task that I begin.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 212,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to move about the country and to live in different places.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "I like to put in long hours of work without being distracted.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 213,
+      "scored": false,
+      "options": [
+        {
+          "key": "A",
+          "text": "If I have to take a trip, I like to have things planned in advance.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I like to keep working at a puzzle or problem until it is solved.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 214,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to be in love with someone of the opposite sex.",
+          "scale": "HET"
+        },
+        {
+          "key": "B",
+          "text": "I like to complete a single job or task before taking on others.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 215,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to tell other people what I think of them.",
+          "scale": "AGG"
+        },
+        {
+          "key": "B",
+          "text": "I like to avoid being interrupted while at my work.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 216,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to do small favors for my friends.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I like to engage in social activities with persons of the opposite sex.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 217,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to meet new people.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "I like to kiss attractive persons of the opposite sex.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 218,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to keep working at a puzzle or problem until it is solved.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "I like to be in love with someone of the opposite sex.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 219,
+      "scored": false,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to talk about my achievements.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I like to listen to or to tell jokes in which sex plays a major part.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 220,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel like making fun of people who do things that I regard as stupid.",
+          "scale": "AGG"
+        },
+        {
+          "key": "B",
+          "text": "I like to listen to or to tell jokes in which sex plays a major part.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 221,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like my friends to confide in me and to tell me their troubles.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I like to read newspaper accounts of murders and other forms of violence.",
+          "scale": "AGG"
+        }
+      ]
+    },
+    {
+      "id": 222,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to participate in new fads and fashions.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "I feel like criticizing someone publicly if he or she deserves it.",
+          "scale": "AGG"
+        }
+      ]
+    },
+    {
+      "id": 223,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to avoid being interrupted while at my work.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "I feel like telling other people off when I disagree with them.",
+          "scale": "AGG"
+        }
+      ]
+    },
+    {
+      "id": 224,
+      "scored": true,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to listen to or to tell jokes in which sex plays a major part.",
+          "scale": "HET"
+        },
+        {
+          "key": "B",
+          "text": "I feel like getting revenge when someone has insulted me.",
+          "scale": "AGG"
+        }
+      ]
+    },
+    {
+      "id": 225,
+      "scored": false,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like to avoid responsibilities and obligations.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I feel like making fun of people who do things that I regard as stupid.",
+          "scale": "AGG"
+        }
+      ]
+    }
+  ],
+  "consistencyPairs": [
+    [
+      1,
+      151
+    ],
+    [
+      7,
+      157
+    ],
+    [
+      13,
+      163
+    ],
+    [
+      19,
+      169
+    ],
+    [
+      25,
+      175
+    ],
+    [
+      26,
+      101
+    ],
+    [
+      32,
+      107
+    ],
+    [
+      38,
+      113
+    ],
+    [
+      44,
+      119
+    ],
+    [
+      50,
+      125
+    ],
+    [
+      51,
+      201
+    ],
+    [
+      57,
+      207
+    ],
+    [
+      63,
+      213
+    ],
+    [
+      69,
+      219
+    ],
+    [
+      75,
+      225
+    ]
+  ],
+  "notes": "Key derived from statement content + EPPS design constraints (each ordered scale pair once). Items 8 and 23 differ from the standard answer-sheet layout; scored by content. No norms available."
+}
