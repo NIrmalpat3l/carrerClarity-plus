@@ -30,6 +30,7 @@ src/generated/
 
 .vercel
 .env*
+!.env.example
 
 # supabase cli cache
 supabase/.temp/
