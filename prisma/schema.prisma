@@ -116,3 +116,10 @@ model Attempt {
 
   @@unique([participantId, instrument])
 }
+
+/// Fixed-window rate-limit counters. Lives in the DB so limits hold across serverless instances.
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+}
