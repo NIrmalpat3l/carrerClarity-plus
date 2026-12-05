@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/*
+ * Career Clarity design tokens.
+ * Navy carries text and primary actions; orange is an accent only (it fails
+ * contrast as text on white), with --color-accent-ink for orange text.
+ */
+@theme {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+
+  --color-ink: #0b1f3a;
+  --color-ink-soft: #3d5470;
+  --color-muted: #5b7088;
+  --color-navy: #002048;
+  --color-navy-deep: #00122e;
+  --color-line: #dce5f0;
+  --color-line-strong: #c3d1e2;
+  --color-canvas: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-subtle: #eef3f8;
+
+  --color-accent: #f86000;
+  --color-accent-ink: #b84400;
+  --color-accent-soft: #fff3ea;
+  --color-accent-line: #ffd6bb;
+
+  --color-success: #0f7a4f;
+  --color-success-soft: #e7f6ee;
+  --color-warn: #9a5b00;
+  --color-warn-soft: #fff6e0;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+
+  --radius-card: 14px;
+  --shadow-card: 0 1px 2px rgb(11 31 58 / 0.04), 0 4px 16px rgb(11 31 58 / 0.05);
+  --shadow-lift: 0 10px 30px rgb(11 31 58 / 0.10);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+  }
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .print-break {
+    break-before: page;
+  }
+}
