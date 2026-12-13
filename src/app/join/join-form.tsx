@@ -2,7 +2,8 @@
 
 import { useActionState } from 'react';
 import { SubmitButton } from '@/components/client';
-import { Alert, Field, Input } from '@/components/ui';
+import { Alert, Field, Input, inputClass } from '@/components/ui';
+import { GENDERS } from '@/lib/genders';
 import { joinRoomAction } from './actions';
 
 export function JoinForm({ code }: { code: string }) {
@@ -31,8 +32,21 @@ export function JoinForm({ code }: { code: string }) {
         <Field label="Roll number" error={err.rollNo} hint="Use the same one if you rejoin">
           <Input name="rollNo" defaultValue={v.rollNo} required autoComplete="off" aria-invalid={!!err.rollNo} />
         </Field>
-        <Field label="Class (optional)" error={err.className}>
-          <Input name="className" defaultValue={v.className} placeholder="e.g. 10-A" autoComplete="off" />
+        <Field label="Class" error={err.className}>
+          <Input name="className" defaultValue={v.className} placeholder="e.g. 10" required autoComplete="off" aria-invalid={!!err.className} />
+        </Field>
+        <Field label="Age" error={err.age}>
+          <Input name="age" type="number" inputMode="numeric" min={8} max={40} defaultValue={v.age} required aria-invalid={!!err.age} />
+        </Field>
+        <Field label="Gender" error={err.gender}>
+          <select name="gender" defaultValue={v.gender ?? ''} required aria-invalid={!!err.gender} className={inputClass}>
+            <option value="" disabled>
+              Choose
+            </option>
+            {GENDERS.map((g) => (
+              <option key={g}>{g}</option>
+            ))}
+          </select>
         </Field>
       </div>
       <SubmitButton size="lg" className="w-full" pendingText="Joining…">

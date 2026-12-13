@@ -1,0 +1,227 @@
+{
+  "source": "Personality_Report_Backend_Final_225.xlsx",
+  "title": "Personality Assessment Profile",
+  "howToRead": "This test looks at 15 personal needs and preferences. There are no strengths or weaknesses here, and no score is good or bad. Each score only shows how strongly a style shows up for you. Use it to understand yourself, and talk it through with your counsellor.",
+  "profileHeading": "YOUR PERSONALITY PROFILE",
+  "max": 28,
+  "bands": [
+    {
+      "band": "Low",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "band": "Below Average",
+      "min": 5,
+      "max": 10
+    },
+    {
+      "band": "Average",
+      "min": 11,
+      "max": 18
+    },
+    {
+      "band": "Above Average",
+      "min": 19,
+      "max": 24
+    },
+    {
+      "band": "High",
+      "min": 25,
+      "max": 28
+    }
+  ],
+  "strongest": {
+    "start": "Your strongest styles:",
+    "none": "Your strongest styles: None of the 15 styles is above average. That is fine, because no score is good or bad."
+  },
+  "quieter": {
+    "start": "Your quieter styles:",
+    "end": "The next pages explain what each style means for you.",
+    "none": "Your quieter styles: None of the 15 styles is below average. The next pages explain what each style means for you."
+  },
+  "cardsHeading": "WHAT YOUR STYLES MEAN",
+  "remember": "Remember: this report comes from personality results only. Interests, abilities, values and opportunities matter too, so use this as a guide for discussion with your counsellor, not a final answer.",
+  "traits": [
+    {
+      "code": "ACH",
+      "name": "Achievement",
+      "meaning": "Achievement is the drive to do hard things well. People who score high like to set big goals, learn new skills and do their best. In your career, it shows how much you enjoy targets, competition and being recognised for good work.",
+      "forYou": {
+        "Low": "Big targets and tough competition don't push you much. You may enjoy work with a steady pace and simple, clear expectations.",
+        "Below Average": "You feel a little less pull toward tough goals than most people. You may like realistic goals and a calm pace better than heavy competition.",
+        "Average": "You like a mix of both. You can work hard on big goals when needed, but you don't need challenge all the time.",
+        "Above Average": "You like challenges and want to do good work more than most people. You are likely to stay motivated in jobs where you can grow and reach goals.",
+        "High": "You love challenges and want to do very well. You will likely enjoy demanding jobs with clear goals and recognition, but be careful not to push yourself too hard."
+      }
+    },
+    {
+      "code": "DEF",
+      "name": "Deference",
+      "meaning": "Deference means liking guidance and respecting rules and the usual way of doing things. People who score high listen to advice from seniors and like to know what is expected. In your career, it shows how you work with bosses and mentors, and whether you like clear rules or open, changing work.",
+      "forYou": {
+        "Low": "You don't wait for others to tell you what to do. You often question the usual way of doing things and like to try your own way.",
+        "Below Average": "You lean toward your own ideas more than set rules. You may like jobs where you can question things and find better ways.",
+        "Average": "You can follow advice and also use your own judgement. You can fit well in both strict and flexible workplaces.",
+        "Above Average": "You value advice and the usual ways of working a bit more than most people. You are likely to feel comfortable in jobs with clear rules and guidance.",
+        "High": "You value advice, mentors and set rules a lot. You will likely do well in jobs with clear guidance, but you may need more confidence to share your own ideas."
+      }
+    },
+    {
+      "code": "ORD",
+      "name": "Order",
+      "meaning": "Order means liking plans, neatness and well-organised work. People who score high like schedules, tidy things and clear steps. In your career, it shows whether you enjoy routines and clear processes or prefer flexible work.",
+      "forYou": {
+        "Low": "You like relaxed, flexible work without strict plans. Rules, routines and lots of paperwork may feel tiring.",
+        "Below Average": "You are a little more relaxed about plans than most people. You likely work best when you can choose how and when to do things.",
+        "Average": "You like some planning, about the same as most people. You can work well in both organised and flexible settings.",
+        "Above Average": "You like plans and neat, organised work more than most people. You are likely to feel comfortable in jobs with clear steps and schedules.",
+        "High": "You really like plans, neatness and clear routines. You will likely do well in jobs that need care and accuracy, but sudden changes may stress you."
+      }
+    },
+    {
+      "code": "EXH",
+      "name": "Exhibition",
+      "meaning": "Exhibition means enjoying attention and being noticed. People who score high like telling stories, speaking up and being in the spotlight. In your career, it shows how comfortable you are with presenting, selling or performing, or whether you prefer quiet work in the background.",
+      "forYou": {
+        "Low": "You like to stay out of the spotlight. Speaking in front of people or being very visible may feel uncomfortable.",
+        "Below Average": "You are less drawn to attention than most people. You may enjoy quiet or behind-the-scenes work, and presenting may need some practice.",
+        "Average": "You are fine being noticed when the work needs it, but you don't need to be the centre of attention.",
+        "Above Average": "You are more comfortable than most people with being noticed and speaking up. You are likely to handle presenting and meeting people well.",
+        "High": "You enjoy attention and love sharing ideas in front of others. You will likely enjoy jobs where you speak, perform or meet many people."
+      }
+    },
+    {
+      "code": "AUT",
+      "name": "Autonomy",
+      "meaning": "Autonomy means wanting freedom to make your own choices. People who score high like to plan their own work and don't like being controlled. In your career, it shows how much freedom you need and how you feel when someone watches your work closely.",
+      "forYou": {
+        "Low": "You are happy to follow other people's decisions and clear instructions. Jobs with set tasks are likely to suit you.",
+        "Below Average": "You are fine working within other people's plans and rules. You don't strongly need freedom in your work.",
+        "Average": "You like some freedom, but you are also happy to work under guidance or in a team.",
+        "Above Average": "You like making your own choices more than most people. You will likely work best when you have room to decide how to do your work.",
+        "High": "You really want freedom in your work. You will likely enjoy running your own projects, but you may feel stuck if someone controls every step."
+      }
+    },
+    {
+      "code": "AFF",
+      "name": "Affiliation",
+      "meaning": "Affiliation means enjoying close friends and being part of a group. People who score high like working together and feel good around friendly people. In your career, it shows how much you enjoy teamwork and meeting people, compared with working alone.",
+      "forYou": {
+        "Low": "You strongly prefer working alone. Working in big teams or meeting many people may tire you.",
+        "Below Average": "You feel comfortable alone or with a few close people. You may like independent work more than big groups or lots of networking.",
+        "Average": "You enjoy teamwork and working alone about equally. You can fit in both team jobs and solo jobs.",
+        "Above Average": "You enjoy being part of a team more than most people. You are likely to feel good in workplaces where people help each other.",
+        "High": "You really enjoy working with others and belonging to a group. You will likely do best in team-based jobs with friendly colleagues."
+      }
+    },
+    {
+      "code": "INT",
+      "name": "Intraception",
+      "meaning": "Intraception means being curious about why people, including you, feel and act the way they do. People who score high think about feelings and the reasons behind behaviour. In your career, it shows how well you understand people, and whether you enjoy people-focused work or prefer practical tasks.",
+      "forYou": {
+        "Low": "You think more about facts and tasks than about feelings. You are likely to enjoy practical, hands-on work.",
+        "Below Average": "You think less about people's feelings than most people. You may prefer simple, practical ways of looking at things.",
+        "Average": "You can understand people when needed without overthinking. You can fit both people-focused and task-focused jobs.",
+        "Above Average": "You think about feelings and the reasons behind behaviour more than most people. This can help in jobs where understanding people matters.",
+        "High": "You are very curious about people and why they act the way they do. This is a strength in jobs like counselling, teaching or HR, but you may overthink or feel tired in very people-heavy work."
+      }
+    },
+    {
+      "code": "SUC",
+      "name": "Succorance",
+      "meaning": "Succorance means wanting help, support and encouragement when things get hard. People who score high like having someone to guide and cheer them on. In your career, it shows how you use feedback and support, and how you feel when you solve problems alone.",
+      "forYou": {
+        "Low": "You solve problems by yourself and rarely ask for help. This is good for independent work, but you may miss useful advice.",
+        "Below Average": "You usually try to solve problems on your own first. A mentor can still help you grow in your career.",
+        "Average": "You ask for help when you need it, and you can also manage on your own.",
+        "Above Average": "You value support, advice and encouragement a bit more than most people. You are likely to do well with a helpful manager or mentor.",
+        "High": "You feel your best when you get support and encouragement. You will likely do well in friendly workplaces with a good mentor, and it helps to build confidence to work alone too."
+      }
+    },
+    {
+      "code": "DOM",
+      "name": "Dominance",
+      "meaning": "Dominance means taking the lead and guiding others. People who score high speak up, make decisions and like to influence the group. In your career, it shows how natural leading, managing or negotiating feels to you, compared with being a team member.",
+      "forYou": {
+        "Low": "You prefer to follow or support rather than lead. You will likely do well as a team member without having to direct others.",
+        "Below Average": "You are less likely than most people to take charge. You may like supporting roles, and you can still build leadership skills with practice.",
+        "Average": "You are comfortable leading and also stepping back, depending on the situation.",
+        "Above Average": "You are more ready than most people to take charge and guide others. You are likely to feel comfortable in leader roles.",
+        "High": "You naturally take the lead and influence others. You will likely enjoy leading and managing, but remember to listen to others too."
+      }
+    },
+    {
+      "code": "ABA",
+      "name": "Abasement",
+      "meaning": "Abasement means feeling guilty easily, taking the blame, or giving in to avoid a fight. People who score high say sorry quickly and are hard on themselves. In your career, it shows how you handle criticism, mistakes and disagreements.",
+      "forYou": {
+        "Low": "You rarely blame yourself or give in just to avoid an argument. Make a habit of thinking about feedback, so you can learn from it.",
+        "Below Average": "You are less likely than most people to take the blame or give in. This shows confidence, but listen carefully to feedback too.",
+        "Average": "You take responsibility for mistakes and also stand up for yourself in a balanced way.",
+        "Above Average": "You are a little more likely than most people to take the blame or avoid arguments. Practise speaking up for your ideas and your work.",
+        "High": "You often take the blame and avoid conflict. This makes you easy to work with, but you may need to practise speaking up and standing up for yourself."
+      }
+    },
+    {
+      "code": "NUR",
+      "name": "Nurturance",
+      "meaning": "Nurturance means caring for others by helping, supporting and being kind. People who score high notice when others need help and enjoy looking after them. In your career, it shows how much you enjoy helping work compared with work on tasks, data or ideas.",
+      "forYou": {
+        "Low": "Helping others is not your main reason for working. You may like jobs about tasks or ideas more than looking after people.",
+        "Below Average": "You are less drawn to caring work than most people. You may prefer jobs about tasks, systems or ideas.",
+        "Average": "Your caring side is at a normal level. Helping jobs are possible but not the only fit, so see what really gives you energy.",
+        "Above Average": "You like helping and supporting others more than most people. You may find meaning in jobs that focus on people.",
+        "High": "You really enjoy helping and caring for others. You will likely find meaning in jobs like healthcare, teaching or support work."
+      }
+    },
+    {
+      "code": "CHG",
+      "name": "Change",
+      "meaning": "Change means liking new things, such as new places, routines and people. People who score high get bored with doing the same thing again and again. In your career, it shows how you feel about travel, moving and changing work, compared with stable, steady work.",
+      "forYou": {
+        "Low": "You strongly prefer steady, familiar routines. Moving often or constant change may feel stressful.",
+        "Below Average": "You like familiar routines and places. You are likely to do better in stable, predictable work.",
+        "Average": "You enjoy some variety and can also settle into routines. You can fit in both steady and changing jobs.",
+        "Above Average": "You enjoy new things more than most people. You are likely to feel comfortable in jobs with change and variety.",
+        "High": "You love variety and new experiences. You will likely enjoy fast-changing jobs with new people, projects or places."
+      }
+    },
+    {
+      "code": "END",
+      "name": "Endurance",
+      "meaning": "Endurance means sticking to a task until it is finished, even when it takes long or moves slowly. People who score high are patient and don't like leaving work half-done. In your career, it shows how well you handle long projects and detailed work.",
+      "forYou": {
+        "Low": "You like short tasks with quick results. Long, slow projects may be hard to keep going with.",
+        "Below Average": "You may lose energy on long or repeated tasks. You will likely do better when big tasks are broken into small goals.",
+        "Average": "You can stick with long tasks when needed. You also know when to try a new way.",
+        "Above Average": "You stay with tasks longer than most people. This helps in long projects, but remember to take rest too.",
+        "High": "You keep going until the work is done, even when it is hard or slow. This suits long, demanding work, but remember to rest and try a new way when needed."
+      }
+    },
+    {
+      "code": "HET",
+      "name": "Heterosexuality",
+      "meaning": "This trait is about interest in social activities and friendships with the opposite sex. In your career, it shows how comfortable you are with social events, meeting people and mixed-gender workplaces. It has little link to the kind of job that suits you.",
+      "forYou": {
+        "Low": "You show little interest in social activities. Social events and networking may not appeal to you, and you can build these skills slowly if a job needs them.",
+        "Below Average": "Your interest here is a little below average, which is common and nothing to worry about. You may like social work events less than most people.",
+        "Average": "Your comfort with social activities is normal. It should not limit your career choices.",
+        "Above Average": "You are more interested in social activities than most people. This can help in jobs where you meet many people.",
+        "High": "You are very comfortable and interested in social activities. This can help in jobs that need meeting people and networking."
+      }
+    },
+    {
+      "code": "AGG",
+      "name": "Aggression",
+      "meaning": "Aggression means arguing, criticising openly or reacting strongly when upset or when you disagree. People who score high say what they feel directly. In your career, it shows how you handle fights, debates and negotiations, and how calm you stay in a team.",
+      "forYou": {
+        "Low": "You rarely argue or react strongly. This is good for friendly workplaces, but jobs that need firm, direct talk may need practice.",
+        "Below Average": "You are calmer than most people when you disagree. Practise speaking firmly when a situation is tense.",
+        "Average": "You can say you disagree when needed without being harsh. You handle disagreements in a balanced way.",
+        "Above Average": "You speak your disagreement more openly than most people. This can help in debates and negotiations, but watch your tone in teams.",
+        "High": "You say what you think openly and strongly. This can help in debates and negotiations, but practise staying calm and polite in teams."
+      }
+    }
+  ]
+}

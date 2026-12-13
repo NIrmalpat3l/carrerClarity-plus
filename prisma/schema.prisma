@@ -84,6 +84,8 @@ model Participant {
   name        String
   rollNo      String
   className   String?
+  age         Int?
+  gender      String?
   sessionHash String?   @unique
   joinedAt    DateTime  @default(now())
   lastSeenAt  DateTime  @default(now())

@@ -6,9 +6,10 @@ import { db } from '@/server/db';
 import { requireCounsellor } from '@/server/auth/counsellor';
 import { getOwnedRoom } from '@/server/rooms';
 import { finalizeIfExpired } from '@/server/attempts';
-import { Report } from '@/components/report';
+import { ReportOverview } from '@/components/report-overview';
+import { loadReport } from '@/server/report';
 import { Badge, ButtonLink, Card } from '@/components/ui';
-import { ConfirmSubmit, PrintButton } from '@/components/client';
+import { ConfirmSubmit } from '@/components/client';
 import { removeParticipantAction, resetAttemptAction, signOutParticipantAction } from '../../../actions';
 
 export const metadata: Metadata = { title: 'Student report' };
@@ -23,6 +24,10 @@ export default async function StudentReport({ params }: { params: Promise<{ room
 
   const attempts = await Promise.all(participant.attempts.map(finalizeIfExpired));
   const instruments = room.instruments.filter(isInstrumentId);
+  const report = await loadReport(participant, attempts);
+  const details = [participant.age ? `${participant.age} years` : null, participant.gender, participant.className ? `Class ${participant.className}` : null]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
     <>
@@ -30,7 +35,6 @@ export default async function StudentReport({ params }: { params: Promise<{ room
         <ButtonLink href={`/counsellor/rooms/${room.id}`} variant="ghost" size="sm" className="-ml-3">
           <ArrowLeft className="size-4" aria-hidden /> {room.name}
         </ButtonLink>
-        <PrintButton />
       </div>
 
       <div className="mb-8">
@@ -38,7 +42,7 @@ export default async function StudentReport({ params }: { params: Promise<{ room
         <h1 className="mt-1.5 text-3xl font-semibold tracking-tight">{participant.name}</h1>
         <p className="mt-1 text-muted">
           Roll no. {participant.rollNo}
-          {participant.className ? ` · ${participant.className}` : ''} · {room.name}
+          {details ? ` · ${details}` : ''} · {room.name}
         </p>
       </div>
 
@@ -73,7 +77,7 @@ export default async function StudentReport({ params }: { params: Promise<{ room
         </ul>
       </Card>
 
-      <Report attempts={attempts} audience="counsellor" />
+      <ReportOverview report={report} audience="counsellor" pdfHref={`/counsellor/rooms/${room.id}/students/${participant.id}/report.pdf`} />
 
       <section className="no-print mt-12 flex flex-wrap gap-3 border-t border-line pt-6">
         <form action={signOutParticipantAction}>

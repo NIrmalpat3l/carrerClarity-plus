@@ -1,5 +1,5 @@
 import 'server-only';
-import bands from './content/aptitude-bands.json';
+import { aptitudeBand } from '@/report/build';
 import { getMeta, type AptitudeSubtest, type InstrumentId } from './catalog';
 import { aptitudeItems, interestContent, personalityContent, valuesContent } from './content';
 import type {
@@ -16,7 +16,7 @@ import type {
  * Bump when scoring logic or keys change, so stored results can be traced
  * back to the rules that produced them.
  */
-export const SCORING_VERSION = '2026.12.1';
+export const SCORING_VERSION = '2026.12.2';
 
 export function scoreInterest(answers: Answers): InterestResult {
   const { factors, items } = interestContent;
@@ -104,8 +104,7 @@ export function scoreValues(answers: Answers): ValuesResult {
 }
 
 export function aptitudeLevel(subtest: AptitudeSubtest, correct: number): string {
-  const band = bands.subtests[subtest].bands.find((b) => correct >= b.rawMin && correct <= b.rawMax);
-  return band?.level ?? 'Unrated';
+  return aptitudeBand(subtest, correct);
 }
 
 export function scoreAptitude(subtest: AptitudeSubtest, answers: Answers): AptitudeResult {

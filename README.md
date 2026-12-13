@@ -1,6 +1,6 @@
 # Career Clarity
 
-Counsellor-run career assessments. A counsellor creates a **room**, picks the assessments, and gets a **room code**. Students join from any device with the code plus their name and roll number. No student accounts are needed. Answers are saved as they go, scored on the server, and shown to the counsellor as a printable report.
+Counsellor-run career assessments. A counsellor creates a **room**, picks the assessments, and gets a **room code**. Students join from any device with the code plus their name and roll number. No student accounts are needed. Answers are saved as they go and scored on the server. The counsellor gets one combined PDF report per student: aptitude, interest and personality profiles, plus a stream recommendation for after Class 10.
 
 Assessments: Interest Record (R. P. Singh), EPPS personal preferences, Work Values, and five DAT aptitude subtests (verbal, numerical, abstract, spatial, mechanical).
 
@@ -42,6 +42,10 @@ src/
     content.ts          strips keys before anything reaches the browser
     scoring.ts          pure scoring functions (unit-tested)
     SCORING-SOURCES.md  where each key/norm came from, and what's missing
+  report/               the combined report
+    config/*.json       rules and wording, generated from the counsellor's workbooks
+    build.ts            scores -> report model, including the stream engine (unit-tested)
+    pdf.tsx             the A4 PDF (react-pdf); fonts and logo in assets/
   server/               server-only domain logic
     auth/               counsellor sessions, student device sessions, tokens
     attempts.ts         start / autosave / submit, deadlines, expiry
@@ -66,16 +70,16 @@ prisma/schema.prisma    User, Session, Invite, Room, Participant, Attempt
 - **Counsellors see only their own rooms.** Admins see all rooms. Every room action re-checks ownership.
 - Sessions and invite tokens are stored as SHA-256 hashes. Passwords use bcrypt. Login, join and invite acceptance are rate-limited in Postgres, so the limits hold across serverless instances.
 
-## Scoring: known limits
+## Scoring and the report
 
-See [src/instruments/SCORING-SOURCES.md](src/instruments/SCORING-SOURCES.md). In short:
+The counsellor's Excel workbooks in `docs/` define the scoring, the report wording and the stream engine. `scripts/import-report-config.py` copies them into `src/report/config/` (`pip install openpyxl`, then `python scripts/import-report-config.py`). Rerun it whenever a workbook changes, then `npm test`. Details and open items are in [src/instruments/SCORING-SOURCES.md](src/instruments/SCORING-SOURCES.md).
 
-- **EPPS:** the scale key was rebuilt from item content and the test's design: every ordered pair of scales appears exactly once, with 15 consistency repeats. All of it is verified by tests. Items 8 and 23 differ from the standard answer-sheet layout and are scored by content. No norms were supplied, so scores are shown relative to the student's other needs.
-- **Interest Record:** raw scores out of 48 per area. The stanine conversion table was missing from the supplied manual.
-- **DAT:** levels come from the supplied 5-band scoring table. A raw score of 0 counts as Low, and the overlapping boundary (18) goes to the lower band.
-- **Work Values:** lists the values rated "always important". The instrument has no numeric scoring.
+- Reports are rebuilt from the stored answers each time they're opened, so rule changes reach every student.
+- A report is **held** when the personality consistency score is below 10/15. The counsellor still sees it, but the student can't open it, even if the room shows results to students.
+- The stream recommendation appears once a student has finished all five aptitude tests, the interest test and the personality test.
+- `node --import tsx scripts/render-sample-report.tsx out.pdf` renders a report from the sample scores, to check the layout.
 
-Bump `SCORING_VERSION` in `scoring.ts` whenever keys or rules change. Every stored result records the version that produced it.
+Bump `SCORING_VERSION` in `scoring.ts` whenever item keys change.
 
 ## Deployment
 

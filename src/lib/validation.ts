@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { INSTRUMENT_IDS } from '@/instruments/catalog';
+import { GENDERS } from './genders';
 
 const trimmed = (max: number) => z.string().trim().min(1, 'Required').max(max, `Keep it under ${max} characters`);
 const optionalText = (max: number) =>
@@ -13,7 +14,9 @@ export const joinSchema = z.object({
   code: z.string().trim().min(4, 'Enter the room code from your counsellor').max(20),
   name: trimmed(80),
   rollNo: trimmed(30),
-  className: optionalText(40),
+  className: trimmed(40),
+  age: z.coerce.number({ error: 'Enter your age' }).int('Enter your age in years').min(8, 'Enter your age in years').max(40, 'Enter your age in years'),
+  gender: z.enum(GENDERS, { error: 'Choose one' }),
 });
 
 export const loginSchema = z.object({

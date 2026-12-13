@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, Copy, Loader2, Printer } from 'lucide-react';
+import { Check, Copy, Loader2 } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { useFormStatus } from 'react-dom';
 import { buttonClass } from './ui';
@@ -41,14 +41,6 @@ export function CopyButton({ value, label = 'Copy', className }: { value: string
     >
       {copied ? <Check className="size-4 text-success" aria-hidden /> : <Copy className="size-4" aria-hidden />}
       <span aria-live="polite">{copied ? 'Copied' : label}</span>
-    </button>
-  );
-}
-
-export function PrintButton() {
-  return (
-    <button type="button" onClick={() => window.print()} className={buttonClass('secondary', 'md', 'no-print')}>
-      <Printer className="size-4" aria-hidden /> Print / save PDF
     </button>
   );
 }

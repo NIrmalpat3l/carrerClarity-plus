@@ -1,0 +1,468 @@
+{
+  "source": "Stream_Recommendation_Engine_v1.0.xlsx",
+  "version": "1.0",
+  "bands": [
+    "Low",
+    "Below Average",
+    "Average",
+    "Above Average",
+    "High"
+  ],
+  "bandPoints": [
+    0,
+    25,
+    50,
+    75,
+    100
+  ],
+  "aptitudeNorms": {
+    "verbal": {
+      "starts": [
+        0,
+        3,
+        7,
+        15,
+        19
+      ],
+      "max": 20
+    },
+    "numerical": {
+      "starts": [
+        0,
+        3,
+        7,
+        15,
+        19
+      ],
+      "max": 20
+    },
+    "abstract": {
+      "starts": [
+        0,
+        3,
+        7,
+        15,
+        19
+      ],
+      "max": 20
+    },
+    "spatial": {
+      "starts": [
+        0,
+        3,
+        7,
+        20,
+        24
+      ],
+      "max": 25
+    },
+    "mechanical": {
+      "starts": [
+        0,
+        4,
+        9,
+        22,
+        27
+      ],
+      "max": 30
+    }
+  },
+  "eppsStarts": [
+    0,
+    5,
+    11,
+    19,
+    25
+  ],
+  "aptitudeShare": 0.6,
+  "fitBands": {
+    "best": 75,
+    "good": 60,
+    "moderate": 45
+  },
+  "capValues": {
+    "None": 100,
+    "Good": 74,
+    "Moderate": 59,
+    "Low": 44
+  },
+  "interestBorderlineGap": 2,
+  "consistencyMinimum": 10,
+  "commerceTieGap": 3,
+  "rankPoints": [
+    3,
+    2,
+    1
+  ],
+  "aptitudeLineMinWeight": 15,
+  "page2MinimumFit": 60,
+  "streams": [
+    {
+      "name": "Science with Maths",
+      "aptitudeWeights": {
+        "verbal": 10,
+        "numerical": 35,
+        "abstract": 25,
+        "spatial": 15,
+        "mechanical": 15
+      },
+      "interestWeights": {
+        "Mechanical": 35,
+        "Business": 0,
+        "Scientific": 65,
+        "Aesthetic": 0,
+        "Social": 0,
+        "Clerical": 0,
+        "Outdoor": 0
+      },
+      "numericalCap": {
+        "Low": "Moderate",
+        "Below Average": "Good",
+        "Average": "None",
+        "Above Average": "None",
+        "High": "None"
+      },
+      "leaveOutAtNumericalPoints": 101,
+      "meaning": "Science with Maths is for students who like to understand how things work, solve problems step by step and work with numbers and ideas. It opens doors to engineering, technology, data and research.",
+      "subjects": "Physics, Chemistry, Maths, English, Computer Science"
+    },
+    {
+      "name": "Science with Biology",
+      "aptitudeWeights": {
+        "verbal": 25,
+        "numerical": 20,
+        "abstract": 25,
+        "spatial": 20,
+        "mechanical": 10
+      },
+      "interestWeights": {
+        "Mechanical": 0,
+        "Business": 0,
+        "Scientific": 45,
+        "Aesthetic": 0,
+        "Social": 30,
+        "Clerical": 0,
+        "Outdoor": 25
+      },
+      "numericalCap": {
+        "Low": "Good",
+        "Below Average": "None",
+        "Average": "None",
+        "Above Average": "None",
+        "High": "None"
+      },
+      "leaveOutAtNumericalPoints": 101,
+      "meaning": "Science with Biology is for students who are curious about living things, the human body and nature, and who like to understand how life works. It opens doors to medicine, healthcare, biotechnology, life sciences and research.",
+      "subjects": "Physics, Chemistry, Biology, English, Physical Education"
+    },
+    {
+      "name": "Commerce with Maths",
+      "aptitudeWeights": {
+        "verbal": 20,
+        "numerical": 50,
+        "abstract": 20,
+        "spatial": 5,
+        "mechanical": 5
+      },
+      "interestWeights": {
+        "Mechanical": 0,
+        "Business": 65,
+        "Scientific": 0,
+        "Aesthetic": 0,
+        "Social": 0,
+        "Clerical": 35,
+        "Outdoor": 0
+      },
+      "numericalCap": {
+        "Low": "Moderate",
+        "Below Average": "Good",
+        "Average": "None",
+        "Above Average": "None",
+        "High": "None"
+      },
+      "leaveOutAtNumericalPoints": 101,
+      "meaning": "Commerce with Maths is for students who like business, money and decision-making, and who are comfortable with numbers. It leads to finance, management, economics and entrepreneurship.",
+      "subjects": "Accountancy, Business Studies, Economics, Maths, English"
+    },
+    {
+      "name": "Commerce without Maths",
+      "aptitudeWeights": {
+        "verbal": 45,
+        "numerical": 15,
+        "abstract": 30,
+        "spatial": 5,
+        "mechanical": 5
+      },
+      "interestWeights": {
+        "Mechanical": 0,
+        "Business": 65,
+        "Scientific": 0,
+        "Aesthetic": 0,
+        "Social": 0,
+        "Clerical": 35,
+        "Outdoor": 0
+      },
+      "numericalCap": {
+        "Low": "None",
+        "Below Average": "None",
+        "Average": "None",
+        "Above Average": "Good",
+        "High": "Good"
+      },
+      "leaveOutAtNumericalPoints": 75,
+      "meaning": "Commerce without Maths is for students who like business, money and organisation, and who prefer language, reasoning and practical business ideas over heavy mathematics. It leads to accounting, company secretaryship, law, banking, marketing and management.",
+      "subjects": "Accountancy, Business Studies, Economics, English, Informatics Practices or Entrepreneurship"
+    },
+    {
+      "name": "Humanities & Arts",
+      "aptitudeWeights": {
+        "verbal": 45,
+        "numerical": 10,
+        "abstract": 25,
+        "spatial": 15,
+        "mechanical": 5
+      },
+      "interestWeights": {
+        "Mechanical": 0,
+        "Business": 0,
+        "Scientific": 0,
+        "Aesthetic": 50,
+        "Social": 50,
+        "Clerical": 0,
+        "Outdoor": 0
+      },
+      "numericalCap": {
+        "Low": "None",
+        "Below Average": "None",
+        "Average": "None",
+        "Above Average": "None",
+        "High": "None"
+      },
+      "leaveOutAtNumericalPoints": 101,
+      "meaning": "Humanities & Arts is for students who like to understand people, society, language and creative expression. It leads to law, psychology, journalism, design, teaching, civil services and the arts.",
+      "subjects": "Any 3 of History, Political Science, Geography, Psychology, Sociology, Economics, Fine Arts, plus English"
+    }
+  ],
+  "aptitudeLines": {
+    "verbal": {
+      "strong": "Your verbal skills are strong, which helps with reading, writing and explaining ideas.",
+      "weak": "Your verbal skills are below average, so regular reading and writing practice will help."
+    },
+    "numerical": {
+      "strong": "Your number skills are strong.",
+      "weak": "Your numerical skills are below average, so extra practice in maths will be needed."
+    },
+    "abstract": {
+      "strong": "You reason well with patterns and ideas.",
+      "weak": "Your abstract reasoning is below average, so practice with patterns and concepts will help."
+    },
+    "spatial": {
+      "strong": "You picture shapes and space well.",
+      "weak": "Your spatial skills are below average, so diagrams and visual practice will help."
+    },
+    "mechanical": {
+      "strong": "Your mechanical reasoning is strong, which helps in practical and lab work.",
+      "weak": "Your mechanical reasoning is below average, so practical and lab work may need extra hands-on practice."
+    }
+  },
+  "eppsLines": [
+    {
+      "trait": "Achievement",
+      "favourable": "High",
+      "strong": "You set high goals and like doing hard things well.",
+      "weak": "You may need to set clearer goals and push yourself through difficult tasks.",
+      "relevance": {
+        "Science with Maths": 3,
+        "Science with Biology": 3,
+        "Commerce with Maths": 3,
+        "Commerce without Maths": 2,
+        "Humanities & Arts": 2
+      }
+    },
+    {
+      "trait": "Deference",
+      "favourable": "High",
+      "strong": "You follow guidance well and respect experienced people.",
+      "weak": "You like to do things your own way, so following fixed rules and routines may need patience.",
+      "relevance": {
+        "Science with Maths": 0,
+        "Science with Biology": 1,
+        "Commerce with Maths": 1,
+        "Commerce without Maths": 1,
+        "Humanities & Arts": 0
+      }
+    },
+    {
+      "trait": "Order",
+      "favourable": "High",
+      "strong": "You plan well and keep your work organised.",
+      "weak": "Keeping your work and time organised may need extra effort.",
+      "relevance": {
+        "Science with Maths": 2,
+        "Science with Biology": 2,
+        "Commerce with Maths": 3,
+        "Commerce without Maths": 3,
+        "Humanities & Arts": 1
+      }
+    },
+    {
+      "trait": "Exhibition",
+      "favourable": "High",
+      "strong": "You are comfortable speaking up and being noticed.",
+      "weak": "Presenting and speaking in front of others may need practice.",
+      "relevance": {
+        "Science with Maths": 0,
+        "Science with Biology": 1,
+        "Commerce with Maths": 2,
+        "Commerce without Maths": 2,
+        "Humanities & Arts": 2
+      }
+    },
+    {
+      "trait": "Autonomy",
+      "favourable": "High",
+      "strong": "You like to work independently and take your own decisions.",
+      "weak": "You may prefer guidance and teamwork over fully independent work.",
+      "relevance": {
+        "Science with Maths": 2,
+        "Science with Biology": 1,
+        "Commerce with Maths": 2,
+        "Commerce without Maths": 1,
+        "Humanities & Arts": 2
+      }
+    },
+    {
+      "trait": "Affiliation",
+      "favourable": "High",
+      "strong": "You enjoy working with people and building friendships.",
+      "weak": "Teamwork and building networks may need conscious effort.",
+      "relevance": {
+        "Science with Maths": 0,
+        "Science with Biology": 2,
+        "Commerce with Maths": 1,
+        "Commerce without Maths": 2,
+        "Humanities & Arts": 2
+      }
+    },
+    {
+      "trait": "Intraception",
+      "favourable": "High",
+      "strong": "You enjoy asking why and how, and understanding ideas and people.",
+      "weak": "You may need to slow down and think more deeply about ideas and people.",
+      "relevance": {
+        "Science with Maths": 3,
+        "Science with Biology": 2,
+        "Commerce with Maths": 1,
+        "Commerce without Maths": 1,
+        "Humanities & Arts": 3
+      }
+    },
+    {
+      "trait": "Succorance",
+      "favourable": "Low",
+      "strong": "You are self-reliant and manage well without much support.",
+      "weak": "You may look for a lot of support from others, so building self-reliance will help.",
+      "relevance": {
+        "Science with Maths": 1,
+        "Science with Biology": 1,
+        "Commerce with Maths": 1,
+        "Commerce without Maths": 1,
+        "Humanities & Arts": 1
+      }
+    },
+    {
+      "trait": "Dominance",
+      "favourable": "High",
+      "strong": "You like to lead and take decisions.",
+      "weak": "Taking the lead and putting forward your views may need practice.",
+      "relevance": {
+        "Science with Maths": 1,
+        "Science with Biology": 1,
+        "Commerce with Maths": 3,
+        "Commerce without Maths": 2,
+        "Humanities & Arts": 1
+      }
+    },
+    {
+      "trait": "Abasement",
+      "favourable": "Low",
+      "strong": "You are confident and do not blame yourself easily.",
+      "weak": "You may be hard on yourself when things go wrong, so try to learn from mistakes without self-blame.",
+      "relevance": {
+        "Science with Maths": 1,
+        "Science with Biology": 1,
+        "Commerce with Maths": 1,
+        "Commerce without Maths": 1,
+        "Humanities & Arts": 1
+      }
+    },
+    {
+      "trait": "Nurturance",
+      "favourable": "High",
+      "strong": "You care about helping and supporting others.",
+      "weak": "Helping and caring for others is not a strong driver for you, which matters in people-focused work.",
+      "relevance": {
+        "Science with Maths": 0,
+        "Science with Biology": 3,
+        "Commerce with Maths": 0,
+        "Commerce without Maths": 1,
+        "Humanities & Arts": 3
+      }
+    },
+    {
+      "trait": "Change",
+      "favourable": "High",
+      "strong": "You enjoy new ideas and variety.",
+      "weak": "You prefer familiar routines, so adapting to new methods may need effort.",
+      "relevance": {
+        "Science with Maths": 1,
+        "Science with Biology": 1,
+        "Commerce with Maths": 2,
+        "Commerce without Maths": 2,
+        "Humanities & Arts": 3
+      }
+    },
+    {
+      "trait": "Endurance",
+      "favourable": "High",
+      "strong": "You stay patiently with a task until it is done.",
+      "weak": "Long, repetitive study may feel tiring, so build steady study habits.",
+      "relevance": {
+        "Science with Maths": 3,
+        "Science with Biology": 3,
+        "Commerce with Maths": 2,
+        "Commerce without Maths": 2,
+        "Humanities & Arts": 2
+      }
+    },
+    {
+      "trait": "Aggression",
+      "favourable": "Low",
+      "strong": "You stay calm and tactful when you disagree with someone.",
+      "weak": "You may react strongly in disagreements, so tact will help in teamwork.",
+      "relevance": {
+        "Science with Maths": 0,
+        "Science with Biology": 0,
+        "Commerce with Maths": 1,
+        "Commerce without Maths": 1,
+        "Humanities & Arts": 0
+      }
+    }
+  ],
+  "lines": {
+    "interestMatch": "Your top interests ({list}) match this stream.",
+    "interestNoMatch": "None of your top 3 interests is directly linked to this stream, so explore it carefully with your counsellor.",
+    "noStandout": "No clear standout from the test results for this stream.",
+    "noCaution": "No major caution from the test results.",
+    "bestFitOne": "Your best-fit stream: {A}.",
+    "bestFitTwo": "Your best-fit streams: {A} and {B}.",
+    "noClearFit": "No stream shows a clear fit yet. Please discuss your results with your counsellor.",
+    "noGoodFit": "No stream reached Good Fit. Please discuss your results with your counsellor."
+  },
+  "title": "Stream Recommendation",
+  "howToRead": "We combined your interest, aptitude and personality results to see which streams suit you best after Class 10. A stream fits well when what you enjoy, what you do well and how you like to work all point the same way. Use it to understand yourself, and talk it through with your counsellor.",
+  "profileHeading": "YOUR STREAM FIT PROFILE",
+  "nextPage": "The next page explains what each stream means for you.",
+  "cardsHeading": "WHAT YOUR BEST-FIT STREAMS MEAN",
+  "remember": "This report comes from your test results only. Marks, values, family situation and the courses available near you matter too, so use this as a guide for discussion with your counsellor, not a final answer."
+}

@@ -79,7 +79,7 @@
   "items": [
     {
       "id": 1,
-      "scored": false,
+      "scored": true,
       "options": [
         {
           "key": "A",
@@ -175,7 +175,7 @@
     },
     {
       "id": 7,
-      "scored": false,
+      "scored": true,
       "options": [
         {
           "key": "A",
@@ -200,8 +200,8 @@
         },
         {
           "key": "B",
-          "text": "I like to be independent of others in deciding what I want to do.",
-          "scale": "AUT"
+          "text": "I like to follow instructions and to do what is expected of me.",
+          "scale": "DEF"
         }
       ]
     },
@@ -271,7 +271,7 @@
     },
     {
       "id": 13,
-      "scored": false,
+      "scored": true,
       "options": [
         {
           "key": "A",
@@ -367,7 +367,7 @@
     },
     {
       "id": 19,
-      "scored": false,
+      "scored": true,
       "options": [
         {
           "key": "A",
@@ -440,8 +440,8 @@
         },
         {
           "key": "B",
-          "text": "I like to follow instructions and to do what is expected of me.",
-          "scale": "DEF"
+          "text": "I like to be independent of others in deciding what I want to do.",
+          "scale": "AUT"
         }
       ]
     },
@@ -463,7 +463,7 @@
     },
     {
       "id": 25,
-      "scored": false,
+      "scored": true,
       "options": [
         {
           "key": "A",
@@ -568,7 +568,7 @@
         },
         {
           "key": "B",
-          "text": "I like to judge people by why they do something, not by what they actually do.",
+          "text": "I like to judge people by why they do something—not by what they actually do.",
           "scale": "INT"
         }
       ]
@@ -1352,7 +1352,7 @@
         },
         {
           "key": "B",
-          "text": "I like to solve puzzles and problems that other people have difficulty with.",
+          "text": "I like to solve puzzles that other people have difficulty with.",
           "scale": "ACH"
         }
       ]
@@ -1800,7 +1800,7 @@
         },
         {
           "key": "B",
-          "text": "I like to judge people by why they do something, not by what they actually do.",
+          "text": "I like to judge people by why they do something—not by what they actually do.",
           "scale": "INT"
         }
       ]
@@ -1859,7 +1859,7 @@
       "options": [
         {
           "key": "A",
-          "text": "I like to judge people by why they do something, not by what they actually do.",
+          "text": "I like to judge people by why they do something—not by what they actually do.",
           "scale": "INT"
         },
         {
@@ -2184,7 +2184,7 @@
         },
         {
           "key": "B",
-          "text": "I like to try new and different jobs, rather than to continue doing the same old things.",
+          "text": "I like to try new and different jobs—rather than to continue doing the same old things.",
           "scale": "CHG"
         }
       ]
@@ -2479,7 +2479,7 @@
     },
     {
       "id": 151,
-      "scored": true,
+      "scored": false,
       "options": [
         {
           "key": "A",
@@ -2575,7 +2575,7 @@
     },
     {
       "id": 157,
-      "scored": true,
+      "scored": false,
       "options": [
         {
           "key": "A",
@@ -2671,7 +2671,7 @@
     },
     {
       "id": 163,
-      "scored": true,
+      "scored": false,
       "options": [
         {
           "key": "A",
@@ -2739,7 +2739,7 @@
       "options": [
         {
           "key": "A",
-          "text": "I like to try new and different jobs, rather than to continue doing the same old things.",
+          "text": "I like to try new and different jobs—rather than to continue doing the same old things.",
           "scale": "CHG"
         },
         {
@@ -2767,7 +2767,7 @@
     },
     {
       "id": 169,
-      "scored": true,
+      "scored": false,
       "options": [
         {
           "key": "A",
@@ -2863,7 +2863,7 @@
     },
     {
       "id": 175,
-      "scored": true,
+      "scored": false,
       "options": [
         {
           "key": "A",
@@ -3139,7 +3139,7 @@
       "options": [
         {
           "key": "A",
-          "text": "I like to try new and different jobs, rather than to continue doing the same old things.",
+          "text": "I like to try new and different jobs—rather than to continue doing the same old things.",
           "scale": "CHG"
         },
         {
@@ -3740,5 +3740,5 @@
       225
     ]
   ],
-  "notes": "Key derived from statement content + EPPS design constraints (each ordered scale pair once). Items 8 and 23 differ from the standard answer-sheet layout; scored by content. No norms available."
+  "notes": "Generated from Personality_Report_Backend_Final_225.xlsx by scripts/import-report-config.py. 210 scored items (28 per trait); the second item of each consistency pair is a repeat and only feeds the consistency score."
 }

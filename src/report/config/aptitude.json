@@ -1,0 +1,225 @@
+{
+  "source": "Aptitude_Report_Backend_Final.xlsx",
+  "title": "Aptitude Assessment Profile",
+  "howToRead": "This test looks at 5 aptitude areas. Each result shows how strong your ability is in that area. Aptitude shows what you can do well, so use it to understand yourself, and talk it through with your counsellor.",
+  "profileHeading": "YOUR APTITUDE PROFILE",
+  "strengths": {
+    "start": "Your key strengths:",
+    "none": "Your key strengths: None of the five areas is above average yet. Your scores are in the average range or below, and steady practice can help you grow."
+  },
+  "build": {
+    "start": "Areas to build:",
+    "end": "The next pages explain what each area means for you.",
+    "none": "Areas to build: None of the five areas is below average. The next pages explain what each area means for you."
+  },
+  "cardsHeading": "WHAT YOUR APTITUDES MEAN",
+  "remember": "Remember: these suggestions come from aptitude results only. Interests, values, personality and opportunities matter too, so use this as a guide for discussion with your counsellor, not a final answer.",
+  "footer": "Career Clarity+ · careerclarityinfo@gmail.com · +91 99259 57605",
+  "subtests": [
+    {
+      "id": "verbal",
+      "name": "Verbal Reasoning",
+      "letter": "V",
+      "max": 20,
+      "bands": [
+        {
+          "band": "Low",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "band": "Below Average",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "band": "Average",
+          "min": 7,
+          "max": 14
+        },
+        {
+          "band": "Above Average",
+          "min": 15,
+          "max": 18
+        },
+        {
+          "band": "High",
+          "min": 19,
+          "max": 20
+        }
+      ],
+      "meaning": "Verbal reasoning is how well you understand words and language. It is about reading and listening carefully, understanding what is being said, and explaining your thoughts clearly in words.",
+      "forYou": {
+        "Low": "Your score is low, so understanding written material and expressing ideas in words may be difficult right now. Regular reading and speaking practice can help a lot.",
+        "Below Average": "Your score is below average, so reading long texts or putting ideas into words may need more time and practice.",
+        "Average": "Your score is average, so you can handle everyday reading, writing and speaking well, and can improve further with practice.",
+        "Above Average": "Your score is above average, so reading, writing and explaining ideas are likely to come fairly easily to you.",
+        "High": "Your score is high, so reading, writing, speaking and explaining ideas are likely to come very naturally to you."
+      }
+    },
+    {
+      "id": "numerical",
+      "name": "Numerical Reasoning",
+      "letter": "N",
+      "max": 20,
+      "bands": [
+        {
+          "band": "Low",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "band": "Below Average",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "band": "Average",
+          "min": 7,
+          "max": 14
+        },
+        {
+          "band": "Above Average",
+          "min": 15,
+          "max": 18
+        },
+        {
+          "band": "High",
+          "min": 19,
+          "max": 20
+        }
+      ],
+      "meaning": "Numerical reasoning is how comfortable you are with numbers. It is about doing calculations, reading tables and graphs, and finding answers to problems that use numbers.",
+      "forYou": {
+        "Low": "Your score is low, so numbers and calculations may feel difficult right now. Regular practice of the basics can help.",
+        "Below Average": "Your score is below average, so working with numbers and calculations may need more time and practice.",
+        "Average": "Your score is average, so you can manage everyday calculations and data well, and can improve further with practice.",
+        "Above Average": "Your score is above average, so working with numbers, tables and graphs is likely to come fairly easily to you.",
+        "High": "Your score is high, so tasks involving numbers, data, maths and logic are likely to come very naturally to you."
+      }
+    },
+    {
+      "id": "abstract",
+      "name": "Abstract Reasoning",
+      "letter": "A",
+      "max": 20,
+      "bands": [
+        {
+          "band": "Low",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "band": "Below Average",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "band": "Average",
+          "min": 7,
+          "max": 14
+        },
+        {
+          "band": "Above Average",
+          "min": 15,
+          "max": 18
+        },
+        {
+          "band": "High",
+          "min": 19,
+          "max": 20
+        }
+      ],
+      "meaning": "Abstract reasoning is how well you can find patterns and rules in shapes or pictures you have never seen before. It is about thinking logically and solving new problems without being told the steps.",
+      "forYou": {
+        "Low": "Your score is low, so unfamiliar problems may feel difficult right now. Puzzles and logic practice can help build this skill.",
+        "Below Average": "Your score is below average, so new problems with no clear steps may need more time. You may do better when you are first shown a method.",
+        "Average": "Your score is average, so you can handle new problems well with some time and practice.",
+        "Above Average": "Your score is above average, so you are likely to find patterns and work out new problems fairly easily.",
+        "High": "Your score is high, so you are likely to spot patterns and solve new, unfamiliar problems quickly and with ease."
+      }
+    },
+    {
+      "id": "mechanical",
+      "name": "Mechanical Reasoning",
+      "letter": "M",
+      "max": 30,
+      "bands": [
+        {
+          "band": "Low",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "band": "Below Average",
+          "min": 4,
+          "max": 8
+        },
+        {
+          "band": "Average",
+          "min": 9,
+          "max": 21
+        },
+        {
+          "band": "Above Average",
+          "min": 22,
+          "max": 26
+        },
+        {
+          "band": "High",
+          "min": 27,
+          "max": 30
+        }
+      ],
+      "meaning": "Mechanical reasoning is how well you understand how everyday machines and tools work. It is about things like gears, levers, pulleys, and how force and movement work.",
+      "forYou": {
+        "Low": "Your score is low, so how machines work may feel difficult right now. Hands-on exposure and simple practice can help.",
+        "Below Average": "Your score is below average, so mechanical or technical tasks may need more practice and hands-on exposure.",
+        "Average": "Your score is average, so you can understand common machines and tools with some practice.",
+        "Above Average": "Your score is above average, so you are likely to pick up how machines and tools work fairly easily.",
+        "High": "Your score is high, so you are likely to understand how machines, tools and moving parts work very easily."
+      }
+    },
+    {
+      "id": "spatial",
+      "name": "Spatial Reasoning",
+      "letter": "S",
+      "max": 25,
+      "bands": [
+        {
+          "band": "Low",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "band": "Below Average",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "band": "Average",
+          "min": 7,
+          "max": 19
+        },
+        {
+          "band": "Above Average",
+          "min": 20,
+          "max": 23
+        },
+        {
+          "band": "High",
+          "min": 24,
+          "max": 25
+        }
+      ],
+      "meaning": "Spatial reasoning is how well you can picture shapes and objects in your mind. It is about imagining how something looks when it is turned around, folded or fitted together.",
+      "forYou": {
+        "Low": "Your score is low, so picturing shapes and layouts in your mind may be difficult right now. Practice with puzzles, drawing and models can help.",
+        "Below Average": "Your score is below average, so picturing shapes that are turned or fitted together may need more time. Drawings and models can help.",
+        "Average": "Your score is average, so you can picture shapes and layouts well with some practice.",
+        "Above Average": "Your score is above average, so you are likely to do well at visualising designs, maps and 3D objects.",
+        "High": "Your score is high, so you are likely to picture shapes, designs, maps and 3D objects in your mind very easily."
+      }
+    }
+  ]
+}

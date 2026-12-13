@@ -1,0 +1,98 @@
+{
+  "source": "Interest_Report_Backend_Final.xlsx",
+  "title": "Interest Assessment Profile",
+  "howToRead": "This test looks at 7 interest areas. Each score shows how much an area appeals to you, and the top three show which areas come first for you. Interests show what you enjoy, so use this to understand yourself, and talk it through with your counsellor.",
+  "profileHeading": "YOUR INTEREST PROFILE (RAW SCORE)",
+  "preferences": [
+    "First Preference",
+    "Second Preference",
+    "Third Preference"
+  ],
+  "top": {
+    "start": "Top interest areas:",
+    "endOnePage": "The next page explains what each of these means for you.",
+    "endManyPages": "The next pages explain what each of these means for you.",
+    "none": "Top interest areas: No area has a score above 0, so no preference can be shown. Please talk it through with your counsellor."
+  },
+  "cardsHeading": "WHAT YOUR TOP INTERESTS MEAN",
+  "remember": "Remember: These results come from your interests only. Abilities, values, personality and opportunities matter too, so use this as a guide for discussion with your counsellor, not a final answer.",
+  "areas": [
+    {
+      "symbol": "A",
+      "name": "Mechanical",
+      "max": 48,
+      "meaning": "People with this interest enjoy working with machines, tools and equipment. They like to understand how things are built, how they run and how they are repaired. They are often curious about engines, gadgets and electrical or mechanical systems, and feel satisfied when they can make something work with their own hands.",
+      "forYou": {
+        "First Preference": "This is your strongest interest area, so practical, hands-on tasks with machines and tools are likely to hold your attention.",
+        "Second Preference": "This is your second strongest interest area, so practical, hands-on tasks with machines and tools are likely to hold your attention.",
+        "Third Preference": "This is one of your top three interest areas, so practical, hands-on tasks with machines and tools are likely to hold your attention."
+      }
+    },
+    {
+      "symbol": "B",
+      "name": "Business",
+      "max": 48,
+      "meaning": "People with this interest enjoy administration, selling and contact, speaking, and working with people in a commercial setting. They like to convince others, organise work and take decisions. They are often confident in meeting new people and handling responsibility, and they enjoy seeing a plan turn into real results.",
+      "forYou": {
+        "First Preference": "This is your strongest interest area, so work that involves people, selling and commerce is likely to suit you.",
+        "Second Preference": "This is your second strongest interest area, so work that involves people, selling and commerce is likely to suit you.",
+        "Third Preference": "This is one of your top three interest areas, so work that involves people, selling and commerce is likely to suit you."
+      }
+    },
+    {
+      "symbol": "C",
+      "name": "Scientific",
+      "max": 48,
+      "meaning": "People with this interest enjoy investigation, theory, mathematical concepts, lab work and careful, precise thinking. They often ask \"why\" and \"how\", like to solve problems step by step, and prefer to check facts and test ideas before reaching a conclusion. They feel curious about how nature, the human body and the world work.",
+      "forYou": {
+        "First Preference": "This is your strongest interest area, so analytical and problem-solving tasks are likely to hold your attention.",
+        "Second Preference": "This is your second strongest interest area, so analytical and problem-solving tasks are likely to hold your attention.",
+        "Third Preference": "This is one of your top three interest areas, so analytical and problem-solving tasks are likely to hold your attention."
+      }
+    },
+    {
+      "symbol": "D",
+      "name": "Aesthetic",
+      "max": 48,
+      "meaning": "People with this interest enjoy creative and artistic work such as art, music, design, drama and writing. They like to express ideas in an original way and notice colour, shape, style and beauty around them. They often enjoy imagining new things, and feel happiest when they can create something of their own.",
+      "forYou": {
+        "First Preference": "This is your strongest interest area, so creative work where you can design and express your own ideas is likely to suit you.",
+        "Second Preference": "This is your second strongest interest area, so creative work where you can design and express your own ideas is likely to suit you.",
+        "Third Preference": "This is one of your top three interest areas, so creative work where you can design and express your own ideas is likely to suit you."
+      }
+    },
+    {
+      "symbol": "E",
+      "name": "Social",
+      "max": 48,
+      "meaning": "People with this interest enjoy helping, teaching, guiding and caring for other people. They are usually good listeners, patient and easy to talk to, and they like working closely with others as a team. They feel happy and satisfied when they can make someone else's day or life easier.",
+      "forYou": {
+        "First Preference": "This is your strongest interest area, so work where you help, teach or support others is likely to feel rewarding.",
+        "Second Preference": "This is your second strongest interest area, so work where you help, teach or support others is likely to feel rewarding.",
+        "Third Preference": "This is one of your top three interest areas, so work where you help, teach or support others is likely to feel rewarding."
+      }
+    },
+    {
+      "symbol": "F",
+      "name": "Clerical",
+      "max": 48,
+      "meaning": "People with this interest like organised, detailed work such as keeping records, handling figures and following clear procedures accurately. They are careful, neat and dependable, and they enjoy knowing exactly what needs to be done. They feel comfortable when things are in order and tasks are finished correctly and on time.",
+      "forYou": {
+        "First Preference": "This is your strongest interest area, so well-organised work with clear steps and accuracy is likely to suit you.",
+        "Second Preference": "This is your second strongest interest area, so well-organised work with clear steps and accuracy is likely to suit you.",
+        "Third Preference": "This is one of your top three interest areas, so well-organised work with clear steps and accuracy is likely to suit you."
+      }
+    },
+    {
+      "symbol": "G",
+      "name": "Outdoor",
+      "max": 48,
+      "meaning": "People with this interest like active outdoor and hands-on work such as farming, forestry and construction. They enjoy open spaces, nature, animals and physical activity, and prefer work that keeps them moving rather than sitting in one place. They often feel fresh and energetic when they spend their day outside.",
+      "forYou": {
+        "First Preference": "This is your strongest interest area, so active outdoor and practical work is likely to appeal to you.",
+        "Second Preference": "This is your second strongest interest area, so active outdoor and practical work is likely to appeal to you.",
+        "Third Preference": "This is one of your top three interest areas, so active outdoor and practical work is likely to appeal to you."
+      }
+    }
+  ]
+}
