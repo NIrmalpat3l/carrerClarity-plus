@@ -2776,7 +2776,7 @@
     {
       "id": 1,
       "prompt": "Which hammock can hold more weight? (If no difference, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_01/question.png",
       "options": [
         {
           "key": "A",
@@ -2800,7 +2800,7 @@
     {
       "id": 2,
       "prompt": "Which doorstop is more likely to slip? (If no difference, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_02/question.png",
       "options": [
         {
           "key": "A",
@@ -2824,7 +2824,7 @@
     {
       "id": 3,
       "prompt": "Which weight will be lifted more easily? (If no difference, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_03/question.png",
       "options": [
         {
           "key": "A",
@@ -2848,7 +2848,7 @@
     {
       "id": 4,
       "prompt": "Which person can see the other person in the mirror? (If both, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_04/question.png",
       "options": [
         {
           "key": "A",
@@ -2872,7 +2872,7 @@
     {
       "id": 5,
       "prompt": "If shaft \"Y\" is turning in the direction shown, in which direction will gear \"X\" turn? (If either, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_05/question.png",
       "options": [
         {
           "key": "A",
@@ -2896,7 +2896,7 @@
     {
       "id": 6,
       "prompt": "Which picture shows how the bulb should be connected to the battery for the bulb to light?",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_06/question.png",
       "options": [
         {
           "key": "A",
@@ -2920,7 +2920,7 @@
     {
       "id": 7,
       "prompt": "Which box can be pushed further without hitting the floor? (If no difference, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_07/question.png",
       "options": [
         {
           "key": "A",
@@ -2944,7 +2944,7 @@
     {
       "id": 8,
       "prompt": "To unwind the ropes, in which direction should the board be turned? (If either, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_08/question.png",
       "options": [
         {
           "key": "A",
@@ -2968,7 +2968,7 @@
     {
       "id": 9,
       "prompt": "When struck, which drum will make a higher-pitched sound? (If no difference, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_09/question.png",
       "options": [
         {
           "key": "A",
@@ -2992,7 +2992,7 @@
     {
       "id": 10,
       "prompt": "When the handle is moved in the direction shown, in which direction will gear \"X\" turn? (If back and forth in both directions, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_10/question.png",
       "options": [
         {
           "key": "A",
@@ -3016,7 +3016,7 @@
     {
       "id": 11,
       "prompt": "With which nutcracker can a nut be cracked more easily? (If no difference, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_11/question.png",
       "options": [
         {
           "key": "A",
@@ -3040,7 +3040,7 @@
     {
       "id": 12,
       "prompt": "The trolley has just been moving in which direction? (If either, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_12/question.png",
       "options": [
         {
           "key": "A",
@@ -3064,7 +3064,7 @@
     {
       "id": 13,
       "prompt": "When shaft \"X\" turns in the direction shown, which way will the fan blades turn? (If either, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_13/question.png",
       "options": [
         {
           "key": "A",
@@ -3088,7 +3088,7 @@
     {
       "id": 14,
       "prompt": "If only the right oar of the boat is pulled, in which direction will the boat move?",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_14/question.png",
       "options": [
         {
           "key": "A",
@@ -3112,7 +3112,7 @@
     {
       "id": 15,
       "prompt": "If the person does not grip the sander firmly, in which direction will it move? (If back and forth in both directions, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_15/question.png",
       "options": [
         {
           "key": "A",
@@ -3136,7 +3136,7 @@
     {
       "id": 16,
       "prompt": "The trains are moving in the same direction that the wind is blowing. Which picture shows that the wind is blowing faster than the train is moving? (If neither, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_16/question.png",
       "options": [
         {
           "key": "A",
@@ -3160,7 +3160,7 @@
     {
       "id": 17,
       "prompt": "Which pulley system allows the crossbar to slide in the direction of the arrow? (If neither, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_17/question.png",
       "options": [
         {
           "key": "A",
@@ -3184,7 +3184,7 @@
     {
       "id": 18,
       "prompt": "If gear \"X\" makes only one complete turn, gear \"Y\" will make —",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_18/question.png",
       "options": [
         {
           "key": "A",
@@ -3208,7 +3208,7 @@
     {
       "id": 19,
       "prompt": "Which drain is less likely to leak? (If no difference, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_19/question.png",
       "options": [
         {
           "key": "A",
@@ -3232,7 +3232,7 @@
     {
       "id": 20,
       "prompt": "When the car moves at a constant speed, which pair of wheels will spin faster? (If no difference, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_20/question.png",
       "options": [
         {
           "key": "A",
@@ -3256,7 +3256,7 @@
     {
       "id": 21,
       "prompt": "When the ball is dropped, at which point will it be moving faster? (If no difference, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_21/question.png",
       "options": [
         {
           "key": "A",
@@ -3280,7 +3280,7 @@
     {
       "id": 22,
       "prompt": "In which group will all three magnets pull together?",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_22/question.png",
       "options": [
         {
           "key": "A",
@@ -3304,7 +3304,7 @@
     {
       "id": 23,
       "prompt": "Which tug boat will get its barge through the canal more easily? (If no difference, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_23/question.png",
       "options": [
         {
           "key": "A",
@@ -3328,7 +3328,7 @@
     {
       "id": 24,
       "prompt": "Which bulb can continue to glow when the switch is opened? (If neither, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_24/question.png",
       "options": [
         {
           "key": "A",
@@ -3352,7 +3352,7 @@
     {
       "id": 25,
       "prompt": "If the belt is moving, which shaft will turn faster? (If no difference, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_25/question.png",
       "options": [
         {
           "key": "A",
@@ -3376,7 +3376,7 @@
     {
       "id": 26,
       "prompt": "As the person approaches the wall, in which direction will the top of her shadow move? (If neither, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_26/question.png",
       "options": [
         {
           "key": "A",
@@ -3400,7 +3400,7 @@
     {
       "id": 27,
       "prompt": "If both objects are pushed, which one will roll in circles? (If both, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_27/question.png",
       "options": [
         {
           "key": "A",
@@ -3424,7 +3424,7 @@
     {
       "id": 28,
       "prompt": "Which wooden joint will be harder to pull apart? (If no difference, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_28/question.png",
       "options": [
         {
           "key": "A",
@@ -3448,7 +3448,7 @@
     {
       "id": 29,
       "prompt": "When the handle is pushed down, in which direction will the wheel turn? (If up and down in both directions, mark C.)",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_29/question.png",
       "options": [
         {
           "key": "A",
@@ -3472,7 +3472,7 @@
     {
       "id": 30,
       "prompt": "What will happen to the balloon as it rises to the surface?",
-      "image": null,
+      "image": "/media/aptitude/mechanical_reasoning/question_30/question.png",
       "options": [
         {
           "key": "A",
