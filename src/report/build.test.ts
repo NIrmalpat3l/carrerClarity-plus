@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aptitudeBand, buildReport, joinList, personalityBand, sectionPages, streamEngine, type ReportInput } from './build';
+import { aptitudeBand, buildReport, joinList, personalityBand, streamEngine, type ReportInput } from './build';
 
 // Scores behind docs/sample_report.pdf (the workbooks' Score_Tester examples).
 const aptitude = { verbal: 17, numerical: 19, abstract: 10, mechanical: 6, spatial: 22 };
@@ -75,13 +75,11 @@ describe('interest', () => {
   it('shares ranks on ties without skipping, and never prefers a 0', () => {
     const s = section('interest', { ...full, interest: { A: 41, B: 41, C: 35, D: 30, E: 30, F: 0, G: 2 } });
     expect(s.cards.map((c) => `${c.badge} ${c.title}`)).toEqual(['1 Mechanical', '1 Business', '2 Scientific', '3 Aesthetic', '3 Social']);
-    expect(sectionPages(s)).toBe(3);
     expect(s.summary[0].text).toMatch(/The next pages explain/);
 
     const zero = section('interest', { ...full, interest: { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, G: 0 } });
     expect(zero.cards).toEqual([]);
     expect(zero.summary[0].text).toMatch(/^No area has a score above 0/);
-    expect(sectionPages(zero)).toBe(2);
   });
 });
 
@@ -99,7 +97,6 @@ describe('personality', () => {
       'Your quieter styles: Succorance, Aggression, Exhibition, Affiliation, Abasement and Heterosexuality. The next pages explain what each style means for you.',
     ]);
     expect(s.cards[0]).toMatchObject({ badge: '26', title: 'Achievement', label: 'High' });
-    expect(sectionPages(s)).toBe(5);
   });
 });
 

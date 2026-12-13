@@ -17,6 +17,14 @@ export interface Student {
   className: string | null;
   /** YYYY-MM-DD of the last submitted test. */
   testedOn: string | null;
+  rollNo?: string;
+  /** Room name: the school, batch or centre the student tested with. */
+  centre?: string;
+  counsellor?: string;
+  /** Stable per student, printed in the footer so a printout can be traced. */
+  reportId?: string;
+  /** YYYY-MM-DD the report was generated. */
+  reportDate?: string;
 }
 
 export interface ReportInput {
@@ -37,6 +45,7 @@ export interface ProfileRow {
   highlight: boolean;
   label: string | null;
   score?: number;
+  max?: number;
 }
 
 export interface Card {
@@ -52,8 +61,6 @@ export interface Card {
 export interface Section {
   id: 'aptitude' | 'interest' | 'personality' | 'stream';
   title: string;
-  contentsTitle: string;
-  contentsHint: string;
   howToRead: string;
   profileHeading: string;
   profile: ProfileRow[];
@@ -61,7 +68,6 @@ export interface Section {
   summary: { lead: string; text: string }[];
   cardsHeading: string;
   cards: Card[];
-  cardsPerPage: number;
   /** Shown instead of cards (stream section when nothing reached Good Fit). */
   message?: string;
   remember: string;
@@ -153,11 +159,9 @@ function aptitudeSection(scores: ReportInput['aptitude']): Section | null {
   return {
     id: 'aptitude',
     title: A.title,
-    contentsTitle: A.title,
-    contentsHint: 'What you can do well',
     howToRead: rows.length === 5 ? A.howToRead : A.howToRead.replace('5 aptitude areas', `${rows.length} aptitude ${rows.length === 1 ? 'area' : 'areas'}`),
     profileHeading: A.profileHeading,
-    profile: rows.map((r) => ({ name: r.name, bar: r.raw / r.max, highlight: isStrong(r.band), label: r.band })),
+    profile: rows.map((r) => ({ name: r.name, bar: r.raw / r.max, highlight: isStrong(r.band), label: r.band, score: r.raw, max: r.max })),
     summary: [
       strengths.length
         ? { lead: A.strengths.start, text: `${joinList(strengths)}.` }
@@ -168,7 +172,6 @@ function aptitudeSection(scores: ReportInput['aptitude']): Section | null {
     ],
     cardsHeading: A.cardsHeading,
     cards: rows.map((r) => ({ badge: r.letter, title: r.name, label: r.band, meaning: r.meaning, forYou: r.forYou[r.band] })),
-    cardsPerPage: 4,
     remember: A.remember,
   };
 }
@@ -199,11 +202,9 @@ function interestSection(scores: Record<string, number>): Section {
   return {
     id: 'interest',
     title: I.title,
-    contentsTitle: I.title,
-    contentsHint: 'What you enjoy',
     howToRead: I.howToRead,
     profileHeading: I.profileHeading,
-    profile: profile.map((r) => ({ name: r.name, bar: r.raw / r.max, highlight: !!r.preference, label: r.preference, score: r.raw })),
+    profile: profile.map((r) => ({ name: r.name, bar: r.raw / r.max, highlight: !!r.preference, label: r.preference, score: r.raw, max: r.max })),
     summary: [
       top.length
         ? { lead: I.top.start, text: `${joinList(top.map((r) => r.name))}. ${pages > 2 ? I.top.endManyPages : I.top.endOnePage}` }
@@ -211,7 +212,6 @@ function interestSection(scores: Record<string, number>): Section {
     ],
     cardsHeading: I.cardsHeading,
     cards: top.map((r) => ({ badge: String(r.rank), title: r.name, label: r.preference!, meaning: r.meaning, forYou: r.forYou[r.preference as keyof typeof r.forYou] })),
-    cardsPerPage: 3,
     remember: I.remember,
   };
 }
@@ -233,11 +233,9 @@ function personalitySection(scores: Record<string, number>): Section {
   return {
     id: 'personality',
     title: P.title,
-    contentsTitle: P.title,
-    contentsHint: 'How you like to work',
     howToRead: P.howToRead,
     profileHeading: P.profileHeading,
-    profile: rows.map((r) => ({ name: r.name, bar: r.raw / P.max, highlight: isStrong(r.band), label: r.band })),
+    profile: rows.map((r) => ({ name: r.name, bar: r.raw / P.max, highlight: isStrong(r.band), label: r.band, score: r.raw, max: P.max })),
     summary: [
       strongest.length
         ? { lead: P.strongest.start, text: `${joinList(strongest)}.` }
@@ -248,7 +246,6 @@ function personalitySection(scores: Record<string, number>): Section {
     ],
     cardsHeading: P.cardsHeading,
     cards: rows.map((r) => ({ badge: String(r.raw), title: r.name, label: r.band, meaning: r.meaning, forYou: r.forYou[r.band] })),
-    cardsPerPage: 4,
     remember: P.remember,
   };
 }
@@ -423,8 +420,6 @@ function streamSection(result: StreamResult): Section {
   return {
     id: 'stream',
     title: S.title,
-    contentsTitle: S.title,
-    contentsHint: 'Streams that suit you after Class 10',
     howToRead: S.howToRead,
     profileHeading: S.profileHeading,
     profile: result.fits.map((f) => ({
@@ -432,6 +427,8 @@ function streamSection(result: StreamResult): Section {
       bar: f.finalFit / 100,
       highlight: f.band === 'Best Fit' || f.band === 'Good Fit',
       label: f.band,
+      score: f.finalFit,
+      max: 100,
     })),
     summary:
       result.status === 'OK'
@@ -450,7 +447,6 @@ function streamSection(result: StreamResult): Section {
       keepInMind: f.keepInMind,
       subjects: S.streams.find((s) => s.name === f.name)!.subjects,
     })),
-    cardsPerPage: 2,
     message: result.status === 'OK' ? undefined : result.sentence,
     remember: S.remember,
   };
@@ -524,9 +520,4 @@ export function buildReport(input: ReportInput): Report {
       notes,
     },
   };
-}
-
-/** Pages each section takes: one profile page, then the cards (at least one page, for the closing box). */
-export function sectionPages(section: Section): number {
-  return 1 + Math.max(1, Math.ceil(section.cards.length / section.cardsPerPage));
 }

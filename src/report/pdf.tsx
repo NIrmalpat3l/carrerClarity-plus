@@ -1,29 +1,15 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import {
-  Document,
-  Font,
-  Image,
-  Page,
-  StyleSheet,
-  Svg,
-  Defs,
-  LinearGradient,
-  Stop,
-  Rect,
-  Circle,
-  Text,
-  View,
-  renderToBuffer,
-} from '@react-pdf/renderer';
-import type { Card as CardData, Report, Section } from './build';
-import { sectionPages } from './build';
-import { FOOTER } from './config';
+import { Document, Font, Image, Page, StyleSheet, Text, View, renderToBuffer } from '@react-pdf/renderer';
+import type { ReactNode } from 'react';
+import type { Card as CardData, ProfileRow, Report, Section } from './build';
+import { BANDS, FOOTER } from './config';
 
 /*
- * The combined report as an A4 PDF, laid out after docs/sample_report.pdf and
- * the design rules in the workbooks' Report_Text sheets. Text stays vector
- * text; fonts are embedded.
+ * The combined report as an A4 PDF, in the conventions of a formal assessment
+ * report: an identification block, numbered sections, score tables with a
+ * band profile, plain interpretation text, and a counsellor sign-off. The
+ * wording comes unchanged from the counsellor's workbooks (./config).
  */
 
 const ASSETS = path.join(process.cwd(), 'src', 'report', 'assets');
@@ -31,16 +17,18 @@ const ASSETS = path.join(process.cwd(), 'src', 'report', 'assets');
 const asset = (file: string) => readFileSync(path.join(ASSETS, file));
 const font = (file: string) => `data:font/woff;base64,${asset(file).toString('base64')}`;
 Font.register({
-  family: 'Montserrat',
+  family: 'Serif',
   fonts: [
-    { src: font('montserrat-latin-700-normal.woff'), fontWeight: 700 },
-    { src: font('montserrat-latin-800-normal.woff'), fontWeight: 800 },
+    { src: font('source-serif-4-latin-600-normal.woff'), fontWeight: 600 },
+    { src: font('source-serif-4-latin-700-normal.woff'), fontWeight: 700 },
+    { src: font('source-serif-4-latin-400-italic.woff'), fontWeight: 400, fontStyle: 'italic' },
   ],
 });
 Font.register({
   family: 'Inter',
   fonts: [
     { src: font('inter-latin-400-normal.woff'), fontWeight: 400 },
+    { src: font('inter-latin-600-normal.woff'), fontWeight: 600 },
     { src: font('inter-latin-700-normal.woff'), fontWeight: 700 },
   ],
 });
@@ -50,527 +38,493 @@ const LOGO = { data: asset('logo.jpg'), format: 'jpg' as const };
 
 const C = {
   navy: '#0B2559',
-  blue: '#2A62C0',
-  lightBlue: '#4A8AE0',
-  orange: '#F39C1F',
-  box: '#E9EDF9',
-  track: '#E1E8F6',
-  strongLabel: '#C97A00',
-  quietLabel: '#44507A',
-  preference: '#3F4756',
-  forYou: '#D17F00',
-  cardBorder: '#DCE2F3',
-  footer: '#44507A',
-  rule: '#E4E8F2',
+  ink: '#1C2533',
+  muted: '#5A6474',
+  rule: '#C8CFDB',
+  hairline: '#E2E6EE',
+  zebra: '#F5F7FA',
+  bandStrong: '#DDE4F0',
+  accent: '#E8891A',
 };
-const PAGE_W = 595.28;
-const MARGIN = 42;
-const CONTENT_W = PAGE_W - MARGIN * 2;
+const MARGIN_X = 50;
+const CONTENT_W = 595.28 - 2 * MARGIN_X;
 
 const s = StyleSheet.create({
-  page: {
-    fontFamily: 'Inter',
-    fontSize: 10.5,
-    color: C.navy,
-    paddingTop: 32,
-    paddingBottom: 56,
-    paddingHorizontal: MARGIN,
-  },
-  header: {
+  page: { fontFamily: 'Inter', fontSize: 9.5, lineHeight: 1.45, color: C.ink, paddingTop: 70, paddingBottom: 64, paddingHorizontal: MARGIN_X },
+  runningHeader: {
+    position: 'absolute',
+    top: 26,
+    left: MARGIN_X,
+    right: MARGIN_X,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 18,
+    alignItems: 'flex-end',
+    paddingBottom: 6,
+    borderBottomWidth: 0.75,
+    borderBottomColor: C.navy,
   },
-  logo: { width: 108 },
-  headerRight: { alignItems: 'flex-end' },
-  kicker: {
-    fontFamily: 'Montserrat',
-    fontWeight: 700,
-    fontSize: 9,
-    color: C.orange,
-    letterSpacing: 2.7,
-  },
-  title: {
-    fontFamily: 'Montserrat',
-    fontWeight: 800,
-    fontSize: 22,
-    color: C.navy,
-    marginTop: 4,
-  },
-  heading: {
-    fontFamily: 'Montserrat',
-    fontWeight: 800,
-    fontSize: 11,
-    color: C.orange,
-    letterSpacing: 2.2,
-    marginBottom: 12,
-  },
-  box: {
-    backgroundColor: C.box,
-    borderRadius: 12,
-    paddingVertical: 16,
-    paddingHorizontal: 24,
-    marginBottom: 22,
-  },
-  body: { fontSize: 11.5, lineHeight: 1.5 },
-  bold: { fontWeight: 700 },
-  row: { flexDirection: 'row', alignItems: 'center', marginBottom: 13 },
-  rowName: { fontFamily: 'Montserrat', fontWeight: 700, fontSize: 10.5 },
-  rowLabel: { fontFamily: 'Inter', fontWeight: 700, fontSize: 10 },
-  card: {
-    borderWidth: 1,
-    borderColor: C.cardBorder,
-    borderRadius: 12,
-    paddingVertical: 14,
-    paddingLeft: 18,
-    paddingRight: 18,
-    marginBottom: 10,
-    flexDirection: 'row',
-  },
-  cardTitleRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 4,
-  },
-  cardTitle: {
-    fontFamily: 'Montserrat',
-    fontWeight: 800,
-    fontSize: 15,
-    color: C.navy,
-    flexShrink: 1,
-    paddingRight: 8,
-  },
-  badge: {
-    borderWidth: 1,
-    borderColor: C.navy,
-    borderRadius: 10,
-    paddingVertical: 3,
-    paddingHorizontal: 10,
-    fontFamily: 'Montserrat',
-    fontWeight: 700,
-    fontSize: 8.5,
-  },
-  cardText: { fontSize: 10, lineHeight: 1.5, marginTop: 4 },
+  runningTitle: { fontSize: 8, color: C.muted },
   footer: {
     position: 'absolute',
-    left: MARGIN,
-    right: MARGIN,
     bottom: 26,
+    left: MARGIN_X,
+    right: MARGIN_X,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    fontSize: 9.5,
-    color: C.footer,
+    paddingTop: 6,
+    borderTopWidth: 0.5,
+    borderTopColor: C.rule,
+    fontSize: 7.5,
+    color: C.muted,
   },
+  h1: { fontFamily: 'Serif', fontWeight: 700, fontSize: 19, color: C.navy, lineHeight: 1.2 },
+  h2: { fontFamily: 'Serif', fontWeight: 600, fontSize: 12.5, color: C.navy, marginTop: 18, marginBottom: 7 },
+  h3: { fontFamily: 'Serif', fontWeight: 700, fontSize: 11, color: C.navy },
+  lead: { fontWeight: 700, color: C.navy },
+  intro: { borderLeftWidth: 2, borderLeftColor: C.navy, paddingLeft: 10, marginTop: 10 },
+  box: { borderWidth: 0.75, borderColor: C.rule, paddingVertical: 9, paddingHorizontal: 12 },
+  th: { fontSize: 7.5, fontWeight: 600, color: 'white', textAlign: 'center' },
+  td: { fontSize: 9 },
+  note: { fontFamily: 'Serif', fontStyle: 'italic', fontWeight: 400, fontSize: 9, color: C.muted, marginTop: 14 },
 });
 
-let gradientId = 0;
-const nextId = () => `g${++gradientId}`;
+// ----------------------------------------------------------------------------- page furniture
 
-function Strip() {
-  const id = nextId();
+function RunningHeader({ name }: { name: string }) {
   return (
-    <Svg width={PAGE_W} height={8.5} style={{ position: 'absolute', top: 0, left: 0 }} fixed>
-      <Defs>
-        <LinearGradient id={id} x1="0" y1="0" x2="1" y2="0">
-          <Stop offset="0" stopColor={C.navy} />
-          <Stop offset="0.5" stopColor={C.blue} />
-          <Stop offset="1" stopColor={C.orange} />
-        </LinearGradient>
-      </Defs>
-      <Rect x="0" y="0" width={PAGE_W} height={8.5} fill={`url(#${id})`} />
-    </Svg>
+    <View style={s.runningHeader} fixed>
+      {/* eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image has no alt */}
+      <Image src={LOGO} style={{ height: 24 }} />
+      <Text style={s.runningTitle}>Career Assessment Report · {name}</Text>
+    </View>
   );
 }
 
-function Footer({ page, total }: { page: number; total: number }) {
+function Footer({ reportId }: { reportId?: string }) {
   return (
     <View style={s.footer} fixed>
-      <Text>{FOOTER}</Text>
-      {page > 1 && (
-        <Text>
-          Page {page} of {total}
+      <Text>
+        Confidential{reportId ? ` · Report ${reportId}` : ''} · {FOOTER}
+      </Text>
+      <Text render={({ pageNumber, totalPages }) => `Page ${pageNumber} of ${totalPages}`} />
+    </View>
+  );
+}
+
+/** Records the page a section starts on (first render pass) for the contents list. */
+function PageMark({ id, marks }: { id: string; marks: Map<string, number> }) {
+  return (
+    <Text
+      style={{ fontSize: 1, height: 1, color: 'white' }}
+      render={({ pageNumber }) => {
+        if (!marks.has(id)) marks.set(id, pageNumber);
+        return ' ';
+      }}
+    />
+  );
+}
+
+// ----------------------------------------------------------------------------- score tables
+
+const BAND_SHORT: Record<string, string> = {
+  Low: 'Low',
+  'Below Average': 'Below avg.',
+  Average: 'Average',
+  'Above Average': 'Above avg.',
+  High: 'High',
+};
+
+function HeaderRow({ children }: { children: ReactNode }) {
+  return <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: C.navy, paddingVertical: 5 }}>{children}</View>;
+}
+
+/** Classic band profile: one column per band, a marker in the student's band. */
+function BandTable({ rows, nameHeader }: { rows: ProfileRow[]; nameHeader: string }) {
+  const nameW = 150;
+  const scoreW = 54;
+  const pad = rows.length > 8 ? 3.5 : 5.5;
+  return (
+    <View style={{ borderWidth: 0.75, borderColor: C.rule }}>
+      <HeaderRow>
+        <Text style={[s.th, { width: nameW, textAlign: 'left', paddingLeft: 8 }]}>{nameHeader}</Text>
+        <Text style={[s.th, { width: scoreW }]}>Score</Text>
+        {BANDS.map((b) => (
+          <Text key={b} style={[s.th, { flex: 1 }]}>
+            {BAND_SHORT[b]}
+          </Text>
+        ))}
+      </HeaderRow>
+      {rows.map((r, i) => (
+        <View key={r.name} style={{ flexDirection: 'row', backgroundColor: i % 2 ? C.zebra : 'white', borderTopWidth: i ? 0.5 : 0, borderTopColor: C.hairline }}>
+          <Text style={[s.td, { width: nameW, paddingLeft: 8, paddingVertical: pad, fontWeight: r.highlight ? 700 : 400 }]}>{r.name}</Text>
+          <Text style={[s.td, { width: scoreW, textAlign: 'center', paddingVertical: pad, color: C.muted }]}>
+            {r.score} / {r.max}
+          </Text>
+          {BANDS.map((b) => (
+            <View
+              key={b}
+              style={{
+                flex: 1,
+                borderLeftWidth: 0.5,
+                borderLeftColor: C.hairline,
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: r.label === b ? C.bandStrong : undefined,
+              }}
+            >
+              {r.label === b && <View style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: C.navy }} />}
+            </View>
+          ))}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** Horizontal bar chart with a value axis, for scores without bands. */
+function BarTable(props: { rows: ProfileRow[]; nameHeader: string; valueHeader: string; labelHeader: string; ticks: number[]; max: number }) {
+  const { rows, nameHeader, valueHeader, labelHeader, ticks, max } = props;
+  const nameW = 150;
+  const valueW = 44;
+  const labelW = 100;
+  const inset = 10;
+  const chartBox = CONTENT_W - 1.5 - nameW - valueW - labelW;
+  const chartW = chartBox - 2 * inset;
+  const x = (v: number) => inset + (v / max) * chartW;
+  return (
+    <View style={{ borderWidth: 0.75, borderColor: C.rule }}>
+      <HeaderRow>
+        <Text style={[s.th, { width: nameW, textAlign: 'left', paddingLeft: 8 }]}>{nameHeader}</Text>
+        <Text style={[s.th, { width: valueW }]}>{valueHeader}</Text>
+        <View style={{ width: chartBox, height: 10, position: 'relative' }}>
+          {ticks.map((t) => (
+            <Text key={t} style={[s.th, { position: 'absolute', left: x(t) - 10, width: 20 }]}>
+              {t}
+            </Text>
+          ))}
+        </View>
+        <Text style={[s.th, { width: labelW, textAlign: 'left', paddingLeft: 6 }]}>{labelHeader}</Text>
+      </HeaderRow>
+      {rows.map((r, i) => (
+        <View key={r.name} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: i % 2 ? C.zebra : 'white', borderTopWidth: i ? 0.5 : 0, borderTopColor: C.hairline }}>
+          <Text style={[s.td, { width: nameW, paddingLeft: 8, paddingVertical: 5.5, fontWeight: r.highlight ? 700 : 400 }]}>{r.name}</Text>
+          <Text style={[s.td, { width: valueW, textAlign: 'center', color: C.muted }]}>{r.score}</Text>
+          <View style={{ width: chartBox, height: 22, position: 'relative' }}>
+            {ticks.map((t) => (
+              <View key={t} style={{ position: 'absolute', left: x(t), top: 0, bottom: 0, borderLeftWidth: 0.5, borderLeftColor: C.rule }} />
+            ))}
+            <View
+              style={{
+                position: 'absolute',
+                left: inset,
+                top: 7,
+                height: 8,
+                width: Math.max(0, Math.min(1, r.bar)) * chartW,
+                backgroundColor: r.highlight ? C.navy : '#8C9AB5',
+              }}
+            />
+          </View>
+          <Text style={[s.td, { width: labelW, paddingLeft: 6, fontWeight: r.highlight ? 700 : 400 }]}>{r.label ?? '—'}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+function ScoreTable({ section }: { section: Section }) {
+  switch (section.id) {
+    case 'aptitude':
+      return <BandTable rows={section.profile} nameHeader="Aptitude" />;
+    case 'personality':
+      return <BandTable rows={section.profile} nameHeader="Style" />;
+    case 'interest':
+      return <BarTable rows={section.profile} nameHeader="Interest area" valueHeader="Score" labelHeader="Preference" ticks={[0, 12, 24, 36, 48]} max={48} />;
+    case 'stream':
+      return <BarTable rows={section.profile} nameHeader="Stream" valueHeader="Fit" labelHeader="Fit band" ticks={[0, 45, 60, 75, 100]} max={100} />;
+  }
+}
+
+const TABLE_NOTES: Record<Section['id'], string> = {
+  aptitude: 'Score = correct answers out of the number of questions. Bands follow the Career Clarity+ scoring table for each test.',
+  interest: 'Score = number of times the area was chosen, out of 48. Equal scores share a preference.',
+  personality: 'Score = number of times the style was chosen, out of 28. Bands show how strongly a style shows up; no band is good or bad.',
+  stream: 'Fit (0–100) combines aptitude (60%) and interest (40%). Moderate Fit from 45, Good Fit from 60, Best Fit from 75.',
+};
+
+// ----------------------------------------------------------------------------- sections
+
+function Detail({ card, section, index, number }: { card: CardData; section: Section; index: number; number: string }) {
+  const row = section.profile.find((r) => r.name === card.title);
+  const title = section.id === 'stream' ? `Recommendation ${card.badge}: ${card.title}` : card.title;
+  const score = row ? (section.id === 'stream' ? `Fit ${row.score}` : `${row.score} / ${row.max}`) : null;
+  return (
+    <View wrap={false} style={{ paddingVertical: 9, borderTopWidth: index ? 0.5 : 0, borderTopColor: C.rule }}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 3 }}>
+        <Text style={s.h3}>
+          {number} {title}
+        </Text>
+        <Text style={{ fontSize: 8.5, fontWeight: 600, color: C.navy }}>{[card.label, score].filter(Boolean).join(' · ')}</Text>
+      </View>
+      {card.meaning && (
+        <Text style={{ marginTop: 2 }}>
+          <Text style={s.lead}>What it means. </Text>
+          {card.meaning}
+        </Text>
+      )}
+      <Text style={{ marginTop: 3 }}>
+        <Text style={s.lead}>For you. </Text>
+        {card.forYou}
+      </Text>
+      {card.keepInMind && (
+        <Text style={{ marginTop: 3 }}>
+          <Text style={s.lead}>Keep in mind. </Text>
+          {card.keepInMind}
+        </Text>
+      )}
+      {card.subjects && (
+        <Text style={{ marginTop: 3 }}>
+          <Text style={s.lead}>Typical subjects. </Text>
+          {card.subjects}
         </Text>
       )}
     </View>
   );
 }
 
-function Header({ title }: { title: string }) {
-  return (
-    <View style={s.header}>
-      {/* eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image has no alt */}
-      <Image src={LOGO} style={s.logo} />
-      <View style={s.headerRight}>
-        <Text style={s.kicker}>PSYCHOMETRIC REPORT</Text>
-        <Text style={s.title}>{title}</Text>
-      </View>
-    </View>
-  );
-}
-
-function Bar({ width, value, highlight }: { width: number; value: number; highlight: boolean }) {
-  const id = nextId();
-  const h = 8;
-  const fill = Math.max(0, Math.min(1, value)) * width;
-  return (
-    <Svg width={width} height={h}>
-      <Defs>
-        <LinearGradient id={id} x1="0" y1="0" x2="1" y2="0">
-          <Stop offset="0" stopColor={C.blue} />
-          <Stop offset="1" stopColor={highlight ? C.orange : C.lightBlue} />
-        </LinearGradient>
-      </Defs>
-      <Rect x="0" y="0" width={width} height={h} rx={h / 2} ry={h / 2} fill={C.track} />
-      {fill > 0 && <Rect x="0" y="0" width={Math.max(fill, h)} height={h} rx={h / 2} ry={h / 2} fill={`url(#${id})`} />}
-    </Svg>
-  );
-}
-
-function Badge({ text, size }: { text: string; size: number }) {
-  const id = nextId();
-  const d = 34;
-  return (
-    <View
-      style={{
-        width: d,
-        height: d,
-        marginRight: 16,
-        marginTop: 6,
-        position: 'relative',
-      }}
-    >
-      <Svg width={d} height={d} style={{ position: 'absolute', top: 0, left: 0 }}>
-        <Defs>
-          <LinearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-            <Stop offset="0" stopColor={C.navy} />
-            <Stop offset="1" stopColor={C.blue} />
-          </LinearGradient>
-        </Defs>
-        <Circle cx={d / 2} cy={d / 2} r={d / 2} fill={`url(#${id})`} />
-      </Svg>
-      <Text
-        style={{
-          fontFamily: 'Montserrat',
-          fontWeight: 800,
-          fontSize: size,
-          color: 'white',
-          textAlign: 'center',
-          marginTop: (d - size) / 2 - 1.5,
-        }}
-      >
-        {text}
-      </Text>
-    </View>
-  );
-}
-
-const LAYOUT: Record<Section['id'], { name: number; label: number; score: number; badge: number }> = {
-  aptitude: { name: 140, label: 98, score: 0, badge: 17 },
-  interest: { name: 95, label: 108, score: 28, badge: 17 },
-  personality: { name: 120, label: 98, score: 0, badge: 13 },
-  stream: { name: 150, label: 84, score: 0, badge: 17 },
+const DETAIL_HEADINGS: Record<Section['id'], string> = {
+  aptitude: 'What your results mean',
+  interest: 'Your top interest areas',
+  personality: 'What your styles mean',
+  stream: 'Recommended streams',
 };
 
-function Profile({ section }: { section: Section }) {
-  const l = LAYOUT[section.id];
-  const bar = CONTENT_W - l.name - l.label - l.score - 12;
-  // Five to seven rows get the sample's roomy spacing; the 15 personality rows sit closer.
-  const gap = section.profile.length > 8 ? 9 : 19;
+function SectionTitle({ n, title }: { n: number; title: string }) {
   return (
-    <View style={{ marginBottom: 10 }}>
-      <Text style={s.heading}>{section.profileHeading}</Text>
-      {section.profile.map((r) => (
-        <View key={r.name} style={[s.row, { marginBottom: gap }]}>
-          <Text style={[s.rowName, { width: l.name }]}>{r.name}</Text>
-          <Bar width={bar} value={r.bar} highlight={r.highlight} />
-          {l.score > 0 && <Text style={[s.rowName, { width: l.score, textAlign: 'right', fontWeight: 800 }]}>{r.score}</Text>}
-          <Text
-            style={[
-              s.rowLabel,
-              { width: l.label, paddingLeft: l.score ? 6 : 12 },
-              {
-                color: section.id === 'interest' ? C.preference : r.highlight ? C.strongLabel : C.quietLabel,
-              },
-              section.id === 'interest' ? { fontWeight: 400 } : {},
-            ]}
-          >
-            {r.label ?? ''}
-          </Text>
-        </View>
-      ))}
+    <View style={{ flexDirection: 'row', alignItems: 'baseline', borderBottomWidth: 0.75, borderBottomColor: C.rule, paddingBottom: 6 }}>
+      <Text style={[s.h1, { width: 26 }]}>{n}</Text>
+      <Text style={s.h1}>{title}</Text>
     </View>
   );
 }
 
-function SummaryBox({ lines }: { lines: Section['summary'] }) {
-  return (
-    <View style={s.box}>
-      {lines.map((line, i) => (
-        <Text key={i} style={[s.body, i > 0 ? { marginTop: 6 } : {}]}>
-          {line.lead && <Text style={s.bold}>{line.lead} </Text>}
-          {line.text}
-        </Text>
-      ))}
-    </View>
-  );
-}
-
-function ProfilePage({ section, page, total }: { section: Section; page: number; total: number }) {
+function SectionPage({ report, section, n, marks }: { report: Report; section: Section; n: number; marks: Map<string, number> }) {
   return (
     <Page size="A4" style={s.page}>
-      <Strip />
-      <Header title={section.title} />
-      <View style={s.box}>
-        <Text style={[s.heading, { marginBottom: 6 }]}>HOW TO READ THIS REPORT</Text>
-        <Text style={s.body}>{section.howToRead}</Text>
-      </View>
-      <Profile section={section} />
-      <SummaryBox lines={section.summary} />
-      <Footer page={page} total={total} />
-    </Page>
-  );
-}
+      <RunningHeader name={report.student.name} />
+      <PageMark id={section.id} marks={marks} />
+      <SectionTitle n={n} title={section.title} />
+      <Text style={s.intro}>{section.howToRead}</Text>
 
-function CardView({ card, section }: { card: CardData; section: Section }) {
-  // Personality cards share one height (150 pt) so four fit on a page, with the text centred.
-  const fixed =
-    section.id === 'personality'
-      ? {
-          height: 150,
-          paddingVertical: 10,
-          marginBottom: 8,
-          alignItems: 'center' as const,
-        }
-      : {};
-  return (
-    <View style={[s.card, fixed]} wrap={false}>
-      <View style={{ flexDirection: 'row', flex: 1 }}>
-        <Badge text={card.badge} size={LAYOUT[section.id].badge} />
-        <View style={{ flex: 1 }}>
-          <View style={s.cardTitleRow}>
-            <Text style={[s.cardTitle, section.id === 'personality' ? { fontSize: 14 } : {}]}>{card.title}</Text>
-            <Text style={s.badge}>{card.label}</Text>
-          </View>
-          {card.meaning && (
-            <Text style={s.cardText}>
-              <Text style={s.bold}>What it means: </Text>
-              {card.meaning}
-            </Text>
-          )}
-          <Text style={s.cardText}>
-            <Text style={[s.bold, { color: C.forYou }]}>For you: </Text>
-            {card.forYou}
-          </Text>
-          {card.keepInMind && (
-            <Text style={s.cardText}>
-              <Text style={s.bold}>Keep in mind: </Text>
-              {card.keepInMind}
-            </Text>
-          )}
-          {card.subjects && (
-            <Text style={s.cardText}>
-              <Text style={s.bold}>Subjects: </Text>
-              {card.subjects}
-            </Text>
-          )}
-        </View>
-      </View>
-    </View>
-  );
-}
+      <Text style={s.h2}>{n}.1 Score summary</Text>
+      <ScoreTable section={section} />
+      <Text style={{ fontSize: 7.5, color: C.muted, marginTop: 4 }}>{TABLE_NOTES[section.id]}</Text>
 
-function CardPages({ section, firstPage, total }: { section: Section; firstPage: number; total: number }) {
-  const chunks: CardData[][] = [];
-  for (let i = 0; i < section.cards.length; i += section.cardsPerPage) chunks.push(section.cards.slice(i, i + section.cardsPerPage));
-  if (chunks.length === 0) chunks.push([]);
-  return (
-    <>
-      {chunks.map((cards, i) => (
-        <Page key={i} size="A4" style={s.page}>
-          <Strip />
-          <Header title={section.title} />
-          <Text style={s.heading}>{section.cardsHeading}</Text>
-          {section.message && (
-            <View style={s.box}>
-              <Text style={s.body}>{section.message}</Text>
-            </View>
-          )}
-          {cards.map((card) => (
-            <CardView key={card.title} card={card} section={section} />
+      <View wrap={false}>
+        <Text style={s.h2}>{n}.2 Key findings</Text>
+        <View style={s.box}>
+          {section.summary.map((line, i) => (
+            <Text key={i} style={i ? { marginTop: 4 } : {}}>
+              {line.lead && <Text style={s.lead}>{line.lead} </Text>}
+              {line.text}
+            </Text>
           ))}
-          {i === chunks.length - 1 && (
-            <View style={[s.box, { marginTop: 4 }]} wrap={false}>
-              <Text style={[s.body, { fontSize: 10.5 }]}>
-                <Text style={s.bold}>Remember: </Text>
-                {section.remember.replace(/^Remember:\s*/, '')}
-              </Text>
-            </View>
-          )}
-          <Footer page={firstPage + i} total={total} />
-        </Page>
-      ))}
-    </>
-  );
-}
-
-function studentLine(r: Report) {
-  const { age, gender, className } = r.student;
-  return [age ? `${age} years` : null, gender, className ? `Class ${className}` : null].filter(Boolean).join(' · ');
-}
-
-const COVER_LABELS: Record<Section['id'], string> = {
-  aptitude: 'Aptitude',
-  interest: 'Interest',
-  personality: 'Personality',
-  stream: 'Stream Fit',
-};
-
-function Cover({ report, starts, total }: { report: Report; starts: number[]; total: number }) {
-  return (
-    <Page size="A4" style={s.page}>
-      <Strip />
-      <View style={{ alignItems: 'center', marginTop: 26 }}>
-        {/* eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image has no alt */}
-        <Image src={LOGO} style={{ width: 200 }} />
-        <Text style={[s.kicker, { marginTop: 26 }]}>PSYCHOMETRIC REPORT</Text>
-        <Text
-          style={[
-            s.title,
-            {
-              fontSize: 30,
-              textAlign: 'center',
-              marginTop: 10,
-              lineHeight: 1.2,
-            },
-          ]}
-        >
-          Career Assessment{'\n'}Report
-        </Text>
-        <Text style={{ fontSize: 11, color: C.quietLabel, marginTop: 12 }}>
-          {report.sections.map((x) => COVER_LABELS[x.id]).join(' · ')}
-        </Text>
-      </View>
-
-      <View
-        style={{
-          backgroundColor: C.navy,
-          borderRadius: 14,
-          paddingVertical: 26,
-          paddingHorizontal: 30,
-          marginTop: 40,
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <View style={{ flex: 1, paddingRight: 16 }}>
-          <Text
-            style={{
-              fontFamily: 'Montserrat',
-              fontWeight: 800,
-              fontSize: 22,
-              color: 'white',
-            }}
-          >
-            {report.student.name}
-          </Text>
-          {studentLine(report) && <Text style={{ fontSize: 10.5, color: '#D8DEEE', marginTop: 8 }}>{studentLine(report)}</Text>}
-        </View>
-        <View style={{ alignItems: 'flex-end' }}>
-          <Text style={{ fontSize: 10.5, color: '#D8DEEE' }}>Tested</Text>
-          <Text
-            style={{
-              fontFamily: 'Montserrat',
-              fontWeight: 800,
-              fontSize: 12,
-              color: 'white',
-              marginTop: 4,
-            }}
-          >
-            {report.student.testedOn ?? '—'}
-          </Text>
         </View>
       </View>
 
-      <Text style={[s.heading, { marginTop: 32 }]}>WHAT IS INSIDE</Text>
-      {report.sections.map((section, i) => (
-        <View
-          key={section.id}
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            paddingVertical: 9,
-            borderBottomWidth: 1,
-            borderBottomColor: C.rule,
-          }}
-        >
-          <Badge text={String(i + 1)} size={11} />
-          <View style={{ flex: 1 }}>
-            <Text
-              style={{
-                fontFamily: 'Montserrat',
-                fontWeight: 800,
-                fontSize: 12.5,
-              }}
-            >
-              {section.contentsTitle}
-            </Text>
-            <Text style={{ fontSize: 9.5, color: C.quietLabel, marginTop: 2 }}>{section.contentsHint}</Text>
-          </View>
-          <Text
-            style={{
-              fontFamily: 'Montserrat',
-              fontWeight: 800,
-              fontSize: 9,
-              color: C.orange,
-              letterSpacing: 1,
-            }}
-          >
-            PAGE {starts[i]}
-          </Text>
-        </View>
+      <Text style={s.h2} minPresenceAhead={90}>
+        {n}.3 {DETAIL_HEADINGS[section.id]}
+      </Text>
+      {section.message && <Text style={{ marginBottom: 6 }}>{section.message}</Text>}
+      {section.cards.map((card, i) => (
+        <Detail key={card.title} card={card} section={section} index={i} number={`${n}.3.${i + 1}`} />
       ))}
-      <Footer page={1} total={total} />
+      <Text style={s.note} wrap={false}>
+        {section.remember}
+      </Text>
+      <Footer reportId={report.student.reportId} />
     </Page>
   );
 }
 
-function ReportDocument({ report }: { report: Report }) {
-  const starts: number[] = [];
-  let page = 2;
-  for (const section of report.sections) {
-    starts.push(page);
-    page += sectionPages(section);
-  }
-  const total = page - 1;
+// ----------------------------------------------------------------------------- cover and review
+
+function DetailsTable({ report }: { report: Report }) {
+  const st = report.student;
+  const cells: [string, string][] = [
+    ['Student name', st.name],
+    ['Roll number', st.rollNo ?? '—'],
+    ['Class', st.className ?? '—'],
+    ['Age / Gender', [st.age ? `${st.age} years` : null, st.gender].filter(Boolean).join(' / ') || '—'],
+    ['Assessment date', st.testedOn ?? '—'],
+    ['Report date', st.reportDate ?? '—'],
+    ['Centre', st.centre ?? '—'],
+    ['Counsellor', st.counsellor ?? '—'],
+  ];
+  const rows: [string, string][][] = [];
+  for (let i = 0; i < cells.length; i += 2) rows.push(cells.slice(i, i + 2));
   return (
-    <Document
-      title={`Career Assessment Report – ${report.student.name}`}
-      author="Career Clarity+"
-      creator="Career Clarity+"
-      producer="Career Clarity+"
-    >
-      <Cover report={report} starts={starts} total={total} />
-      {report.sections.map((section, i) => (
-        <SectionPages key={section.id} section={section} first={starts[i]} total={total} />
+    <View style={{ borderWidth: 0.75, borderColor: C.rule }}>
+      {rows.map((pair, i) => (
+        <View key={i} style={{ flexDirection: 'row', borderTopWidth: i ? 0.5 : 0, borderTopColor: C.hairline }}>
+          {pair.map(([label, value], j) => (
+            <View key={label} style={{ flex: 1, flexDirection: 'row', borderLeftWidth: j ? 0.5 : 0, borderLeftColor: C.hairline }}>
+              <Text style={{ width: 92, backgroundColor: C.zebra, paddingVertical: 6, paddingHorizontal: 8, fontSize: 8, fontWeight: 600, color: C.muted }}>{label}</Text>
+              <Text style={{ flex: 1, paddingVertical: 6, paddingHorizontal: 8, fontSize: 9.5, fontWeight: label === 'Student name' ? 700 : 400 }}>{value}</Text>
+            </View>
+          ))}
+        </View>
       ))}
+    </View>
+  );
+}
+
+const CONTENTS_HINT: Record<Section['id'], string> = {
+  aptitude: 'Differential Aptitude Tests: what you can do well',
+  interest: 'Interest Record: what you enjoy',
+  personality: 'Edwards Personal Preference Schedule: how you like to work',
+  stream: 'Streams that suit you after Class 10',
+};
+const REVIEW_TITLE = 'About this report and counsellor review';
+
+function Cover({ report, starts }: { report: Report; starts: Map<string, number> }) {
+  const entries = [
+    ...report.sections.map((sec, i) => ({ n: i + 1, title: sec.title, hint: CONTENTS_HINT[sec.id], page: starts.get(sec.id) })),
+    { n: report.sections.length + 1, title: REVIEW_TITLE, hint: 'Assessments used, how to use the results, sign-off', page: starts.get('review') },
+  ];
+  return (
+    <Page size="A4" style={[s.page, { paddingTop: 44 }]}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+        {/* eslint-disable-next-line jsx-a11y/alt-text -- react-pdf Image has no alt */}
+        <Image src={LOGO} style={{ width: 150 }} />
+        <View style={{ alignItems: 'flex-end', marginTop: 8 }}>
+          <Text style={{ fontSize: 7.5, color: C.muted, letterSpacing: 0.8 }}>PSYCHOMETRIC ASSESSMENT</Text>
+          {report.student.reportId && <Text style={{ fontSize: 8.5, fontWeight: 600, color: C.navy, marginTop: 3 }}>Report {report.student.reportId}</Text>}
+        </View>
+      </View>
+
+      <View style={{ marginTop: 56 }}>
+        <Text style={[s.h1, { fontSize: 30 }]}>Career Assessment Report</Text>
+        <View style={{ width: 48, height: 2.5, backgroundColor: C.accent, marginTop: 12, marginBottom: 12 }} />
+        <Text style={{ fontSize: 11, color: C.muted }}>Aptitude, interest and personality assessment, with a stream recommendation for after Class 10</Text>
+      </View>
+
+      <Text style={[s.h2, { marginTop: 36 }]}>Student details</Text>
+      <DetailsTable report={report} />
+
+      <Text style={[s.h2, { marginTop: 26 }]}>Contents</Text>
+      {entries.map((e) => (
+        <View key={e.n} style={{ flexDirection: 'row', alignItems: 'flex-end', paddingVertical: 5 }}>
+          <Text style={{ width: 20, fontFamily: 'Serif', fontWeight: 700, fontSize: 11, color: C.navy }}>{e.n}</Text>
+          <View>
+            <Text style={{ fontFamily: 'Serif', fontWeight: 600, fontSize: 11, color: C.navy }}>{e.title}</Text>
+            <Text style={{ fontSize: 8, color: C.muted }}>{e.hint}</Text>
+          </View>
+          <View style={{ flex: 1, borderBottomWidth: 0.75, borderBottomColor: C.rule, borderBottomStyle: 'dotted', marginHorizontal: 6, marginBottom: 3 }} />
+          <Text style={{ fontSize: 10, fontWeight: 600, color: C.navy }}>{e.page ?? ''}</Text>
+        </View>
+      ))}
+
+      <Text style={{ position: 'absolute', left: MARGIN_X, right: MARGIN_X, bottom: 64, fontSize: 8, color: C.muted, lineHeight: 1.5 }}>
+        This report is confidential. It is meant for the student, their parents or guardians, and their counsellor, and is best read together with the
+        counsellor. Results describe the student at the time of testing: they are a guide for discussion, not a final decision.
+      </Text>
+      <Footer reportId={report.student.reportId} />
+    </Page>
+  );
+}
+
+const INSTRUMENTS: Record<Section['id'], [string, string, string]> = {
+  aptitude: ['Differential Aptitude Tests (DAT)', 'Verbal, numerical, abstract, mechanical and spatial reasoning', '115 questions, timed'],
+  interest: ['Interest Record (Dr. R. P. Singh)', 'Liking for seven broad areas of activity', '168 paired choices'],
+  personality: ['Edwards Personal Preference Schedule (EPPS)', 'Fifteen personal needs and working styles', '225 paired statements'],
+  stream: ['Stream recommendation', 'Combines aptitude and interest results, with personality notes', 'Calculated from the tests above'],
+};
+
+function Review({ report, n, marks }: { report: Report; n: number; marks: Map<string, number> }) {
+  return (
+    <Page size="A4" style={s.page}>
+      <RunningHeader name={report.student.name} />
+      <PageMark id="review" marks={marks} />
+      <SectionTitle n={n} title={REVIEW_TITLE} />
+
+      <Text style={s.h2}>{n}.1 Assessments used</Text>
+      <View style={{ borderWidth: 0.75, borderColor: C.rule }}>
+        <HeaderRow>
+          <Text style={[s.th, { width: 175, textAlign: 'left', paddingLeft: 8 }]}>Assessment</Text>
+          <Text style={[s.th, { flex: 1, textAlign: 'left', paddingLeft: 8 }]}>What it measures</Text>
+          <Text style={[s.th, { width: 112, textAlign: 'left', paddingLeft: 8 }]}>Format</Text>
+        </HeaderRow>
+        {report.sections.map((sec, i) => {
+          const [name, what, format] = INSTRUMENTS[sec.id];
+          return (
+            <View key={sec.id} style={{ flexDirection: 'row', backgroundColor: i % 2 ? C.zebra : 'white', borderTopWidth: i ? 0.5 : 0, borderTopColor: C.hairline }}>
+              <Text style={[s.td, { width: 175, padding: 6, paddingLeft: 8, fontWeight: 600 }]}>{name}</Text>
+              <Text style={[s.td, { flex: 1, padding: 6, paddingLeft: 8 }]}>{what}</Text>
+              <Text style={[s.td, { width: 112, padding: 6, paddingLeft: 8, color: C.muted }]}>{format}</Text>
+            </View>
+          );
+        })}
+      </View>
+
+      <Text style={s.h2}>{n}.2 How to use this report</Text>
+      <Text>
+        Aptitude shows what you can do well now, interest shows what you enjoy, and personality shows how you like to work. None of them is a fixed
+        label: skills grow with practice, and interests change with experience. Stream suggestions combine aptitude and interest; marks, values,
+        family situation and the courses available near you matter too. Read the report with your counsellor and use it to plan your next steps.
+      </Text>
+
+      <View wrap={false}>
+        <Text style={s.h2}>{n}.3 Counsellor’s remarks</Text>
+        <View style={[s.box, { paddingVertical: 4 }]}>
+          {Array.from({ length: 6 }, (_, i) => (
+            <View key={i} style={{ borderBottomWidth: i < 5 ? 0.5 : 0, borderBottomColor: C.hairline, height: 22 }} />
+          ))}
+        </View>
+
+        <View style={{ flexDirection: 'row', marginTop: 40, gap: 24 }}>
+          {[
+            ['Counsellor', report.student.counsellor ?? ''],
+            ['Student', report.student.name],
+            ['Parent / Guardian', ''],
+          ].map(([role, name]) => (
+            <View key={role} style={{ flex: 1, borderTopWidth: 0.75, borderTopColor: C.ink, paddingTop: 4 }}>
+              <Text style={{ fontSize: 8.5, fontWeight: 600 }}>{role} signature</Text>
+              <Text style={{ fontSize: 8, color: C.muted }}>{name ? name : 'Name:'}</Text>
+              <Text style={{ fontSize: 8, color: C.muted, marginTop: 6 }}>Date:</Text>
+            </View>
+          ))}
+        </View>
+      </View>
+      <Footer reportId={report.student.reportId} />
+    </Page>
+  );
+}
+
+function ReportDocument({ report, marks }: { report: Report; marks: Map<string, number> }) {
+  return (
+    <Document title={`Career Assessment Report – ${report.student.name}`} author="Career Clarity+" creator="Career Clarity+" producer="Career Clarity+">
+      <Cover report={report} starts={marks} />
+      {report.sections.map((section, i) => (
+        <SectionPage key={section.id} report={report} section={section} n={i + 1} marks={marks} />
+      ))}
+      <Review report={report} n={report.sections.length + 1} marks={marks} />
     </Document>
   );
 }
 
-function SectionPages({ section, first, total }: { section: Section; first: number; total: number }) {
-  return (
-    <>
-      <ProfilePage section={section} page={first} total={total} />
-      <CardPages section={section} firstPage={first + 1} total={total} />
-    </>
-  );
+/**
+ * Renders twice: the first pass records the page each section starts on,
+ * the second prints those numbers in the contents list.
+ */
+export async function layoutReport(report: Report): Promise<{ pdf: Buffer; starts: Map<string, number> }> {
+  const starts = new Map<string, number>();
+  await renderToBuffer(<ReportDocument report={report} marks={starts} />);
+  const pdf = await renderToBuffer(<ReportDocument report={report} marks={new Map(starts)} />);
+  return { pdf, starts };
 }
 
-export function renderReportPdf(report: Report): Promise<Buffer> {
-  return renderToBuffer(<ReportDocument report={report} />);
+export async function renderReportPdf(report: Report): Promise<Buffer> {
+  return (await layoutReport(report)).pdf;
 }
 
 /** "asha-rao-career-report.pdf" */

@@ -1,5 +1,6 @@
 import 'server-only';
 import type { Attempt, Participant } from '@/generated/prisma/client';
+import { db } from './db';
 import { isInstrumentId } from '@/instruments/catalog';
 import { scoreAttempt } from '@/instruments/scoring';
 import type { Answers } from '@/instruments/types';
@@ -14,6 +15,7 @@ import { finalizeIfExpired } from './attempts';
 export async function loadReport(participant: Participant, attempts: Attempt[]): Promise<Report> {
   const finished = (await Promise.all(attempts.map(finalizeIfExpired))).filter((a) => a.status === 'SUBMITTED' && isInstrumentId(a.instrument));
 
+  const room = await db.room.findUnique({ where: { id: participant.roomId }, select: { name: true, counsellor: { select: { name: true } } } });
   const input: ReportInput = {
     student: {
       name: participant.name,
@@ -21,6 +23,11 @@ export async function loadReport(participant: Participant, attempts: Attempt[]):
       gender: participant.gender,
       className: participant.className,
       testedOn: testedOn(finished.map((a) => a.submittedAt)),
+      rollNo: participant.rollNo,
+      centre: room?.name,
+      counsellor: room?.counsellor.name,
+      reportId: `CC-${participant.id.slice(-8).toUpperCase()}`,
+      reportDate: indiaDate(new Date()),
     },
     aptitude: {},
     interest: null,
@@ -45,5 +52,7 @@ export async function loadReport(participant: Participant, attempts: Attempt[]):
 /** Date of the latest submission, as YYYY-MM-DD in India time. */
 function testedOn(dates: (Date | null)[]): string | null {
   const last = dates.filter((d): d is Date => !!d).sort((a, b) => b.getTime() - a.getTime())[0];
-  return last ? last.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }) : null;
+  return last ? indiaDate(last) : null;
 }
+
+const indiaDate = (d: Date) => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
