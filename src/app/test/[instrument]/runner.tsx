@@ -15,7 +15,10 @@ type SaveState = 'idle' | 'saving' | 'saved' | 'offline';
 
 const AUTOSAVE_DELAY_MS = 1200;
 // Long enough to see the choice register, short enough not to feel like waiting.
+/** Pause after choosing before the next question appears, so the choice is seen to register. */
 const AUTO_ADVANCE_MS = 90;
+/** Aptitude questions take longer to answer; a slightly longer pause shows which option was picked. */
+const APTITUDE_ADVANCE_MS = 250;
 
 export function Runner({
   attemptId,
@@ -49,7 +52,7 @@ export function Runner({
   const dirty = useRef(false);
   // Once submitting, autosave stops; a late 'closed' reply must not navigate away and hide the confirmation.
   const submittingRef = useRef(false);
-  const autoAdvance = family !== 'aptitude';
+  const advanceMs = family === 'aptitude' ? APTITUDE_ADVANCE_MS : AUTO_ADVANCE_MS;
 
   const item = items[index];
 
@@ -146,9 +149,10 @@ export function Runner({
       if (!item) return;
       dirty.current = true;
       setAnswers((prev) => ({ ...prev, [String(item.id)]: key }));
-      if (autoAdvance && index < items.length - 1) setTimeout(() => setIndex((i) => Math.min(i + 1, items.length - 1)), AUTO_ADVANCE_MS);
+      // Move on from the question that was answered; a second quick click must not skip a question.
+      if (index < items.length - 1) setTimeout(() => setIndex((i) => (i === index ? i + 1 : i)), advanceMs);
     },
-    [autoAdvance, index, item, items.length],
+    [advanceMs, index, item, items.length],
   );
 
   // Keyboard: 1–5 or A–E pick an option, arrows move.
@@ -221,6 +225,7 @@ export function Runner({
         <Dialog title={title} onClose={() => setShowIntro(false)}>
           <p className="text-[15px] leading-relaxed text-ink-soft">{instructions}</p>
           <ul className="mt-4 space-y-1.5 text-sm text-muted">
+            <li>• Choosing an answer takes you to the next question. Use Back to change an answer.</li>
             <li>• Your answers save automatically. You can close this page and come back.</li>
             {deadline && <li>• The timer keeps running even if you leave.</li>}
             <li className="hidden sm:list-item">• Keyboard: press 1–5 to choose, ← → to move.</li>
