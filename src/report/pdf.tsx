@@ -3,7 +3,7 @@ import path from 'node:path';
 import { Document, Font, Image, Page, StyleSheet, Text, View, renderToBuffer } from '@react-pdf/renderer';
 import type { ReactNode } from 'react';
 import type { Card as CardData, ProfileRow, Report, Section } from './build';
-import { BANDS, FOOTER } from './config';
+import { FOOTER } from './config';
 
 /*
  * The combined report as an A4 PDF, in the conventions of a formal assessment
@@ -43,7 +43,6 @@ const C = {
   rule: '#C8CFDB',
   hairline: '#E2E6EE',
   zebra: '#F5F7FA',
-  bandStrong: '#DDE4F0',
   accent: '#E8891A',
 };
 const MARGIN_X = 50;
@@ -126,66 +125,23 @@ function PageMark({ id, marks }: { id: string; marks: Map<string, number> }) {
 
 // ----------------------------------------------------------------------------- score tables
 
-const BAND_SHORT: Record<string, string> = {
-  Low: 'Low',
-  'Below Average': 'Below avg.',
-  Average: 'Average',
-  'Above Average': 'Above avg.',
-  High: 'High',
-};
-
 function HeaderRow({ children }: { children: ReactNode }) {
   return <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: C.navy, paddingVertical: 5 }}>{children}</View>;
 }
 
-/** Classic band profile: one column per band, a marker in the student's band. */
-function BandTable({ rows, nameHeader }: { rows: ProfileRow[]; nameHeader: string }) {
+/** Horizontal bar chart with a value axis. Bars are the score as a share of its maximum. */
+function BarTable(props: {
+  rows: ProfileRow[];
+  nameHeader: string;
+  valueHeader: string;
+  labelHeader: string;
+  ticks: number[];
+  max: number;
+  value?: (r: ProfileRow) => string;
+}) {
+  const { rows, nameHeader, valueHeader, labelHeader, ticks, max, value = (r) => String(r.score) } = props;
   const nameW = 150;
-  const scoreW = 54;
-  const pad = rows.length > 8 ? 3.5 : 5.5;
-  return (
-    <View style={{ borderWidth: 0.75, borderColor: C.rule }}>
-      <HeaderRow>
-        <Text style={[s.th, { width: nameW, textAlign: 'left', paddingLeft: 8 }]}>{nameHeader}</Text>
-        <Text style={[s.th, { width: scoreW }]}>Score</Text>
-        {BANDS.map((b) => (
-          <Text key={b} style={[s.th, { flex: 1 }]}>
-            {BAND_SHORT[b]}
-          </Text>
-        ))}
-      </HeaderRow>
-      {rows.map((r, i) => (
-        <View key={r.name} style={{ flexDirection: 'row', backgroundColor: i % 2 ? C.zebra : 'white', borderTopWidth: i ? 0.5 : 0, borderTopColor: C.hairline }}>
-          <Text style={[s.td, { width: nameW, paddingLeft: 8, paddingVertical: pad, fontWeight: r.highlight ? 700 : 400 }]}>{r.name}</Text>
-          <Text style={[s.td, { width: scoreW, textAlign: 'center', paddingVertical: pad, color: C.muted }]}>
-            {r.score} / {r.max}
-          </Text>
-          {BANDS.map((b) => (
-            <View
-              key={b}
-              style={{
-                flex: 1,
-                borderLeftWidth: 0.5,
-                borderLeftColor: C.hairline,
-                alignItems: 'center',
-                justifyContent: 'center',
-                backgroundColor: r.label === b ? C.bandStrong : undefined,
-              }}
-            >
-              {r.label === b && <View style={{ width: 7, height: 7, borderRadius: 3.5, backgroundColor: C.navy }} />}
-            </View>
-          ))}
-        </View>
-      ))}
-    </View>
-  );
-}
-
-/** Horizontal bar chart with a value axis, for scores without bands. */
-function BarTable(props: { rows: ProfileRow[]; nameHeader: string; valueHeader: string; labelHeader: string; ticks: number[]; max: number }) {
-  const { rows, nameHeader, valueHeader, labelHeader, ticks, max } = props;
-  const nameW = 150;
-  const valueW = 44;
+  const valueW = 48;
   const labelW = 100;
   const inset = 10;
   const chartBox = CONTENT_W - 1.5 - nameW - valueW - labelW;
@@ -208,7 +164,7 @@ function BarTable(props: { rows: ProfileRow[]; nameHeader: string; valueHeader: 
       {rows.map((r, i) => (
         <View key={r.name} style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: i % 2 ? C.zebra : 'white', borderTopWidth: i ? 0.5 : 0, borderTopColor: C.hairline }}>
           <Text style={[s.td, { width: nameW, paddingLeft: 8, paddingVertical: 5.5, fontWeight: r.highlight ? 700 : 400 }]}>{r.name}</Text>
-          <Text style={[s.td, { width: valueW, textAlign: 'center', color: C.muted }]}>{r.score}</Text>
+          <Text style={[s.td, { width: valueW, textAlign: 'center', color: C.muted }]}>{value(r)}</Text>
           <View style={{ width: chartBox, height: 22, position: 'relative' }}>
             {ticks.map((t) => (
               <View key={t} style={{ position: 'absolute', left: x(t), top: 0, bottom: 0, borderLeftWidth: 0.5, borderLeftColor: C.rule }} />
@@ -234,9 +190,19 @@ function BarTable(props: { rows: ProfileRow[]; nameHeader: string; valueHeader: 
 function ScoreTable({ section }: { section: Section }) {
   switch (section.id) {
     case 'aptitude':
-      return <BandTable rows={section.profile} nameHeader="Aptitude" />;
+      return (
+        <BarTable
+          rows={section.profile}
+          nameHeader="Aptitude"
+          valueHeader="Score"
+          labelHeader="Band"
+          ticks={[0, 25, 50, 75, 100]}
+          max={100}
+          value={(r) => `${r.score} / ${r.max}`}
+        />
+      );
     case 'personality':
-      return <BandTable rows={section.profile} nameHeader="Style" />;
+      return <BarTable rows={section.profile} nameHeader="Style" valueHeader="Score" labelHeader="Band" ticks={[0, 7, 14, 21, 28]} max={28} />;
     case 'interest':
       return <BarTable rows={section.profile} nameHeader="Interest area" valueHeader="Score" labelHeader="Preference" ticks={[0, 12, 24, 36, 48]} max={48} />;
     case 'stream':
@@ -245,7 +211,7 @@ function ScoreTable({ section }: { section: Section }) {
 }
 
 const TABLE_NOTES: Record<Section['id'], string> = {
-  aptitude: 'Score = correct answers out of the number of questions. Bands follow the Career Clarity+ scoring table for each test.',
+  aptitude: 'Score = correct answers out of the number of questions; the bar shows the percentage correct. Bands follow the Career Clarity+ scoring table for each test.',
   interest: 'Score = number of times the area was chosen, out of 48. Equal scores share a preference.',
   personality: 'Score = number of times the style was chosen, out of 28. Bands show how strongly a style shows up; no band is good or bad.',
   stream: 'Fit (0–100) combines aptitude (60%) and interest (40%). Moderate Fit from 45, Good Fit from 60, Best Fit from 75.',
@@ -308,6 +274,7 @@ function SectionTitle({ n, title }: { n: number; title: string }) {
 }
 
 function SectionPage({ report, section, n, marks }: { report: Report; section: Section; n: number; marks: Map<string, number> }) {
+  const last = section.cards.at(-1);
   return (
     <Page size="A4" style={s.page}>
       <RunningHeader name={report.student.name} />
@@ -335,18 +302,20 @@ function SectionPage({ report, section, n, marks }: { report: Report; section: S
         {n}.3 {DETAIL_HEADINGS[section.id]}
       </Text>
       {section.message && <Text style={{ marginBottom: 6 }}>{section.message}</Text>}
-      {section.cards.map((card, i) => (
+      {section.cards.slice(0, -1).map((card, i) => (
         <Detail key={card.title} card={card} section={section} index={i} number={`${n}.3.${i + 1}`} />
       ))}
-      <Text style={s.note} wrap={false}>
-        {section.remember}
-      </Text>
+      {/* The closing note stays with the last item so it never sits alone on a page. */}
+      <View wrap={false}>
+        {last && <Detail card={last} section={section} index={section.cards.length - 1} number={`${n}.3.${section.cards.length}`} />}
+        <Text style={s.note}>{section.remember}</Text>
+      </View>
       <Footer reportId={report.student.reportId} />
     </Page>
   );
 }
 
-// ----------------------------------------------------------------------------- cover and review
+// ----------------------------------------------------------------------------- cover
 
 function DetailsTable({ report }: { report: Report }) {
   const st = report.student;
@@ -384,13 +353,9 @@ const CONTENTS_HINT: Record<Section['id'], string> = {
   personality: 'Edwards Personal Preference Schedule: how you like to work',
   stream: 'Streams that suit you after Class 10',
 };
-const REVIEW_TITLE = 'About this report and counsellor review';
 
 function Cover({ report, starts }: { report: Report; starts: Map<string, number> }) {
-  const entries = [
-    ...report.sections.map((sec, i) => ({ n: i + 1, title: sec.title, hint: CONTENTS_HINT[sec.id], page: starts.get(sec.id) })),
-    { n: report.sections.length + 1, title: REVIEW_TITLE, hint: 'Assessments used, how to use the results, sign-off', page: starts.get('review') },
-  ];
+  const entries = report.sections.map((sec, i) => ({ n: i + 1, title: sec.title, hint: CONTENTS_HINT[sec.id], page: starts.get(sec.id) }));
   return (
     <Page size="A4" style={[s.page, { paddingTop: 44 }]}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -433,73 +398,6 @@ function Cover({ report, starts }: { report: Report; starts: Map<string, number>
   );
 }
 
-const INSTRUMENTS: Record<Section['id'], [string, string, string]> = {
-  aptitude: ['Differential Aptitude Tests (DAT)', 'Verbal, numerical, abstract, mechanical and spatial reasoning', '115 questions, timed'],
-  interest: ['Interest Record (Dr. R. P. Singh)', 'Liking for seven broad areas of activity', '168 paired choices'],
-  personality: ['Edwards Personal Preference Schedule (EPPS)', 'Fifteen personal needs and working styles', '225 paired statements'],
-  stream: ['Stream recommendation', 'Combines aptitude and interest results, with personality notes', 'Calculated from the tests above'],
-};
-
-function Review({ report, n, marks }: { report: Report; n: number; marks: Map<string, number> }) {
-  return (
-    <Page size="A4" style={s.page}>
-      <RunningHeader name={report.student.name} />
-      <PageMark id="review" marks={marks} />
-      <SectionTitle n={n} title={REVIEW_TITLE} />
-
-      <Text style={s.h2}>{n}.1 Assessments used</Text>
-      <View style={{ borderWidth: 0.75, borderColor: C.rule }}>
-        <HeaderRow>
-          <Text style={[s.th, { width: 175, textAlign: 'left', paddingLeft: 8 }]}>Assessment</Text>
-          <Text style={[s.th, { flex: 1, textAlign: 'left', paddingLeft: 8 }]}>What it measures</Text>
-          <Text style={[s.th, { width: 112, textAlign: 'left', paddingLeft: 8 }]}>Format</Text>
-        </HeaderRow>
-        {report.sections.map((sec, i) => {
-          const [name, what, format] = INSTRUMENTS[sec.id];
-          return (
-            <View key={sec.id} style={{ flexDirection: 'row', backgroundColor: i % 2 ? C.zebra : 'white', borderTopWidth: i ? 0.5 : 0, borderTopColor: C.hairline }}>
-              <Text style={[s.td, { width: 175, padding: 6, paddingLeft: 8, fontWeight: 600 }]}>{name}</Text>
-              <Text style={[s.td, { flex: 1, padding: 6, paddingLeft: 8 }]}>{what}</Text>
-              <Text style={[s.td, { width: 112, padding: 6, paddingLeft: 8, color: C.muted }]}>{format}</Text>
-            </View>
-          );
-        })}
-      </View>
-
-      <Text style={s.h2}>{n}.2 How to use this report</Text>
-      <Text>
-        Aptitude shows what you can do well now, interest shows what you enjoy, and personality shows how you like to work. None of them is a fixed
-        label: skills grow with practice, and interests change with experience. Stream suggestions combine aptitude and interest; marks, values,
-        family situation and the courses available near you matter too. Read the report with your counsellor and use it to plan your next steps.
-      </Text>
-
-      <View wrap={false}>
-        <Text style={s.h2}>{n}.3 Counsellor’s remarks</Text>
-        <View style={[s.box, { paddingVertical: 4 }]}>
-          {Array.from({ length: 6 }, (_, i) => (
-            <View key={i} style={{ borderBottomWidth: i < 5 ? 0.5 : 0, borderBottomColor: C.hairline, height: 22 }} />
-          ))}
-        </View>
-
-        <View style={{ flexDirection: 'row', marginTop: 40, gap: 24 }}>
-          {[
-            ['Counsellor', report.student.counsellor ?? ''],
-            ['Student', report.student.name],
-            ['Parent / Guardian', ''],
-          ].map(([role, name]) => (
-            <View key={role} style={{ flex: 1, borderTopWidth: 0.75, borderTopColor: C.ink, paddingTop: 4 }}>
-              <Text style={{ fontSize: 8.5, fontWeight: 600 }}>{role} signature</Text>
-              <Text style={{ fontSize: 8, color: C.muted }}>{name ? name : 'Name:'}</Text>
-              <Text style={{ fontSize: 8, color: C.muted, marginTop: 6 }}>Date:</Text>
-            </View>
-          ))}
-        </View>
-      </View>
-      <Footer reportId={report.student.reportId} />
-    </Page>
-  );
-}
-
 function ReportDocument({ report, marks }: { report: Report; marks: Map<string, number> }) {
   return (
     <Document title={`Career Assessment Report – ${report.student.name}`} author="Career Clarity+" creator="Career Clarity+" producer="Career Clarity+">
@@ -507,7 +405,6 @@ function ReportDocument({ report, marks }: { report: Report; marks: Map<string, 
       {report.sections.map((section, i) => (
         <SectionPage key={section.id} report={report} section={section} n={i + 1} marks={marks} />
       ))}
-      <Review report={report} n={report.sections.length + 1} marks={marks} />
     </Document>
   );
 }

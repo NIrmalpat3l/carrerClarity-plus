@@ -14,25 +14,24 @@ const input: ReportInput = {
 
 const pages = (pdf: Buffer) => pdf.toString('latin1').match(/\/Type \/Page\b/g)?.length ?? 0;
 
-/** Each section starts on a later page than the one before it, the review page comes last, and the contents match the PDF. */
+/** Each section starts on a later page than the one before it, and the contents match the PDF. */
 async function checkLayout(r: ReturnType<typeof buildReport>) {
   const { pdf, starts } = await layoutReport(r);
-  const order = [...r.sections.map((s) => s.id), 'review'];
+  const order = r.sections.map((s) => s.id);
   const at = order.map((id) => starts.get(id));
   expect(at.every((p) => typeof p === 'number')).toBe(true);
   expect(at[0]).toBe(2);
   for (let i = 1; i < at.length; i++) expect(at[i]!).toBeGreaterThan(at[i - 1]!);
   const total = pages(pdf);
   expect(total).toBeGreaterThanOrEqual(at[at.length - 1]!);
-  expect(total).toBeLessThanOrEqual(at[at.length - 1]! + 1);
   return total;
 }
 
 describe('report PDF', () => {
-  it('lays out the sample report with a cover, four sections and the review page', async () => {
+  it('lays out the sample report with a cover and four sections', async () => {
     const r = buildReport(input);
     expect(r.sections).toHaveLength(4);
-    expect(await checkLayout(r)).toBe(12);
+    expect(await checkLayout(r)).toBe(11);
   }, 30_000);
 
   it('makes room when interest ties give more than three cards', async () => {
