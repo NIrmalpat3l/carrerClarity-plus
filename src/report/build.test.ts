@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aptitudeBand, buildReport, joinList, personalityBand, streamEngine, type ReportInput } from './build';
+import { aptitudeBand, buildReport, joinList, personalityBand, ppsBand, riasecLevel, streamEngine, type ReportInput } from './build';
 
 // Scores behind docs/sample_report.pdf (the workbooks' Score_Tester examples).
 const aptitude = { verbal: 17, numerical: 19, abstract: 10, mechanical: 6, spatial: 22 };
@@ -160,5 +160,67 @@ describe('whole report', () => {
     expect(partial.sections.map((s) => s.id)).toEqual(['aptitude', 'personality']);
     expect(partial.stream).toBeNull();
     expect(partial.missing).toEqual(['Interest Inventory']);
+  });
+});
+
+describe('career interest schedule (RIASEC)', () => {
+  const riasec = { R: 18, I: 36, A: 29, S: 12, E: 25, C: 8 };
+
+  it('levels follow the key: 0–8, 9–16, 17–24, 25–32, 33–40', () => {
+    expect([0, 8, 9, 16, 17, 24, 25, 32, 33, 40].map(riasecLevel)).toEqual([
+      'Very Low', 'Very Low', 'Low', 'Low', 'Moderate', 'Moderate', 'High', 'High', 'Very High', 'Very High',
+    ]);
+    expect(() => riasecLevel(41)).toThrow();
+  });
+
+  it('gives the Holland code and explains the top three types', () => {
+    const r = buildReport({ ...full, riasec });
+    expect(r.sections.map((x) => x.id)).toEqual(['aptitude', 'interest', 'riasec', 'personality', 'stream']);
+    const s = r.sections.find((x) => x.id === 'riasec')!;
+    expect(s.summary[0]).toEqual({ lead: 'Your Holland code:', text: 'I-A-E (Investigative, Artistic and Enterprising). The next page explains each of these.' });
+    expect(s.profile.map((p) => `${p.name} ${p.score} ${p.label}${p.highlight ? ' *' : ''}`)).toEqual([
+      'Investigative 36 Very High *', 'Artistic 29 High *', 'Enterprising 25 High *', 'Realistic 18 Moderate', 'Social 12 Low', 'Conventional 8 Very Low',
+    ]);
+    expect(s.cards.map((c) => c.title)).toEqual(['Investigative', 'Artistic', 'Enterprising']);
+    expect(s.cards[0].more?.[0]).toEqual({ label: 'Streams after Class 10.', text: 'PCM, PCB, PCMB, Computer Science' });
+    expect(r.counsellor.notes.some((n) => n.text.startsWith('Holland code tie'))).toBe(false);
+  });
+
+  it('flags a tie at the third letter for the counsellor', () => {
+    const r = buildReport({ ...full, riasec: { R: 20, I: 30, A: 28, S: 20, E: 10, C: 5 } });
+    expect(r.sections.find((x) => x.id === 'riasec')!.summary[0].text).toMatch(/^I-A-R /);
+    expect(r.counsellor.notes.find((n) => n.text.startsWith('Holland code tie'))?.text).toMatch(/Realistic and Social/);
+  });
+
+  it('gives no code when every score is 0', () => {
+    const s = buildReport({ ...full, riasec: { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 } }).sections.find((x) => x.id === 'riasec')!;
+    expect(s.cards).toEqual([]);
+    expect(s.summary[0].text).toMatch(/^No interest type has a score above 0/);
+  });
+});
+
+describe('personal preference schedule (PPS)', () => {
+  const pps = { ACH: 13, DEF: 7, ORD: 9, EXH: 4, AUT: 10, AFF: 3, INT: 11, SUC: 2, DOM: 8, ABA: 6, NUR: 7, CHG: 5, END: 9, HET: 1, ASS: 10 };
+
+  it('bands scale the EPPS table to 14 points', () => {
+    expect([0, 2, 3, 5, 6, 9, 10, 12, 13, 14].map(ppsBand)).toEqual([
+      'Low', 'Low', 'Below Average', 'Below Average', 'Average', 'Average', 'Above Average', 'Above Average', 'High', 'High',
+    ]);
+  });
+
+  it('reports all 15 styles, with Assertiveness in place of Aggression', () => {
+    const r = buildReport({ ...full, pps });
+    expect(r.sections.map((x) => x.id)).toEqual(['aptitude', 'interest', 'personality', 'pps', 'stream']);
+    const s = r.sections.find((x) => x.id === 'pps')!;
+    expect(s.profile).toHaveLength(15);
+    expect(s.profile.at(-1)).toMatchObject({ name: 'Assertiveness', score: 10, max: 14, label: 'Above Average' });
+    expect(s.summary[0].text).toBe('Achievement, Autonomy, Intraception and Assertiveness.');
+    expect(s.cards.find((c) => c.title === 'Assertiveness')?.meaning).toMatch(/^Assertiveness means standing up/);
+  });
+
+  it('works without the EPPS or the interest record', () => {
+    const r = buildReport({ student, aptitude: {}, interest: null, personality: null, riasec: { R: 1, I: 2, A: 3, S: 4, E: 5, C: 6 }, pps });
+    expect(r.sections.map((x) => x.id)).toEqual(['riasec', 'pps']);
+    expect(r.stream).toBeNull();
   });
 });

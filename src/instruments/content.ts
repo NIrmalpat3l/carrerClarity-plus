@@ -2,6 +2,8 @@ import 'server-only';
 import interest from './content/interest.json';
 import personality from './content/personality.json';
 import values from './content/values.json';
+import riasec from './content/riasec.json';
+import pps from './content/pps.json';
 import aptitude from './content/aptitude.json';
 import type { AptitudeSubtest, InstrumentId } from './catalog';
 import { getMeta } from './catalog';
@@ -18,6 +20,8 @@ type AptitudeItem = (typeof aptitude)['verbal'][number];
 export const interestContent = interest;
 export const personalityContent = personality;
 export const valuesContent = values;
+export const riasecContent = riasec;
+export const ppsContent = pps;
 
 export function aptitudeItems(subtest: AptitudeSubtest): AptitudeItem[] {
   return aptitude[subtest] as AptitudeItem[];
@@ -37,6 +41,23 @@ export function getPublicItems(id: InstrumentId): PublicItem[] {
       }));
     case 'personality':
       return personality.items.map((item) => ({
+        id: item.id,
+        prompt: null,
+        detail: null,
+        image: null,
+        options: item.options.map((o) => ({ key: o.key, text: o.text, image: null })),
+      }));
+    case 'riasec':
+      // Only the activity and the 0–4 scale: the scale each item counts towards stays on the server.
+      return riasec.items.map((item) => ({
+        id: item.id,
+        prompt: item.text,
+        detail: null,
+        image: null,
+        options: riasec.ratings.map((r) => ({ key: r.key, text: r.text, image: null })),
+      }));
+    case 'pps':
+      return pps.items.map((item) => ({
         id: item.id,
         prompt: null,
         detail: null,

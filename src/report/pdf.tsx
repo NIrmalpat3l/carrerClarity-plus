@@ -205,6 +205,10 @@ function ScoreTable({ section }: { section: Section }) {
       return <BarTable rows={section.profile} nameHeader="Style" valueHeader="Score" labelHeader="Band" ticks={[0, 7, 14, 21, 28]} max={28} />;
     case 'interest':
       return <BarTable rows={section.profile} nameHeader="Interest area" valueHeader="Score" labelHeader="Preference" ticks={[0, 12, 24, 36, 48]} max={48} />;
+    case 'riasec':
+      return <BarTable rows={section.profile} nameHeader="Interest type" valueHeader="Score" labelHeader="Level" ticks={[0, 10, 20, 30, 40]} max={40} />;
+    case 'pps':
+      return <BarTable rows={section.profile} nameHeader="Style" valueHeader="Score" labelHeader="Band" ticks={[0, 7, 14]} max={14} />;
     case 'stream':
       return <BarTable rows={section.profile} nameHeader="Stream" valueHeader="Fit" labelHeader="Fit band" ticks={[0, 45, 60, 75, 100]} max={100} />;
   }
@@ -214,6 +218,8 @@ const TABLE_NOTES: Record<Section['id'], string> = {
   aptitude: 'Score = correct answers out of the number of questions; the bar shows the percentage correct. Bands follow the Career Clarity+ scoring table for each test.',
   interest: 'Score = number of times the area was chosen, out of 48. Equal scores share a preference.',
   personality: 'Score = number of times the style was chosen, out of 28. Bands show how strongly a style shows up; no band is good or bad.',
+  riasec: 'Score = sum of the 0–4 ratings for the ten activities of each type, out of 40 (multiply by 2.5 for a percentage). The three highest make the Holland code.',
+  pps: 'Score = number of times the style was chosen, out of 14. Bands show how strongly a style shows up; no band is good or bad.',
   stream: 'Fit (0–100) combines aptitude (60%) and interest (40%). Moderate Fit from 45, Good Fit from 60, Best Fit from 75.',
 };
 
@@ -253,6 +259,12 @@ function Detail({ card, section, index, number }: { card: CardData; section: Sec
           {card.subjects}
         </Text>
       )}
+      {card.more?.map((m) => (
+        <Text key={m.label} style={{ marginTop: 3 }}>
+          <Text style={s.lead}>{m.label} </Text>
+          {m.text}
+        </Text>
+      ))}
     </View>
   );
 }
@@ -261,6 +273,8 @@ const DETAIL_HEADINGS: Record<Section['id'], string> = {
   aptitude: 'What your results mean',
   interest: 'Your top interest areas',
   personality: 'What your styles mean',
+  riasec: 'Your Holland code',
+  pps: 'What your styles mean',
   stream: 'Recommended streams',
 };
 
@@ -351,6 +365,8 @@ const CONTENTS_HINT: Record<Section['id'], string> = {
   aptitude: 'Differential Aptitude Tests: what you can do well',
   interest: 'Interest Record: what you enjoy',
   personality: 'Edwards Personal Preference Schedule: how you like to work',
+  riasec: 'Career Interest Schedule: your Holland code',
+  pps: 'Personal Preference Schedule: how you like to work',
   stream: 'Streams that suit you after Class 10',
 };
 

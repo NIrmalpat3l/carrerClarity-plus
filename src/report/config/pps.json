@@ -1,0 +1,49 @@
+{
+  "source": "Career Clarity Plus Personal Preference Schedule (PPS-105)",
+  "title": "Personal Preference Profile",
+  "howToRead": "This test looks at 15 personal needs and preferences, using 105 pairs of statements. There are no strengths or weaknesses here, and no score is good or bad. Each score is out of 14 and only shows how strongly a style shows up for you. Use it to understand yourself, and talk it through with your counsellor.",
+  "max": 14,
+  "bands": [
+    {
+      "band": "Low",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "band": "Below Average",
+      "min": 3,
+      "max": 5
+    },
+    {
+      "band": "Average",
+      "min": 6,
+      "max": 9
+    },
+    {
+      "band": "Above Average",
+      "min": 10,
+      "max": 12
+    },
+    {
+      "band": "High",
+      "min": 13,
+      "max": 14
+    }
+  ],
+  "cardsHeading": "What your styles mean",
+  "remember": "Remember: this report comes from personality results only. Interests, abilities, values and opportunities matter too, so use this as a guide for discussion with your counsellor, not a final answer.",
+  "extraTraits": [
+    {
+      "code": "ASS",
+      "name": "Assertiveness",
+      "meaning": "Assertiveness means standing up for yourself and for what is fair: saying clearly when you disagree, speaking up about unfair treatment and defending your ideas. In your career, it shows how you handle disagreements, negotiations and moments when you need to hold your ground.",
+      "forYou": {
+        "Low": "You rarely push back, even when something seems unfair. This keeps things calm, but practise saying clearly what you need, especially in group work.",
+        "Below Average": "You speak up less than most people when you disagree. Practise stating your view calmly and firmly when it matters.",
+        "Average": "You can stand up for yourself when needed without being harsh. You handle disagreements in a balanced way.",
+        "Above Average": "You speak up about unfairness more readily than most people. This helps in debates, leadership and negotiation, but choose a calm tone in teams.",
+        "High": "You stand up strongly for yourself and for what you think is right. This is a strength in law, leadership and negotiation, so practise staying calm and polite when you disagree."
+      }
+    }
+  ]
+}

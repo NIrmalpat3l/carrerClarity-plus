@@ -19,7 +19,7 @@ export function ReportOverview({ report, pdfHref, audience }: { report: Report; 
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-ink">Career Assessment Report</p>
             <p className="mt-1 text-sm text-muted">
-              {report.sections.length} of 4 parts ready
+              {report.sections.length} {report.sections.length === 1 ? 'part' : 'parts'} ready
               {report.missing.length > 0 && <> · still to finish: {report.missing.join(', ')}</>}
             </p>
           </div>

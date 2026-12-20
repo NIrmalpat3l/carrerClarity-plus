@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CATALOG, INSTRUMENT_IDS } from './catalog';
-import { aptitudeItems, getPublicItems, interestContent, personalityContent } from './content';
-import { aptitudeLevel, scoreAptitude, scoreInterest, scorePersonality, scoreValues } from './scoring';
+import { aptitudeItems, getPublicItems, interestContent, personalityContent, ppsContent, riasecContent } from './content';
+import { aptitudeLevel, scoreAptitude, scoreInterest, scorePersonality, scorePps, scoreRiasec, scoreValues } from './scoring';
 import type { Answers } from './types';
 
 const answerAll = (ids: number[], pick: (id: number) => string): Answers =>
@@ -107,5 +107,46 @@ describe('scoreAptitude', () => {
     }
     expect(aptitudeLevel('verbal', 18)).toBe('Above Average');
     expect(aptitudeLevel('verbal', 0)).toBe('Low');
+  });
+});
+
+describe('scoreRiasec', () => {
+  it('has ten activities per type and sends only the 0–4 scale to the browser', () => {
+    for (const scale of riasecContent.scales) expect(riasecContent.items.filter((i) => i.scale === scale.symbol)).toHaveLength(10);
+    const item = getPublicItems('riasec')[0];
+    expect(item.prompt).toBe('Build or repair a drone, robot, or electronic gadget');
+    expect(item.options.map((o) => `${o.key} ${o.text}`)).toEqual(['0 Strongly Dislike', '1 Dislike', '2 Unsure', '3 Like', '4 Strongly Like']);
+  });
+
+  it('sums the ratings per type, out of 40', () => {
+    // Items 1–10 are Realistic, 11–20 Investigative, … 51–60 Conventional (the key's order).
+    const r = scoreRiasec(answerAll(riasecContent.items.map((i) => i.id), (id) => String(Math.floor((id - 1) / 10) % 5)));
+    expect(r.answered).toBe(60);
+    expect(r.scales.map((x) => `${x.symbol}${x.score}/${x.max}`)).toEqual(['R0/40', 'I10/40', 'A20/40', 'S30/40', 'E40/40', 'C0/40']);
+  });
+
+  it('ignores missing and out-of-range ratings', () => {
+    const r = scoreRiasec({ '1': '4', '2': '9', '11': '' });
+    expect(r.answered).toBe(1);
+    expect(r.scales[0].score).toBe(4);
+  });
+});
+
+describe('scorePps', () => {
+  it('pairs every trait with every other exactly once', () => {
+    const seen = new Set(ppsContent.items.map((i) => i.options.map((o) => o.scale).sort().join('-')));
+    expect(seen.size).toBe(105);
+    for (const s of ppsContent.scales) expect(ppsContent.items.filter((i) => i.options.some((o) => o.scale === s.symbol))).toHaveLength(14);
+  });
+
+  it('counts each choice once; the scores add up to the answers given', () => {
+    const all = scorePps(answerAll(ppsContent.items.map((i) => i.id), () => 'A'));
+    expect(all.scales.reduce((n, x) => n + x.score, 0)).toBe(105);
+    // Choosing A every time: ACH wins all 14 of its pairs, ASS (always option B) none.
+    expect(all.scales.find((x) => x.symbol === 'ACH')!.score).toBe(14);
+    expect(all.scales.find((x) => x.symbol === 'ASS')!.score).toBe(0);
+    expect(all.scales.every((x) => x.max === 14)).toBe(true);
+    // Item 32: A = Order, B = Succorance.
+    expect(scorePps({ '32': 'B' }).scales.find((x) => x.symbol === 'SUC')!.score).toBe(1);
   });
 });

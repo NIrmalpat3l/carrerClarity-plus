@@ -163,7 +163,13 @@ export function Runner({
       if (e.key === 'ArrowRight') setIndex((i) => Math.min(i + 1, items.length - 1));
       else if (e.key === 'ArrowLeft') setIndex((i) => Math.max(i - 1, 0));
       else if (item) {
-        const n = /^[1-9]$/.test(e.key) ? Number(e.key) - 1 : 'abcde'.indexOf(e.key.toLowerCase());
+        // The 0–4 rating scale is chosen with the matching digit; other tests use 1–5 or A–E.
+        const n =
+          family === 'riasec'
+            ? item.options.findIndex((o) => o.key === e.key)
+            : /^[1-9]$/.test(e.key)
+              ? Number(e.key) - 1
+              : 'abcde'.indexOf(e.key.toLowerCase());
         const option = item.options[n];
         if (n >= 0 && option) choose(option.key);
       }
@@ -228,7 +234,7 @@ export function Runner({
             <li>• Choosing an answer takes you to the next question. Use Back to change an answer.</li>
             <li>• Your answers save automatically. You can close this page and come back.</li>
             {deadline && <li>• The timer keeps running even if you leave.</li>}
-            <li className="hidden sm:list-item">• Keyboard: press 1–5 to choose, ← → to move.</li>
+            <li className="hidden sm:list-item">• Keyboard: press {family === 'riasec' ? '0–4' : '1–5'} to choose, ← → to move.</li>
           </ul>
           <Button size="lg" className="mt-6 w-full" onClick={() => setShowIntro(false)}>
             Begin
@@ -301,7 +307,13 @@ function Question({
 }) {
   const imageOptions = item.options.some((o) => o.image);
   const heading =
-    family === 'interest' ? 'Which would you rather do?' : family === 'personality' ? 'Which is more like you?' : null;
+    family === 'interest'
+      ? 'Which would you rather do?'
+      : family === 'personality' || family === 'pps'
+        ? 'Which is more like you?'
+        : family === 'riasec'
+          ? 'How much would you enjoy this activity?'
+          : null;
 
   return (
     <fieldset key={item.id} className="animate-[fadein_.12s_ease-out]">
@@ -317,7 +329,7 @@ function Question({
         </div>
       )}
 
-      <div className={cx('grid gap-3', imageOptions ? 'grid-cols-2 sm:grid-cols-5' : family === 'values' ? 'sm:grid-cols-3' : '')}>
+      <div className={cx('grid gap-3', imageOptions ? 'grid-cols-2 sm:grid-cols-5' : family === 'values' ? 'sm:grid-cols-3' : family === 'riasec' ? 'sm:grid-cols-5' : '')}>
         {item.options.map((o, i) => {
           const active = selected === o.key;
           return (

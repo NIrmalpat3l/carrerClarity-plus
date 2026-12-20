@@ -11,6 +11,7 @@ const APTITUDE = INSTRUMENT_IDS.filter((id) => CATALOG[id].family === 'aptitude'
 const PRESETS: { label: string; ids: readonly InstrumentId[] }[] = [
   { label: 'Full battery', ids: INSTRUMENT_IDS },
   { label: 'Interests & personality', ids: ['interest', 'personality', 'values'] },
+  { label: 'RIASEC & PPS', ids: ['riasec', 'pps'] },
   { label: 'Aptitude only', ids: APTITUDE },
 ];
 

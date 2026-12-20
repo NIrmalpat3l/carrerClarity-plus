@@ -9,6 +9,6 @@ Read README.md first for the architecture.
 - **Class overrides:** `cx()` runs tailwind-merge, so `<Card className="bg-navy">` replaces the card's default background. Always use `cx`, never string concatenation.
 - **Colour:** brand orange `accent` (#f86000) fails contrast as text. Use `text-accent-ink` for orange text, and navy for primary buttons.
 - **Tests:** `npm test` goes through `scripts/vitest.mjs`, which uppercases the Windows drive letter. Calling `vitest` directly from a lowercase `d:\` path breaks with "failed to find the current suite".
-- **Report rules live in `src/report/config/*.json`**, generated from the workbooks in `docs/` by `scripts/import-report-config.py`. Don't hand-edit them: change the workbook and rerun the script. `src/report/build.ts` must keep matching the workbook formulas (see the stream workbook's `DevNotes` sheet).
+- **Report rules live in `src/report/config/*.json`**, generated from the workbooks in `docs/` by `scripts/import-report-config.py` (RIASEC and PPS: from the Word files by `scripts/import-cc-tests.py`). Don't hand-edit them: change the source and rerun the script. `src/report/build.ts` must keep matching the workbook formulas (see the stream workbook's `DevNotes` sheet).
 - **react-pdf** reads fonts and the logo from `src/report/assets/` as buffers (it treats Windows paths as URLs). `next.config.ts` traces that folder into the deployed functions.
 - `docs/` holds copyrighted test manuals: never commit it.

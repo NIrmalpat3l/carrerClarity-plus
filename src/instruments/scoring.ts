@@ -1,13 +1,15 @@
 import 'server-only';
 import { aptitudeBand } from '@/report/build';
 import { getMeta, type AptitudeSubtest, type InstrumentId } from './catalog';
-import { aptitudeItems, interestContent, personalityContent, valuesContent } from './content';
+import { aptitudeItems, interestContent, personalityContent, ppsContent, riasecContent, valuesContent } from './content';
 import type {
   Answers,
   AptitudeResult,
   InstrumentResult,
   InterestResult,
   PersonalityResult,
+  PpsResult,
+  RiasecResult,
   ScoredAttempt,
   ValuesResult,
 } from './types';
@@ -16,7 +18,7 @@ import type {
  * Bump when scoring logic or keys change, so stored results can be traced
  * back to the rules that produced them.
  */
-export const SCORING_VERSION = '2026.12.2';
+export const SCORING_VERSION = '2026.12.3';
 
 export function scoreInterest(answers: Answers): InterestResult {
   const { factors, items } = interestContent;
@@ -79,6 +81,50 @@ export function scorePersonality(answers: Answers): PersonalityResult {
   };
 }
 
+/** Sums the 0–4 rating given to each activity into its RIASEC scale (0–40 each). */
+export function scoreRiasec(answers: Answers): RiasecResult {
+  const { scales, items, ratings } = riasecContent;
+  const valid = new Set(ratings.map((r) => r.key));
+  const sums = new Map(scales.map((s) => [s.symbol, 0]));
+  const max = new Map(scales.map((s) => [s.symbol, 0]));
+  const top = Math.max(...ratings.map((r) => Number(r.key)));
+  let answered = 0;
+  for (const item of items) {
+    max.set(item.scale, (max.get(item.scale) ?? 0) + top);
+    const given = answers[String(item.id)];
+    if (!given || !valid.has(given)) continue;
+    answered++;
+    sums.set(item.scale, (sums.get(item.scale) ?? 0) + Number(given));
+  }
+  return {
+    kind: 'riasec',
+    answered,
+    total: items.length,
+    scales: scales.map((s) => ({ symbol: s.symbol, name: s.name, score: sums.get(s.symbol) ?? 0, max: max.get(s.symbol) ?? 0 })),
+  };
+}
+
+/** One point to the trait behind each chosen statement (0–14 each; the 15 scores add up to the answers given). */
+export function scorePps(answers: Answers): PpsResult {
+  const { scales, items } = ppsContent;
+  const counts = new Map(scales.map((s) => [s.symbol, 0]));
+  const max = new Map(scales.map((s) => [s.symbol, 0]));
+  let answered = 0;
+  for (const item of items) {
+    for (const o of item.options) max.set(o.scale, (max.get(o.scale) ?? 0) + 1);
+    const chosen = item.options.find((o) => o.key === answers[String(item.id)]);
+    if (!chosen) continue;
+    answered++;
+    counts.set(chosen.scale, (counts.get(chosen.scale) ?? 0) + 1);
+  }
+  return {
+    kind: 'pps',
+    answered,
+    total: items.length,
+    scales: scales.map((s) => ({ symbol: s.symbol, name: s.name, score: counts.get(s.symbol) ?? 0, max: max.get(s.symbol) ?? 0 })),
+  };
+}
+
 export function scoreValues(answers: Answers): ValuesResult {
   const sections = new Map<number, ValuesResult['sections'][number]>();
   let answered = 0;
@@ -138,6 +184,12 @@ export function scoreAttempt(instrument: InstrumentId, answers: Answers): Scored
       break;
     case 'personality':
       result = scorePersonality(answers);
+      break;
+    case 'riasec':
+      result = scoreRiasec(answers);
+      break;
+    case 'pps':
+      result = scorePps(answers);
       break;
     case 'values':
       result = scoreValues(answers);

@@ -1,0 +1,358 @@
+{
+  "scales": [
+    {
+      "symbol": "R",
+      "code": "REA",
+      "name": "Realistic"
+    },
+    {
+      "symbol": "I",
+      "code": "INV",
+      "name": "Investigative"
+    },
+    {
+      "symbol": "A",
+      "code": "ART",
+      "name": "Artistic"
+    },
+    {
+      "symbol": "S",
+      "code": "SOC",
+      "name": "Social"
+    },
+    {
+      "symbol": "E",
+      "code": "ENT",
+      "name": "Enterprising"
+    },
+    {
+      "symbol": "C",
+      "code": "CON",
+      "name": "Conventional"
+    }
+  ],
+  "ratings": [
+    {
+      "key": "0",
+      "text": "Strongly Dislike"
+    },
+    {
+      "key": "1",
+      "text": "Dislike"
+    },
+    {
+      "key": "2",
+      "text": "Unsure"
+    },
+    {
+      "key": "3",
+      "text": "Like"
+    },
+    {
+      "key": "4",
+      "text": "Strongly Like"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "text": "Build or repair a drone, robot, or electronic gadget",
+      "scale": "R"
+    },
+    {
+      "id": 2,
+      "text": "Use smart farming tools and sensors to grow crops better",
+      "scale": "R"
+    },
+    {
+      "id": 3,
+      "text": "Fix a broken bike, car engine, or home appliance",
+      "scale": "R"
+    },
+    {
+      "id": 4,
+      "text": "Set up solar panels or wind energy equipment",
+      "scale": "R"
+    },
+    {
+      "id": 5,
+      "text": "Operate a 3D printer to create physical parts or models",
+      "scale": "R"
+    },
+    {
+      "id": 6,
+      "text": "Work outdoors to protect forests, wildlife, or rivers",
+      "scale": "R"
+    },
+    {
+      "id": 7,
+      "text": "Assemble and test computer hardware or gaming PCs",
+      "scale": "R"
+    },
+    {
+      "id": 8,
+      "text": "Drive or operate heavy machines and transport vehicles",
+      "scale": "R"
+    },
+    {
+      "id": 9,
+      "text": "Construct buildings, bridges, or smart-city infrastructure",
+      "scale": "R"
+    },
+    {
+      "id": 10,
+      "text": "Test and calibrate industrial machines or factory equipment",
+      "scale": "R"
+    },
+    {
+      "id": 11,
+      "text": "Train an AI model or study how machine learning works",
+      "scale": "I"
+    },
+    {
+      "id": 12,
+      "text": "Test blood or DNA samples in a medical lab to find diseases",
+      "scale": "I"
+    },
+    {
+      "id": 13,
+      "text": "Study climate change and find ways to reduce pollution",
+      "scale": "I"
+    },
+    {
+      "id": 14,
+      "text": "Analyze big data and charts to find hidden patterns",
+      "scale": "I"
+    },
+    {
+      "id": 15,
+      "text": "Research and develop new medicines or vaccines",
+      "scale": "I"
+    },
+    {
+      "id": 16,
+      "text": "Investigate cybercrimes or find security bugs in software",
+      "scale": "I"
+    },
+    {
+      "id": 17,
+      "text": "Study space, planets, and satellite technology",
+      "scale": "I"
+    },
+    {
+      "id": 18,
+      "text": "Conduct science experiments to invent eco-friendly materials",
+      "scale": "I"
+    },
+    {
+      "id": 19,
+      "text": "Study human brain activity and how memory works",
+      "scale": "I"
+    },
+    {
+      "id": 20,
+      "text": "Solve complex math or coding puzzles",
+      "scale": "I"
+    },
+    {
+      "id": 21,
+      "text": "Design the look and layout (UI/UX) of a mobile app or website",
+      "scale": "A"
+    },
+    {
+      "id": 22,
+      "text": "Create animations, 3D graphics, or visual effects for videos",
+      "scale": "A"
+    },
+    {
+      "id": 23,
+      "text": "Write stories, scripts, or content for YouTube, films, or podcasts",
+      "scale": "A"
+    },
+    {
+      "id": 24,
+      "text": "Design clothes, sneakers, or modern lifestyle products",
+      "scale": "A"
+    },
+    {
+      "id": 25,
+      "text": "Edit videos, reels, or short films using editing software",
+      "scale": "A"
+    },
+    {
+      "id": 26,
+      "text": "Compose music, produce beats, or play a musical instrument",
+      "scale": "A"
+    },
+    {
+      "id": 27,
+      "text": "Take professional photos or shoot cinematic videos",
+      "scale": "A"
+    },
+    {
+      "id": 28,
+      "text": "Design logos, posters, and brand identities for companies",
+      "scale": "A"
+    },
+    {
+      "id": 29,
+      "text": "Plan the interior design of homes, cafes, or offices",
+      "scale": "A"
+    },
+    {
+      "id": 30,
+      "text": "Create digital illustrations, paintings, or stage performances",
+      "scale": "A"
+    },
+    {
+      "id": 31,
+      "text": "Help students choose the right career path and subjects",
+      "scale": "S"
+    },
+    {
+      "id": 32,
+      "text": "Support people dealing with stress, anxiety, or emotional issues",
+      "scale": "S"
+    },
+    {
+      "id": 33,
+      "text": "Teach a skill, subject, or coding to school children",
+      "scale": "S"
+    },
+    {
+      "id": 34,
+      "text": "Help injured patients recover through physiotherapy or rehab",
+      "scale": "S"
+    },
+    {
+      "id": 35,
+      "text": "Organize social campaigns for education, health, or clean cities",
+      "scale": "S"
+    },
+    {
+      "id": 36,
+      "text": "Work in a hospital to care for sick or elderly people",
+      "scale": "S"
+    },
+    {
+      "id": 37,
+      "text": "Train new employees in a company to improve their teamwork",
+      "scale": "S"
+    },
+    {
+      "id": 38,
+      "text": "Help resolve conflicts or misunderstandings between people",
+      "scale": "S"
+    },
+    {
+      "id": 39,
+      "text": "Work with NGOs to support underprivileged communities",
+      "scale": "S"
+    },
+    {
+      "id": 40,
+      "text": "Coach youth sports teams or guide students in personal fitness",
+      "scale": "S"
+    },
+    {
+      "id": 41,
+      "text": "Start your own business or launch a tech startup",
+      "scale": "E"
+    },
+    {
+      "id": 42,
+      "text": "Pitch a business idea to investors to raise money",
+      "scale": "E"
+    },
+    {
+      "id": 43,
+      "text": "Run social media ads and marketing campaigns to grow a brand",
+      "scale": "E"
+    },
+    {
+      "id": 44,
+      "text": "Lead a team to complete a big project on time",
+      "scale": "E"
+    },
+    {
+      "id": 45,
+      "text": "Negotiate deals and partnerships between two companies",
+      "scale": "E"
+    },
+    {
+      "id": 46,
+      "text": "Manage an e-commerce store or sell products online",
+      "scale": "E"
+    },
+    {
+      "id": 47,
+      "text": "Represent a client and argue a case in court as a lawyer",
+      "scale": "E"
+    },
+    {
+      "id": 48,
+      "text": "Plan and manage large concerts, weddings, or corporate events",
+      "scale": "E"
+    },
+    {
+      "id": 49,
+      "text": "Promote and sell innovative products or services to clients",
+      "scale": "E"
+    },
+    {
+      "id": 50,
+      "text": "Lead a student council, club, or public movement",
+      "scale": "E"
+    },
+    {
+      "id": 51,
+      "text": "Track company expenses, budgets, and tax records accurately",
+      "scale": "C"
+    },
+    {
+      "id": 52,
+      "text": "Organize and clean large databases using Excel or software tools",
+      "scale": "C"
+    },
+    {
+      "id": 53,
+      "text": "Manage the supply chain and delivery schedules for an online store",
+      "scale": "C"
+    },
+    {
+      "id": 54,
+      "text": "Check financial documents to find errors or fraud (Auditing)",
+      "scale": "C"
+    },
+    {
+      "id": 55,
+      "text": "Maintain accurate digital records and verify online transactions",
+      "scale": "C"
+    },
+    {
+      "id": 56,
+      "text": "Plan daily schedules, timetables, and records for a hospital or airport",
+      "scale": "C"
+    },
+    {
+      "id": 57,
+      "text": "Keep track of product stock and warehouse inventory",
+      "scale": "C"
+    },
+    {
+      "id": 58,
+      "text": "Ensure a company follows all government rules and safety laws",
+      "scale": "C"
+    },
+    {
+      "id": 59,
+      "text": "Create step-by-step checklists and systems to make office work faster",
+      "scale": "C"
+    },
+    {
+      "id": 60,
+      "text": "Manage banking records, loans, or investment accounts",
+      "scale": "C"
+    }
+  ]
+}

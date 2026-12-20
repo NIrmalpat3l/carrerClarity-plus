@@ -30,6 +30,22 @@ export interface PersonalityResult {
   consistency: { matched: number; compared: number };
 }
 
+export interface RiasecResult {
+  kind: 'riasec';
+  answered: number;
+  total: number;
+  /** In RIASEC order. Each scale is the sum of ten 0–4 ratings (0–40). */
+  scales: { symbol: string; name: string; score: number; max: number }[];
+}
+
+export interface PpsResult {
+  kind: 'pps';
+  answered: number;
+  total: number;
+  /** In key order. Each trait is chosen in up to 14 pairs (0–14). */
+  scales: { symbol: string; name: string; score: number; max: number }[];
+}
+
 export type ValueRating = 'ALWAYS' | 'SOMETIMES' | 'NOT';
 
 export interface ValuesResult {
@@ -56,7 +72,7 @@ export interface AptitudeResult {
   items: { id: number; given: string | null; correct: string; isCorrect: boolean }[];
 }
 
-export type InstrumentResult = InterestResult | PersonalityResult | ValuesResult | AptitudeResult;
+export type InstrumentResult = InterestResult | RiasecResult | PersonalityResult | PpsResult | ValuesResult | AptitudeResult;
 
 export interface ScoredAttempt {
   instrument: InstrumentId;

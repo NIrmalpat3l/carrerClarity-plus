@@ -2,7 +2,7 @@
 
 Counsellor-run career assessments. A counsellor creates a **room**, picks the assessments, and gets a **room code**. Students join from any device with the code plus their name and roll number. No student accounts are needed. Answers are saved as they go and scored on the server. The counsellor gets one combined PDF report per student: aptitude, interest and personality profiles, plus a stream recommendation for after Class 10.
 
-Assessments: Interest Record (R. P. Singh), EPPS personal preferences, Work Values, and five DAT aptitude subtests (verbal, numerical, abstract, spatial, mechanical).
+Assessments: Interest Record (R. P. Singh), EPPS personal preferences, the Career Clarity Plus Career Interest Schedule (RIASEC-60) and Personal Preference Schedule (PPS-105), Work Values, and five DAT aptitude subtests (verbal, numerical, abstract, spatial, mechanical).
 
 ## Stack
 
@@ -72,7 +72,7 @@ prisma/schema.prisma    User, Session, Invite, Room, Participant, Attempt
 
 ## Scoring and the report
 
-The counsellor's Excel workbooks in `docs/` define the scoring, the report wording and the stream engine. `scripts/import-report-config.py` copies them into `src/report/config/` (`pip install openpyxl`, then `python scripts/import-report-config.py`). Rerun it whenever a workbook changes, then `npm test`. Details and open items are in [src/instruments/SCORING-SOURCES.md](src/instruments/SCORING-SOURCES.md).
+The counsellor's Excel workbooks in `docs/` define the scoring, the report wording and the stream engine. `scripts/import-report-config.py` copies them into `src/report/config/` (`pip install openpyxl`, then `python scripts/import-report-config.py`). Rerun it whenever a workbook changes, then `npm test`. The RIASEC and PPS tests come from Word files instead: `python scripts/import-cc-tests.py` (`pip install python-docx`). Details and open items are in [src/instruments/SCORING-SOURCES.md](src/instruments/SCORING-SOURCES.md).
 
 - Reports are rebuilt from the stored answers each time they're opened, so rule changes reach every student.
 - A report is **held** when the personality consistency score is below 10/15. The counsellor still sees it, but the student can't open it, even if the room shows results to students.

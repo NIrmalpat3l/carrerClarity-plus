@@ -1,0 +1,1641 @@
+{
+  "scales": [
+    {
+      "symbol": "ACH",
+      "name": "Achievement"
+    },
+    {
+      "symbol": "DEF",
+      "name": "Deference"
+    },
+    {
+      "symbol": "ORD",
+      "name": "Order"
+    },
+    {
+      "symbol": "EXH",
+      "name": "Exhibition"
+    },
+    {
+      "symbol": "AUT",
+      "name": "Autonomy"
+    },
+    {
+      "symbol": "AFF",
+      "name": "Affiliation"
+    },
+    {
+      "symbol": "INT",
+      "name": "Intraception"
+    },
+    {
+      "symbol": "SUC",
+      "name": "Succorance"
+    },
+    {
+      "symbol": "DOM",
+      "name": "Dominance"
+    },
+    {
+      "symbol": "ABA",
+      "name": "Abasement"
+    },
+    {
+      "symbol": "NUR",
+      "name": "Nurturance"
+    },
+    {
+      "symbol": "CHG",
+      "name": "Change"
+    },
+    {
+      "symbol": "END",
+      "name": "Endurance"
+    },
+    {
+      "symbol": "HET",
+      "name": "Heterosexuality"
+    },
+    {
+      "symbol": "ASS",
+      "name": "Assertiveness"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "options": [
+        {
+          "key": "A",
+          "text": "I always try to do my absolute best in every school or college project.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like to follow the advice and steps given by my teachers or elders.",
+          "scale": "DEF"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "options": [
+        {
+          "key": "A",
+          "text": "I enjoy solving hard problems that test my brain and skills.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like keeping my study table, books, and notes neat and well-arranged.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel happy when people praise me for doing great work in my subjects.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy speaking on stage and sharing my ideas in front of the class.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "options": [
+        {
+          "key": "A",
+          "text": "I set high targets for myself before starting any exam or project.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I prefer working in my own way instead of following strict rules.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "options": [
+        {
+          "key": "A",
+          "text": "I want to become a top expert in whatever career I choose in the future.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I do my best work when I am part of a friendly group or team.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "options": [
+        {
+          "key": "A",
+          "text": "I always try to beat my own past marks and improve my results.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I like thinking about why classmates act differently under exam stress.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel proud when I finally learn a difficult skill or subject.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "When I get low marks, I feel better when friends encourage me.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "options": [
+        {
+          "key": "A",
+          "text": "I enjoy taking on tough assignments that other students find difficult.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I naturally take the lead in group projects and tell others what to do.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "options": [
+        {
+          "key": "A",
+          "text": "I judge my success by how well I finish my tasks and projects.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "If a group project goes wrong, I easily accept my part of the mistake.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "options": [
+        {
+          "key": "A",
+          "text": "I want to do great work even in small, everyday class assignments.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy helping classmates who are having trouble understanding a topic.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like healthy competition where hard work helps me stand out.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy trying different subjects and new types of projects.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "options": [
+        {
+          "key": "A",
+          "text": "I look for challenging tasks to prove what I am capable of.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "Once I start a long assignment, I keep working until it is completely done.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like checking my progress step-by-step to see how much I have improved.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "I feel comfortable working on projects in mixed teams of boys and girls.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "options": [
+        {
+          "key": "A",
+          "text": "I work hard so that people know me as a top performer in my class.",
+          "scale": "ACH"
+        },
+        {
+          "key": "B",
+          "text": "If a rule or marks seem unfair, I speak up directly to challenge it.",
+          "scale": "ASS"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel comfortable following school rules and teacher instructions.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I always make a clear plan and checklist before starting my work.",
+          "scale": "ORD"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like praising my teachers or team leaders when they do a great job.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I feel great when everyone notices and praises my presentation.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "options": [
+        {
+          "key": "A",
+          "text": "In a group project, I am happy to follow a good leader's plan.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I work best when I am free to manage my own time and methods.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "options": [
+        {
+          "key": "A",
+          "text": "Before choosing a subject or career path, I ask elders for advice.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "Having close, supportive friends in class keeps me motivated.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "options": [
+        {
+          "key": "A",
+          "text": "I try to do my work the exact way my teachers expect me to.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I like understanding the real reasons behind people's career choices.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like learning from experienced mentors who can guide me step-by-step.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "During stressful exam days, emotional support from friends calms me down.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "options": [
+        {
+          "key": "A",
+          "text": "I prefer clear instructions from a teacher rather than guessing what to do.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy convincing my teammates to agree with my ideas.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "options": [
+        {
+          "key": "A",
+          "text": "I enjoy reading about successful people and following their habits.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "When someone points out my mistake, I accept it without making excuses.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "options": [
+        {
+          "key": "A",
+          "text": "Following proper rules and manners helps a team work smoothly.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I always check on teammates who look stressed or overloaded with work.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "options": [
+        {
+          "key": "A",
+          "text": "I trust standard, proven study methods more than new experiments.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I get excited about workshops, trips, and activities that break my routine.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "options": [
+        {
+          "key": "A",
+          "text": "I believe respecting seniors and teachers creates a good work environment.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I can sit and focus on a single task for hours without getting distracted.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel confident when an experienced person checks and approves my plan.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy taking part in co-ed group discussions and school clubs.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "options": [
+        {
+          "key": "A",
+          "text": "I prefer solving problems quietly by following proper rules.",
+          "scale": "DEF"
+        },
+        {
+          "key": "B",
+          "text": "I openly point out mistakes in a team plan, even if others feel bad.",
+          "scale": "ASS"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "options": [
+        {
+          "key": "A",
+          "text": "I keep clean folders and a clear calendar for all my homework and deadlines.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy hosting school events or giving presentations on stage.",
+          "scale": "EXH"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "options": [
+        {
+          "key": "A",
+          "text": "I follow a fixed daily timetable for studying, eating, and resting.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I dislike being watched closely and prefer working on my own.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "options": [
+        {
+          "key": "A",
+          "text": "Before starting a group project, I plan every step and deadline in advance.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I prefer studying and sharing ideas with friends rather than alone.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "options": [
+        {
+          "key": "A",
+          "text": "Neat handwriting, clean formatting, and zero mistakes matter a lot to me.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I often think about my own strengths, weaknesses, and habits.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "options": [
+        {
+          "key": "A",
+          "text": "A messy desk or a sudden change in plans makes it hard for me to focus.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "When I am stuck on a hard problem, I like having someone step in to help.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "options": [
+        {
+          "key": "A",
+          "text": "I am good at breaking big projects into simple, step-by-step tasks.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy being chosen as the captain or leader of a student group.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like a smooth, predictable routine without sudden surprises.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "To keep peace in the team, I often let others have their way in arguments.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "options": [
+        {
+          "key": "A",
+          "text": "I always double-check my work so there are no silly mistakes.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I feel happy guiding juniors and helping new students settle in.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "options": [
+        {
+          "key": "A",
+          "text": "I enjoy organizing information into neat lists, tables, and notes.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "I do my best when assignments allow fresh, creative, and new ideas.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "options": [
+        {
+          "key": "A",
+          "text": "Keeping track of dates, deadlines, and schedules is easy for me.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "Even if a project gets boring, I keep working until every part is finished.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "options": [
+        {
+          "key": "A",
+          "text": "I study best in a clean, quiet, and well-organized space.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "Working with both boys and girls makes group discussions more interesting.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "options": [
+        {
+          "key": "A",
+          "text": "Clear rules and proper planning make group meetings much better for me.",
+          "scale": "ORD"
+        },
+        {
+          "key": "B",
+          "text": "If someone delays our team's work through carelessness, I scold them directly.",
+          "scale": "ASS"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel full of energy when presenting my project to a large group.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I love having the freedom to create projects in my own unique style.",
+          "scale": "AUT"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "options": [
+        {
+          "key": "A",
+          "text": "I use interesting examples and humor to keep people listening to me.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "Making friends and chatting warmly with classmates is my favorite part of school.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "options": [
+        {
+          "key": "A",
+          "text": "I enjoy showing my projects and achievements in competitions.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I notice small changes in my friends' faces to know how they really feel.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "options": [
+        {
+          "key": "A",
+          "text": "Dressing neatly and making a smart impression is important to me.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "Having good friends to share my exam worries with keeps me relaxed.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like asking smart questions during seminars that make everyone think.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I feel confident settling fights and helping a team reach a decision.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "options": [
+        {
+          "key": "A",
+          "text": "Getting claps and public praise motivates me to work even harder.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "When my idea fails, I openly admit my mistake and learn from it.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "options": [
+        {
+          "key": "A",
+          "text": "I enjoy being the main speaker who explains the team's work to teachers.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "Friends often share their personal problems with me because I listen patiently.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like bringing fun and energy into serious group work sessions.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "Doing the same type of homework every day bores me; I want variety.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "options": [
+        {
+          "key": "A",
+          "text": "I enjoy sharing my creative ideas where everyone can see my work.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I am ready to stay up late and work extra hours to finish an important task.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "options": [
+        {
+          "key": "A",
+          "text": "Making a strong first impression in interviews or events matters to me.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy school events and group activities where both boys and girls participate.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "options": [
+        {
+          "key": "A",
+          "text": "I enjoy leading lively debates and discussions in front of my class.",
+          "scale": "EXH"
+        },
+        {
+          "key": "B",
+          "text": "I defend my ideas strongly whenever someone says I am wrong without a reason.",
+          "scale": "ASS"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "options": [
+        {
+          "key": "A",
+          "text": "I prefer choosing my own career path rather than copying what friends do.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "Feeling close and connected to my teammates helps me do my best work.",
+          "scale": "AFF"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like questioning old rules that do not make practical sense anymore.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I try to understand the deep reasons why some people succeed or fail.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "options": [
+        {
+          "key": "A",
+          "text": "Studying on my own at my own speed works better for me than group study.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "Encouraging words from teachers before an exam boost my confidence.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "options": [
+        {
+          "key": "A",
+          "text": "I avoid commitments that take away my freedom to make my own choices.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy taking charge of the plan and deciding what the team will do.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "options": [
+        {
+          "key": "A",
+          "text": "I share my honest opinion openly, even if most people disagree with me.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "Around strict teachers or elders, I usually feel shy and stay quiet.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "options": [
+        {
+          "key": "A",
+          "text": "I work best when I am trusted to handle a task completely on my own.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I easily forgive teammates who miss a deadline if they genuinely tried.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "options": [
+        {
+          "key": "A",
+          "text": "I do not let others pressure me when choosing my subjects or hobbies.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy learning different types of subjects and trying new roles.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "options": [
+        {
+          "key": "A",
+          "text": "Having control over my own daily schedule is very important to me.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I keep trying to solve a hard problem even when it takes a long time.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "options": [
+        {
+          "key": "A",
+          "text": "I prefer unique, independent careers rather than standard routine jobs.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "Working with classmates of the opposite gender feels completely natural to me.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "options": [
+        {
+          "key": "A",
+          "text": "I dislike being told every small step of how to do my assignment.",
+          "scale": "AUT"
+        },
+        {
+          "key": "B",
+          "text": "I react strongly if someone tries to take credit for my hard work.",
+          "scale": "ASS"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "options": [
+        {
+          "key": "A",
+          "text": "Joining school clubs, sports teams, and group events gives me energy.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy observing how team members behave and get along with each other.",
+          "scale": "INT"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "options": [
+        {
+          "key": "A",
+          "text": "Sharing notes and studying together with friends makes learning fun.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "Knowing my friends will help me during tough times gives me peace of mind.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "options": [
+        {
+          "key": "A",
+          "text": "I always try to make new students feel welcome and comfortable.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I like checking everyone's work in a group to make sure tasks finish on time.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "options": [
+        {
+          "key": "A",
+          "text": "Being loyal and trustworthy to my friends is my number one rule.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "If my mistake slows down the team, I feel I must make up for it.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "options": [
+        {
+          "key": "A",
+          "text": "I prefer jobs where I get to talk with people rather than sitting alone at a desk.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "Teaching juniors and sharing my knowledge makes me feel genuinely happy.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "options": [
+        {
+          "key": "A",
+          "text": "Building a big circle of helpful friends is important for my future.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I want a career that includes traveling and visiting new places.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "options": [
+        {
+          "key": "A",
+          "text": "Celebrating success together with my team feels as good as winning alone.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I prefer finishing one big project completely before starting the next one.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "options": [
+        {
+          "key": "A",
+          "text": "Friendly teamwork makes any classroom or workplace much better.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy working in mixed teams of boys and girls on school projects.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "options": [
+        {
+          "key": "A",
+          "text": "I stay in regular touch with friends and mentors to share new ideas.",
+          "scale": "AFF"
+        },
+        {
+          "key": "B",
+          "text": "I speak out directly when I see someone cheating or acting unfairly.",
+          "scale": "ASS"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "options": [
+        {
+          "key": "A",
+          "text": "I am curious about human behavior and why people think the way they do.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "When I feel stressed about studies, talking to a kind mentor helps me a lot.",
+          "scale": "SUC"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "options": [
+        {
+          "key": "A",
+          "text": "I often think about my own mistakes and habits to improve myself.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "Stepping up as the leader when a group feels confused comes naturally to me.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "options": [
+        {
+          "key": "A",
+          "text": "I quickly notice when a friend is sad or upset, even if they say nothing.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "Facing failures and setbacks teaches me to stay humble and grounded.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "options": [
+        {
+          "key": "A",
+          "text": "Understanding why a fight happened matters more to me than winning it.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "I gladly step in to help a classmate who is sick or overloaded with work.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like watching how different personalities work together in a group.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy frequent changes in project topics because they keep me interested.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "options": [
+        {
+          "key": "A",
+          "text": "I prefer careers where I can understand and guide people's minds and choices.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "I block out all distractions and stay focused until my work is finished.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "options": [
+        {
+          "key": "A",
+          "text": "I try to understand both sides of a problem fairly before judging anyone.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "Having healthy, respectful friendships with the opposite gender matters to me.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "options": [
+        {
+          "key": "A",
+          "text": "Thinking about my past experiences helps me make smarter future plans.",
+          "scale": "INT"
+        },
+        {
+          "key": "B",
+          "text": "When someone disrespects my limits, I push back firmly and clearly.",
+          "scale": "ASS"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "options": [
+        {
+          "key": "A",
+          "text": "Getting regular encouragement from teachers keeps me motivated.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I like having the power to make the final decision in a team.",
+          "scale": "DOM"
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel grateful when friends support me during tough exam weeks.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I often say sorry first to stop an argument and keep the team friendly.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "options": [
+        {
+          "key": "A",
+          "text": "Working under a kind and supportive teacher brings out my best work.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "Helping a friend feel confident when they are worried makes my day.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel comfortable asking for help when a task is too hard for me alone.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy trying new apps, tools, and creative ways to solve problems.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "options": [
+        {
+          "key": "A",
+          "text": "Knowing my team supports me gives me courage to try hard tasks.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I stay dedicated to long-term goals even when results take months to show.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "options": [
+        {
+          "key": "A",
+          "text": "I like a school or work environment where people truly care for each other.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "Getting appreciation from peers of the opposite gender boosts my confidence.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "options": [
+        {
+          "key": "A",
+          "text": "Kind advice after a bad test score helps me bounce back quickly.",
+          "scale": "SUC"
+        },
+        {
+          "key": "B",
+          "text": "I get annoyed when teammates make excuses instead of doing their work.",
+          "scale": "ASS"
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "options": [
+        {
+          "key": "A",
+          "text": "I enjoy organizing teams, giving roles, and making sure work gets done.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I prefer staying quiet about my success rather than showing off.",
+          "scale": "ABA"
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "options": [
+        {
+          "key": "A",
+          "text": "Classmates often look to me to take charge when nobody knows what to do.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy coaching others and helping them believe in their own skills.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel confident presenting and defending my team's plan to judges.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I adjust quickly to new technologies, places, and changing plans.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "options": [
+        {
+          "key": "A",
+          "text": "I enjoy debating and convincing others using clear, logical points.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I have the patience to work through slow, detailed tasks until they are done.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "options": [
+        {
+          "key": "A",
+          "text": "I want a career where I hold a leadership role and make big decisions.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I feel comfortable leading or joining mixed committees of boys and girls.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "options": [
+        {
+          "key": "A",
+          "text": "I prefer leading a project group rather than just following instructions.",
+          "scale": "DOM"
+        },
+        {
+          "key": "B",
+          "text": "I directly confront laziness and unfairness instead of ignoring them.",
+          "scale": "ASS"
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "options": [
+        {
+          "key": "A",
+          "text": "When I make a mistake in my work, I focus on fixing it rather than arguing.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I happily share my notes, time, and skills to help classmates pass.",
+          "scale": "NUR"
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "options": [
+        {
+          "key": "A",
+          "text": "I am fine letting teammates get the praise when our project succeeds.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy exploring new career ideas and trying things outside my comfort zone.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "options": [
+        {
+          "key": "A",
+          "text": "I listen calmly when teachers point out my flaws and try to improve.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "Once I start a tough course or project, I finish it no matter what.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "options": [
+        {
+          "key": "A",
+          "text": "I stay humble and know that I can always learn something from others.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy sharing ideas and brainstorming with peers of the opposite gender.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "options": [
+        {
+          "key": "A",
+          "text": "I prefer simple modesty rather than boasting about my achievements.",
+          "scale": "ABA"
+        },
+        {
+          "key": "B",
+          "text": "When someone treats me unfairly, I argue back strongly to defend myself.",
+          "scale": "ASS"
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "options": [
+        {
+          "key": "A",
+          "text": "Helping and supporting teammates comes naturally to me in group work.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I enjoy fast-changing, exciting environments more than slow daily routines.",
+          "scale": "CHG"
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel drawn to careers like counseling, teaching, healthcare, or social work.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I keep working steadily even on very long and tiring assignments.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "options": [
+        {
+          "key": "A",
+          "text": "Explaining difficult topics patiently to friends is one of my best strengths.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I build warm, respectful working friendships with the opposite gender.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "options": [
+        {
+          "key": "A",
+          "text": "Seeing others succeed because of my help makes me feel truly proud.",
+          "scale": "NUR"
+        },
+        {
+          "key": "B",
+          "text": "I speak sharply if someone tries to take unfair advantage of my kindness.",
+          "scale": "ASS"
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "options": [
+        {
+          "key": "A",
+          "text": "I want a career that brings continuous learning, travel, and new challenges.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "I prefer finishing one big goal properly before moving to the next one.",
+          "scale": "END"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "options": [
+        {
+          "key": "A",
+          "text": "Doing the exact same routine every day makes me lose interest quickly.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "Mixed social and school events with both boys and girls are fun for me.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "options": [
+        {
+          "key": "A",
+          "text": "I look for creative, new ways to solve problems instead of old methods.",
+          "scale": "CHG"
+        },
+        {
+          "key": "B",
+          "text": "I strongly oppose rules or decisions that I feel are unfair or illogical.",
+          "scale": "ASS"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "options": [
+        {
+          "key": "A",
+          "text": "Staying calm and focused under heavy exam pressure is my biggest strength.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "Working in balanced teams of boys and girls improves the overall teamwork.",
+          "scale": "HET"
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "options": [
+        {
+          "key": "A",
+          "text": "I rarely leave a book, puzzle, or project half-done once I start it.",
+          "scale": "END"
+        },
+        {
+          "key": "B",
+          "text": "I directly confront anyone whose carelessness harms my work.",
+          "scale": "ASS"
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "options": [
+        {
+          "key": "A",
+          "text": "I feel comfortable talking and working with classmates of the opposite gender.",
+          "scale": "HET"
+        },
+        {
+          "key": "B",
+          "text": "I raise my voice openly whenever I see unfairness in a group or school.",
+          "scale": "ASS"
+        }
+      ]
+    }
+  ]
+}

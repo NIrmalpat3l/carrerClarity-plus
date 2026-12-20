@@ -1,0 +1,96 @@
+{
+  "source": "Career Clarity Plus Career Interest Schedule (RIASEC-60)",
+  "title": "Career Interest Profile (RIASEC)",
+  "howToRead": "This test looks at 6 interest types, using how much you would enjoy 60 work activities. Each score is out of 40, and your three highest types make your Holland code. Interests show what you enjoy, so use this to understand yourself, and talk it through with your counsellor.",
+  "max": 40,
+  "levels": [
+    {
+      "level": "Very Low",
+      "min": 0,
+      "max": 8,
+      "counsellor": "Strong dislike; exclude fields dominated by these work activities."
+    },
+    {
+      "level": "Low",
+      "min": 9,
+      "max": 16,
+      "counsellor": "Minimal attraction; avoid careers heavily centered around this work environment."
+    },
+    {
+      "level": "Moderate",
+      "min": 17,
+      "max": 24,
+      "counsellor": "Situational interest; suitable as a supporting skill or secondary career role."
+    },
+    {
+      "level": "High",
+      "min": 25,
+      "max": 32,
+      "counsellor": "Clear inclination; forms a primary or secondary Holland Code letter."
+    },
+    {
+      "level": "Very High",
+      "min": 33,
+      "max": 40,
+      "counsellor": "Strong core passion; primary career cluster for stream and degree selection."
+    }
+  ],
+  "forYou": {
+    "Very High": "This is one of your strongest interests. Careers in this area are worth putting at the centre of your stream and degree choices.",
+    "High": "You clearly enjoy this kind of work. It can be a main or second direction when you choose your stream and career.",
+    "Moderate": "You enjoy this kind of work in some situations. It can support your main interests, for example as a skill or a side role.",
+    "Low": "This kind of work does not appeal to you much right now, so careers built mainly around it may not hold your interest.",
+    "Very Low": "You dislike this kind of work at present. Fields where most of the day goes on these activities are best avoided."
+  },
+  "code": {
+    "lead": "Your Holland code:",
+    "end": "The next page explains each of these.",
+    "none": "No interest type has a score above 0, so no Holland code can be given. Please talk it through with your counsellor."
+  },
+  "cardsHeading": "Your Holland code",
+  "remember": "Remember: these results come from your interests only. Abilities, values, personality and opportunities matter too, so use this as a guide for discussion with your counsellor, not a final answer.",
+  "types": [
+    {
+      "symbol": "R",
+      "name": "Realistic",
+      "meaning": "Realistic interests are about working with your hands, tools, machines and the outdoors. People with strong Realistic interests like building, fixing and operating things, and seeing a practical result from their work.",
+      "streams": "PCM, Technical / Vocational, Agriculture, Sports Science",
+      "careers": "Robotics & Drones, Mechatronics, EV Engineering, Smart Agri-Tech, Renewable Energy"
+    },
+    {
+      "symbol": "I",
+      "name": "Investigative",
+      "meaning": "Investigative interests are about finding out how and why things work. People with strong Investigative interests like research, experiments, data and solving hard problems with logic.",
+      "streams": "PCM, PCB, PCMB, Computer Science",
+      "careers": "AI & Machine Learning, Data Science, Biotechnology, Medical Research, Cybersecurity"
+    },
+    {
+      "symbol": "A",
+      "name": "Artistic",
+      "meaning": "Artistic interests are about creating and expressing ideas. People with strong Artistic interests like design, writing, music, film and other work where they can be original.",
+      "streams": "Humanities / Arts, Design, Any Stream + Portfolio",
+      "careers": "UI/UX Product Design, 3D Animation & VFX, Content & Film Production, Fashion & Interiors"
+    },
+    {
+      "symbol": "S",
+      "name": "Social",
+      "meaning": "Social interests are about helping, teaching and caring for people. People with strong Social interests like guiding others, working in teams and making a difference in people's lives.",
+      "streams": "Humanities (Psychology/Sociology), PCB, Commerce",
+      "careers": "Counselling & Clinical Psychology, Career Guidance, Teaching & EdTech, Physiotherapy, HR"
+    },
+    {
+      "symbol": "E",
+      "name": "Enterprising",
+      "meaning": "Enterprising interests are about leading, persuading and building things that grow. People with strong Enterprising interests like starting projects, selling ideas, taking decisions and managing people.",
+      "streams": "Commerce, Humanities, Any Stream + Management",
+      "careers": "Startups & Entrepreneurship, Digital Marketing, Corporate Law, Finance & Event Management"
+    },
+    {
+      "symbol": "C",
+      "name": "Conventional",
+      "meaning": "Conventional interests are about organising, checking and keeping things accurate. People with strong Conventional interests like clear systems, records, numbers and making sure work is done correctly.",
+      "streams": "Commerce (Accounts/Math), PCM + Computer Science",
+      "careers": "Chartered Accountancy (CA), FinTech & Auditing, Supply Chain, Cloud & Operations"
+    }
+  ]
+}

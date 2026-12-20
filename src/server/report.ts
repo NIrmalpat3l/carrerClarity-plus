@@ -39,6 +39,8 @@ export async function loadReport(participant: Participant, attempts: Attempt[]):
     const { result } = scoreAttempt(attempt.instrument, (attempt.answers ?? {}) as Answers);
     if (result.kind === 'aptitude') input.aptitude[result.subtest] = result.correct;
     if (result.kind === 'interest') input.interest = Object.fromEntries(result.factors.map((f) => [f.symbol, f.score]));
+    if (result.kind === 'riasec') input.riasec = Object.fromEntries(result.scales.map((x) => [x.symbol, x.score]));
+    if (result.kind === 'pps') input.pps = Object.fromEntries(result.scales.map((x) => [x.symbol, x.score]));
     if (result.kind === 'personality') {
       input.personality = {
         scores: Object.fromEntries(result.scales.map((s) => [s.symbol, s.score])),

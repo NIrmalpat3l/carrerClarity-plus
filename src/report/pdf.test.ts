@@ -34,6 +34,16 @@ describe('report PDF', () => {
     expect(await checkLayout(r)).toBe(11);
   }, 30_000);
 
+  it('adds the Career Interest Schedule and Personal Preference Schedule sections', async () => {
+    const r = buildReport({
+      ...input,
+      riasec: { R: 18, I: 36, A: 29, S: 12, E: 25, C: 8 },
+      pps: { ACH: 13, DEF: 7, ORD: 9, EXH: 4, AUT: 10, AFF: 3, INT: 11, SUC: 2, DOM: 8, ABA: 6, NUR: 7, CHG: 5, END: 9, HET: 1, ASS: 10 },
+    });
+    expect(r.sections.map((s) => s.id)).toEqual(['aptitude', 'interest', 'riasec', 'personality', 'pps', 'stream']);
+    await checkLayout(r);
+  }, 30_000);
+
   it('makes room when interest ties give more than three cards', async () => {
     const r = buildReport({ ...input, interest: { A: 41, B: 41, C: 35, D: 30, E: 30, F: 30, G: 30 } });
     expect(r.sections.find((s) => s.id === 'interest')!.cards).toHaveLength(7);

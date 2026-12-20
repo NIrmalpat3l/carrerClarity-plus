@@ -5,7 +5,9 @@
 
 export const INSTRUMENT_IDS = [
   'interest',
+  'riasec',
   'personality',
+  'pps',
   'values',
   'aptitude_verbal',
   'aptitude_numerical',
@@ -15,7 +17,7 @@ export const INSTRUMENT_IDS = [
 ] as const;
 
 export type InstrumentId = (typeof INSTRUMENT_IDS)[number];
-export type InstrumentFamily = 'interest' | 'personality' | 'values' | 'aptitude';
+export type InstrumentFamily = 'interest' | 'riasec' | 'personality' | 'pps' | 'values' | 'aptitude';
 export type AptitudeSubtest = 'verbal' | 'numerical' | 'abstract' | 'spatial' | 'mechanical';
 
 export interface InstrumentMeta {
@@ -57,6 +59,30 @@ export const CATALOG: Record<InstrumentId, InstrumentMeta> = {
     itemCount: 225,
     timeLimitMinutes: null,
     typicalMinutes: 30,
+  },
+  riasec: {
+    id: 'riasec',
+    family: 'riasec',
+    title: 'Career Interest Schedule',
+    source: 'Career Clarity Plus RIASEC-60',
+    summary: 'How much you would enjoy 60 work activities, across six interest types. There are no right or wrong answers.',
+    instructions:
+      'Rate each activity from 0 (Strongly dislike) to 4 (Strongly like). Think only about how enjoyable it sounds, not whether you have the skills, training or money to do it.',
+    itemCount: 60,
+    timeLimitMinutes: null,
+    typicalMinutes: 10,
+  },
+  pps: {
+    id: 'pps',
+    family: 'pps',
+    title: 'Personal Preference Schedule',
+    source: 'Career Clarity Plus PPS-105',
+    summary: 'How you like to study, work and get along with others, measured across 15 needs.',
+    instructions:
+      'Each question has two statements. Pick the one that better describes what you like or how you feel right now. If you like both, pick the one you like more; if neither fits, pick the one that fits better.',
+    itemCount: 105,
+    timeLimitMinutes: null,
+    typicalMinutes: 15,
   },
   values: {
     id: 'values',

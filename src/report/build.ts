@@ -6,7 +6,7 @@
 import type { AptitudeSubtest } from '@/instruments/catalog';
 import { BANDS, config, type Band } from './config';
 
-const { aptitude: A, interest: I, personality: P, stream: S } = config;
+const { aptitude: A, interest: I, personality: P, stream: S, riasec: R, pps: PP } = config;
 
 // ----------------------------------------------------------------------------- input / output types
 
@@ -35,6 +35,10 @@ export interface ReportInput {
   interest: Record<string, number> | null;
   /** Raw score per EPPS trait code and the consistency score (0–15), or null. */
   personality: { scores: Record<string, number>; consistency: number } | null;
+  /** Career Interest Schedule: 0–40 per RIASEC letter (R, I, A, S, E, C), if taken. */
+  riasec?: Record<string, number> | null;
+  /** Personal Preference Schedule: 0–14 per trait code, if taken. */
+  pps?: Record<string, number> | null;
 }
 
 export interface ProfileRow {
@@ -56,10 +60,12 @@ export interface Card {
   forYou: string;
   keepInMind?: string;
   subjects?: string;
+  /** Further labelled lines, e.g. streams and career tracks for an interest type. */
+  more?: { label: string; text: string }[];
 }
 
 export interface Section {
-  id: 'aptitude' | 'interest' | 'personality' | 'stream';
+  id: 'aptitude' | 'interest' | 'riasec' | 'personality' | 'pps' | 'stream';
   title: string;
   howToRead: string;
   profileHeading: string;
@@ -247,6 +253,93 @@ function personalitySection(scores: Record<string, number>): Section {
     cardsHeading: P.cardsHeading,
     cards: rows.map((r) => ({ badge: String(r.raw), title: r.name, label: r.band, meaning: r.meaning, forYou: r.forYou[r.band] })),
     remember: P.remember,
+  };
+}
+
+// ----------------------------------------------------------------------------- career interest schedule (RIASEC)
+
+export function riasecLevel(raw: number): string {
+  checkRaw('RIASEC scale', raw, R.max);
+  return R.levels.find((l) => raw >= l.min && raw <= l.max)!.level;
+}
+
+/** The section, and the types tied at the edge of the Holland code (for the counsellor). */
+export function riasecSection(scores: Record<string, number>): { section: Section; tie: string[] } {
+  const rows = R.types.map((t, order) => {
+    const raw = scores[t.symbol] ?? 0;
+    return { ...t, order, raw, level: riasecLevel(raw) };
+  });
+  // Highest first; equal scores keep R-I-A-S-E-C order (the key breaks ties with aptitude, which the counsellor does).
+  const sorted = [...rows].sort((a, b) => b.raw - a.raw || a.order - b.order);
+  const code = sorted.slice(0, 3).filter((r) => r.raw > 0);
+  const edge = sorted[2];
+  const tie = edge && edge.raw > 0 ? sorted.filter((r) => r.raw === edge.raw).map((r) => r.name) : [];
+  const inCode = new Set(code.map((r) => r.symbol));
+
+  return {
+    tie: tie.length > 1 && sorted[3]?.raw === edge.raw ? tie : [],
+    section: {
+      id: 'riasec',
+      title: R.title,
+      howToRead: R.howToRead,
+      profileHeading: 'YOUR INTEREST TYPES',
+      profile: sorted.map((r) => ({ name: r.name, bar: r.raw / R.max, highlight: inCode.has(r.symbol), label: r.level, score: r.raw, max: R.max })),
+      summary: [
+        code.length
+          ? { lead: R.code.lead, text: `${code.map((r) => r.symbol).join('-')} (${joinList(code.map((r) => r.name))}). ${R.code.end}` }
+          : { lead: R.code.lead, text: R.code.none },
+      ],
+      cardsHeading: R.cardsHeading,
+      cards: code.map((r, i) => ({
+        badge: String(i + 1),
+        title: r.name,
+        label: r.level,
+        meaning: r.meaning,
+        forYou: R.forYou[r.level as keyof typeof R.forYou],
+        more: [
+          { label: 'Streams after Class 10.', text: r.streams },
+          { label: 'Career tracks.', text: r.careers },
+        ],
+      })),
+      remember: R.remember,
+    },
+  };
+}
+
+// ----------------------------------------------------------------------------- personal preference schedule (PPS)
+
+export function ppsBand(raw: number): Band {
+  checkRaw('PPS trait', raw, PP.max);
+  return PP.bands.find((b) => raw >= b.min && raw <= b.max)!.band as Band;
+}
+
+function ppsSection(scores: Record<string, number>): Section {
+  // Traits shared with the EPPS use its wording; the PPS adds its own (Assertiveness).
+  const rows = [...P.traits, ...PP.extraTraits]
+    .filter((t) => t.code in scores)
+    .map((t) => {
+      const raw = scores[t.code];
+      return { ...t, raw, band: ppsBand(raw) };
+    });
+  const strongest = pick(rows, 'High', 'Above Average');
+  const quieter = pick(rows, 'Low', 'Below Average');
+  return {
+    id: 'pps',
+    title: PP.title,
+    howToRead: PP.howToRead,
+    profileHeading: P.profileHeading,
+    profile: rows.map((r) => ({ name: r.name, bar: r.raw / PP.max, highlight: isStrong(r.band), label: r.band, score: r.raw, max: PP.max })),
+    summary: [
+      strongest.length
+        ? { lead: P.strongest.start, text: `${joinList(strongest)}.` }
+        : { lead: P.strongest.start, text: P.strongest.none.replace(P.strongest.start, '').trim() },
+      quieter.length
+        ? { lead: P.quieter.start, text: `${joinList(quieter)}. ${P.quieter.end}` }
+        : { lead: P.quieter.start, text: P.quieter.none.replace(P.quieter.start, '').trim() },
+    ],
+    cardsHeading: PP.cardsHeading,
+    cards: rows.map((r) => ({ badge: String(r.raw), title: r.name, label: r.band, meaning: r.meaning, forYou: r.forYou[r.band] })),
+    remember: PP.remember,
   };
 }
 
@@ -469,6 +562,18 @@ export function buildReport(input: ReportInput): Report {
   if (input.interest) sections.push(interestSection(input.interest));
   else missing.push('Interest Inventory');
 
+  if (input.riasec) {
+    const { section, tie } = riasecSection(input.riasec);
+    sections.push(section);
+    if (tie.length) {
+      note = true;
+      notes.push({
+        level: 'note',
+        text: `Holland code tie: ${joinList(tie)} have the same Career Interest Schedule score. The code lists them in R-I-A-S-E-C order; the key asks you to choose using the aptitude results.`,
+      });
+    }
+  }
+
   if (input.personality) {
     sections.push(personalitySection(input.personality.scores));
     const c = input.personality.consistency;
@@ -481,6 +586,8 @@ export function buildReport(input: ReportInput): Report {
   } else {
     missing.push('Personal Preferences');
   }
+
+  if (input.pps) sections.push(ppsSection(input.pps));
 
   let stream: StreamResult | null = null;
   if (missingApt.length === 0 && input.interest && input.personality) {
