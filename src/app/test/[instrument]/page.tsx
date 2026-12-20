@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { CATALOG, isInstrumentId } from '@/instruments/catalog';
 import { getPublicItems } from '@/instruments/content';
+import { shuffleItems } from '@/instruments/shuffle';
 import { db } from '@/server/db';
 import { requireParticipant } from '@/server/auth/student';
 import { finalizeIfExpired, sanitizeAnswers } from '@/server/attempts';
@@ -26,7 +27,7 @@ export default async function TestPage({ params }: { params: Promise<{ instrumen
       family={meta.family}
       title={meta.title}
       instructions={meta.instructions}
-      items={getPublicItems(instrument)}
+      items={shuffleItems(instrument, getPublicItems(instrument), attempt.id)}
       initialAnswers={sanitizeAnswers(instrument, attempt.answers)}
       deadline={attempt.deadlineAt?.toISOString() ?? null}
     />

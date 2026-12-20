@@ -332,6 +332,8 @@ function Question({
       <div className={cx('grid gap-3', imageOptions ? 'grid-cols-2 sm:grid-cols-5' : family === 'values' ? 'sm:grid-cols-3' : family === 'riasec' ? 'sm:grid-cols-5' : '')}>
         {item.options.map((o, i) => {
           const active = selected === o.key;
+          // Options may be shuffled, so label them by position, not by their stored key.
+          const label = family === 'values' ? String(i + 1) : family === 'riasec' ? o.key : 'ABCDEFGH'[i];
           return (
             <label
               key={o.key}
@@ -349,10 +351,10 @@ function Question({
                 )}
                 aria-hidden
               >
-                {family === 'values' ? i + 1 : o.key}
+                {label}
               </span>
               {o.image ? (
-                <Image src={o.image} alt={`Option ${o.key}`} width={160} height={160} className="h-auto max-h-28 w-auto object-contain" unoptimized />
+                <Image src={o.image} alt={`Option ${label}`} width={160} height={160} className="h-auto max-h-28 w-auto object-contain" unoptimized />
               ) : (
                 <span className="self-center text-[15px] leading-relaxed sm:text-base"><MathText text={o.text ?? ''} /></span>
               )}

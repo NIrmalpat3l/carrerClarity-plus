@@ -64,6 +64,7 @@ prisma/schema.prisma    User, Session, Invite, Room, Participant, Attempt
 ### Rules the design depends on
 
 - **Answer keys never leave the server.** `getPublicItems()` is the only way items reach the browser, and a test asserts it never contains `answer`, `scale`, `factor` or `explanation`.
+- **Questions and options are shuffled per attempt** (`src/instruments/shuffle.ts`), seeded by the attempt id so a reload keeps the order and a retake gets a new one. Answers are stored by question id and option key, so scoring is unaffected. Options keep their order on rating scales (RIASEC, Work Values) and Mechanical Reasoning, whose options name the diagram's labels; "None of these" always stays last. Options are labelled by position on screen.
 - **The server is the source of truth.** Rooms, answers, deadlines and scores all live in Postgres. The browser keeps a localStorage backup only to survive network drops.
 - **Time limits are enforced on the server.** A timed attempt is refused after its deadline plus 30 s of grace, and is automatically scored from its saved answers.
 - **Students are identified by roll number within a room.** Rejoining with the same name and roll number resumes, and signs out the old device. A different name with a taken roll number is refused.
