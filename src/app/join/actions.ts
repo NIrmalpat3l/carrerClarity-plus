@@ -10,8 +10,9 @@ import { normalizeRoomCode } from '@/lib/room-code';
 import { echo, fieldErrors, joinSchema, type FormState } from '@/lib/validation';
 
 export async function joinRoomAction(_prev: FormState, form: FormData): Promise<FormState> {
-  // Slows down anyone trying to guess room codes.
-  if (!(await rateLimit('join', 20, 10 * 60_000))) {
+  // Slows down anyone trying to guess room codes. Keyed by IP, and a school lab shares one
+  // public IP, so the limit must cover a whole class (100+ students) joining at once.
+  if (!(await rateLimit('join', 300, 10 * 60_000))) {
     return { error: 'Too many attempts. Wait a few minutes and try again.' };
   }
 
