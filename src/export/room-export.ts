@@ -146,7 +146,72 @@ function col(n: number): string {
 
 type RangeValidations = { add(range: string, validation: ExcelJS.DataValidation): void };
 
-/** The .xlsx file. Blank answers are left as truly empty cells (never 0, NA or "-"). */
+// ----------------------------------------------------------------------------- styling (copied from the template)
+
+const argb = (hex: string) => ({ argb: `FF${hex}` });
+const fill = (hex: string): ExcelJS.Fill => ({ type: 'pattern', pattern: 'solid', fgColor: argb(hex) });
+const thin = { style: 'thin' as const, color: argb('CBD5E1') };
+const BORDER: Partial<ExcelJS.Borders> = { top: thin, left: thin, bottom: thin, right: thin };
+const NAVY = '1E3A5F';
+const INK = '1F2937';
+
+/** Header colour of each column (1-based), per sheet, as in the template. */
+const HEADER_FILL: Record<string, (column: number) => string> = {
+  Student_Master: () => NAVY,
+  // By section: Perceptual (Q1–Q17), Numerical (Q18–Q29), Verbal (Q30–Q41), Spatial (Q42–Q53), Abstract (Q54–Q71).
+  Aptitude_Raw: (c) => (c === 1 ? NAVY : c <= 18 ? '2B5B6C' : c <= 30 ? '2E5D4B' : c <= 42 ? '3D4A7A' : c <= 54 ? '6B4F3B' : '5B3F66'),
+  // By RIASEC type, ten items each: R, I, A, S, E, C.
+  Interest_Raw: (c) => (c === 1 ? NAVY : ['2B5B6C', '2E5D4B', '7A3E48', '6B5B2E', '5B3F66', '3D4A7A'][Math.floor((c - 2) / 10)]),
+  // Alternating, so neighbouring pairs are easy to tell apart.
+  Personality_Raw: (c) => (c % 2 === 0 ? '334E68' : NAVY),
+};
+
+/** Student_Master column widths from the template; the two time columns get the status width. */
+const MASTER_WIDTHS = [21, 32, 10, 8, 12, 14, 23, 13, 15, 15, 17, 17, 19];
+/** Student_Master columns that are left-aligned (name, school). */
+const MASTER_LEFT = new Set([2, 7]);
+/** Student_Master status columns (Aptitude/Interest/Personality_Status). */
+const MASTER_STATUS = new Set([9, 10, 11]);
+
+function styleSheet(ws: ExcelJS.Worksheet, name: string, columns: number) {
+  const master = name === 'Student_Master';
+  ws.properties.defaultRowHeight = master ? 22 : 20;
+  for (let c = 1; c <= columns; c++) ws.getColumn(c).width = master ? MASTER_WIDTHS[c - 1] : c === 1 ? 21 : 5.5;
+
+  ws.eachRow({ includeEmpty: true }, (row, r) => {
+    row.height = r === 1 ? (master ? 26 : 24) : master ? 22 : 20;
+    for (let c = 1; c <= columns; c++) {
+      const cell = row.getCell(c);
+      cell.border = BORDER;
+      if (r === 1) {
+        cell.font = { name: 'Calibri', size: 10, bold: true, color: argb('FFFFFF') };
+        cell.fill = fill(HEADER_FILL[name](c));
+        cell.alignment = { horizontal: 'center', vertical: 'middle', wrapText: master };
+        continue;
+      }
+      if (c === 1) {
+        cell.font = { name: 'Consolas', size: 10, bold: true, color: argb('9A3412') };
+        cell.fill = fill('FEF3C7');
+        cell.alignment = { horizontal: 'center', vertical: 'middle' };
+        continue;
+      }
+      const zebra = r % 2 === 0 ? 'F7F9FC' : 'FFFFFF';
+      if (master && MASTER_STATUS.has(c)) {
+        const done = cell.value === 'Completed';
+        cell.font = { name: 'Calibri', size: 10, bold: true, color: argb(done ? '137333' : '9A3412') };
+        cell.fill = fill(done ? 'E6F4EA' : 'FFF4E5');
+      } else {
+        // Aptitude answers are bold in the template.
+        cell.font = { name: 'Calibri', size: 10, bold: name === 'Aptitude_Raw' && cell.value != null, color: argb(INK) };
+        cell.fill = fill(zebra);
+      }
+      cell.alignment = { horizontal: master && MASTER_LEFT.has(c) ? 'left' : 'center', vertical: 'middle' };
+      if (name === 'Interest_Raw') cell.numFmt = '0';
+    }
+  });
+}
+
+/** The .xlsx file, styled like the template. Blank answers are left as truly empty cells (never 0, NA or "-"). */
 export async function exportWorkbook(sheets: ExportSheets): Promise<Buffer> {
   const wb = new ExcelJS.Workbook();
   wb.creator = 'Career Clarity Plus';
@@ -155,8 +220,7 @@ export async function exportWorkbook(sheets: ExportSheets): Promise<Buffer> {
   const add = (name: string, rows: Cell[][], validations: [number, number, ExcelJS.DataValidation][] = []) => {
     const ws = wb.addWorksheet(name, { views: [{ state: 'frozen', xSplit: 1, ySplit: 1 }] });
     for (const row of rows) ws.addRow(row.map((v) => (v === null ? undefined : v)));
-    ws.getRow(1).font = { bold: true };
-    ws.getColumn(1).width = 16;
+    styleSheet(ws, name, rows[0].length);
     if (last > 1) {
       const dv = (ws as unknown as { dataValidations: RangeValidations }).dataValidations;
       for (const [from, to, v] of validations) dv.add(`${col(from)}2:${col(to)}${last}`, v);
@@ -165,8 +229,7 @@ export async function exportWorkbook(sheets: ExportSheets): Promise<Buffer> {
   };
   const list = (values: string): ExcelJS.DataValidation => ({ type: 'list', allowBlank: true, formulae: [`"${values}"`] });
 
-  const master = add('Student_Master', sheets.master);
-  MASTER_COLUMNS.forEach((_, i) => (master.getColumn(i + 1).width = i === 1 ? 28 : 16));
+  add('Student_Master', sheets.master);
 
   // Same ranges as the template: Q1–Q16 S/D, Q17 and Q30–Q71 A–D, Q18–Q29 A–E.
   add('Aptitude_Raw', sheets.aptitude, [
