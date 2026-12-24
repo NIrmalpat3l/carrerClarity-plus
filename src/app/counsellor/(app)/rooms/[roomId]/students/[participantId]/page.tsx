@@ -8,11 +8,12 @@ import { getOwnedRoom } from '@/server/rooms';
 import { finalizeIfExpired } from '@/server/attempts';
 import { ReportOverview } from '@/components/report-overview';
 import { loadReport } from '@/server/report';
+import { REPORTS_ENABLED } from '@/report/enabled';
 import { Badge, ButtonLink, Card } from '@/components/ui';
 import { ConfirmSubmit } from '@/components/client';
 import { removeParticipantAction, resetAttemptAction, signOutParticipantAction } from '../../../actions';
 
-export const metadata: Metadata = { title: 'Student report' };
+export const metadata: Metadata = { title: 'Student' };
 
 export default async function StudentReport({ params }: { params: Promise<{ roomId: string; participantId: string }> }) {
   const { roomId, participantId } = await params;
@@ -24,7 +25,7 @@ export default async function StudentReport({ params }: { params: Promise<{ room
 
   const attempts = await Promise.all(participant.attempts.map(finalizeIfExpired));
   const instruments = room.instruments.filter(isInstrumentId);
-  const report = await loadReport(participant, attempts);
+  const report = REPORTS_ENABLED ? await loadReport(participant, attempts) : null;
   const details = [participant.age ? `${participant.age} years` : null, participant.gender, participant.className ? `Class ${participant.className}` : null]
     .filter(Boolean)
     .join(' · ');
@@ -38,7 +39,7 @@ export default async function StudentReport({ params }: { params: Promise<{ room
       </div>
 
       <div className="mb-8">
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-ink">Career Clarity report</p>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent-ink">{report ? 'Career Clarity report' : 'Student'}</p>
         <h1 className="mt-1.5 text-3xl font-semibold tracking-tight">{participant.name}</h1>
         <p className="mt-1 text-muted">
           Roll no. {participant.rollNo}
@@ -77,7 +78,7 @@ export default async function StudentReport({ params }: { params: Promise<{ room
         </ul>
       </Card>
 
-      <ReportOverview report={report} audience="counsellor" pdfHref={`/counsellor/rooms/${room.id}/students/${participant.id}/report.pdf`} />
+      {report && <ReportOverview report={report} audience="counsellor" pdfHref={`/counsellor/rooms/${room.id}/students/${participant.id}/report.pdf`} />}
 
       <section className="no-print mt-12 flex flex-wrap gap-3 border-t border-line pt-6">
         <form action={signOutParticipantAction}>

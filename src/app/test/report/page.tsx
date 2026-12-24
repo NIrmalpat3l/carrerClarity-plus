@@ -4,12 +4,14 @@ import { ArrowLeft } from 'lucide-react';
 import { getAttempts, requireParticipant } from '@/server/auth/student';
 import { loadReport } from '@/server/report';
 import { studentMaySeeReport } from '@/report/release';
+import { REPORTS_ENABLED } from '@/report/enabled';
 import { ReportOverview } from '@/components/report-overview';
 import { ButtonLink, Logo } from '@/components/ui';
 
 export const metadata: Metadata = { title: 'Your results' };
 
 export default async function StudentReportPage() {
+  if (!REPORTS_ENABLED) redirect('/test');
   const participant = await requireParticipant();
   // Counsellors decide per room whether students see results themselves.
   if (!participant.room.showResultsToStudents) redirect('/test');

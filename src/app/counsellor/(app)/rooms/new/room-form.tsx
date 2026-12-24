@@ -1,5 +1,6 @@
 'use client';
 
+import { REPORTS_ENABLED } from '@/report/enabled';
 import { useActionState, useState } from 'react';
 import { Clock, Timer } from 'lucide-react';
 import { APTITUDE_IDS, CATALOG, INSTRUMENT_IDS, type InstrumentId } from '@/instruments/catalog';
@@ -128,6 +129,7 @@ export function RoomForm() {
               <input type="hidden" name="closesAt" value={closesAt ? new Date(closesAt).toISOString() : ''} />
             </Field>
           </div>
+          {REPORTS_ENABLED && (
           <label className="flex cursor-pointer items-start gap-3">
             <input type="checkbox" name="showResultsToStudents" className="mt-1 size-4 accent-[var(--color-navy)]" />
             <span>
@@ -135,6 +137,7 @@ export function RoomForm() {
               <span className="block text-sm text-muted">Off by default, so you can talk results through with each student first. You can change this later.</span>
             </span>
           </label>
+          )}
         </Card>
       </div>
 

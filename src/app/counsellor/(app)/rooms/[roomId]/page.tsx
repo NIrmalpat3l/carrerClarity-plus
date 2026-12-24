@@ -11,6 +11,7 @@ import { formatRoomCode } from '@/lib/room-code';
 import { Alert, Badge, ButtonLink, Card, EmptyState, PageHeader, buttonClass } from '@/components/ui';
 import { ConfirmSubmit, CopyButton, SubmitButton } from '@/components/client';
 import { AutoRefresh } from '@/components/auto-refresh';
+import { REPORTS_ENABLED } from '@/report/enabled';
 import { deleteRoomAction, setRoomStatusAction, setShowResultsAction } from '../actions';
 
 export const metadata: Metadata = { title: 'Room' };
@@ -75,6 +76,7 @@ export default async function RoomPage({ params, searchParams }: { params: Promi
               </SubmitButton>
             </form>
           </div>
+          {REPORTS_ENABLED && (
           <div className="border-t border-line pt-5">
             <p className="text-sm font-semibold">Student results</p>
             <p className="mt-1 text-sm text-muted">
@@ -88,6 +90,7 @@ export default async function RoomPage({ params, searchParams }: { params: Promi
               </SubmitButton>
             </form>
           </div>
+          )}
           <div className="border-t border-line pt-5 text-sm text-muted">
             <p className="font-semibold text-ink">Assessments</p>
             <p className="mt-1">{instruments.map((id) => CATALOG[id].title).join(', ')}</p>
@@ -131,7 +134,7 @@ export default async function RoomPage({ params, searchParams }: { params: Promi
                     </th>
                   ))}
                   <th className="px-5 py-3">
-                    <span className="sr-only">Report</span>
+                    <span className="sr-only">Details</span>
                   </th>
                 </tr>
               </thead>
@@ -159,7 +162,7 @@ export default async function RoomPage({ params, searchParams }: { params: Promi
                     })}
                     <td className="px-5 py-3 text-right">
                       <Link href={`/counsellor/rooms/${room.id}/students/${p.id}`} className="font-medium text-navy underline-offset-4 hover:underline">
-                        Report
+                        {REPORTS_ENABLED ? 'Report' : 'Details'}
                       </Link>
                     </td>
                   </tr>

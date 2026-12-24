@@ -23,6 +23,10 @@ npm run dev                   # http://localhost:3000
 
 Sign in at `/counsellor/login` with the admin account. To add counsellors, go to **Team → Invite**: you get a single-use link to send them (there's no email service yet).
 
+**Sign in with Google (optional).** Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` (see `.env.example`) and the login page shows a Google button. It only admits a Google account whose verified email belongs to an active counsellor, or has a pending invite (the invite is then used up and the account created with no usable password). Anyone else is refused. In the Google Cloud console, create an OAuth client of type *Web application* with the redirect URI `<site>/counsellor/login/google/callback`, for production and for `http://localhost:3000`.
+
+**Reports are switched off** (`REPORTS_ENABLED` in `src/report/enabled.ts`) for the norm study: no report screen or PDF for students or counsellors. Counsellors see progress per student and download the room's Excel export. Set it to `true` to bring reports back.
+
 ## Scripts
 
 | Command | What it does |
@@ -31,6 +35,7 @@ Sign in at `/counsellor/login` with the admin account. To add counsellors, go to
 | `npm test` | Vitest: content integrity, scoring, room codes, ranking |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run db:migrate` / `db:deploy` / `db:seed` / `db:studio` | Prisma |
+| `node scripts/simulate-students.mjs "<join link>" --students 50` | Load test: simulated students join a room and take every test (first option each time), then print response times. Needs `npx playwright install chromium` once. Delete the room afterwards. |
 
 ## How it fits together
 

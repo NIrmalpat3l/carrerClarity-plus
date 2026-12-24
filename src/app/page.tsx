@@ -22,14 +22,14 @@ export default function Home() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
             Counsellors set up a test room in a minute. Students join from any device with the code. Interest, personality,
-            values and aptitude results arrive scored and ready to discuss.
+            values and aptitude answers are saved as they go, ready to export.
           </p>
 
           <ol className="mt-10 grid gap-5 sm:grid-cols-3">
             {[
               { icon: ClipboardList, title: 'Create a room', text: 'Pick the assessments for your class.' },
               { icon: KeyRound, title: 'Share the code', text: 'Students join with no account needed.' },
-              { icon: LineChart, title: 'Review reports', text: 'Scored on the server and printable.' },
+              { icon: LineChart, title: 'Export results', text: 'Every answer in one Excel file per room.' },
             ].map(({ icon: Icon, title, text }, i) => (
               <li key={title} className="flex gap-3">
                 <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-surface text-navy shadow-[var(--shadow-card)] ring-1 ring-line">

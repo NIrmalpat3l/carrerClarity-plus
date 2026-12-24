@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { REPORTS_ENABLED } from '@/report/enabled';
 import { CheckCircle2, Clock, ListChecks, Lock, LogOut, Timer } from 'lucide-react';
 import { APTITUDE_IDS, CATALOG, orderedInstruments } from '@/instruments/catalog';
 import { getAttempts, requireParticipant } from '@/server/auth/student';
@@ -66,7 +67,7 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
           {done === instruments.length && instruments.length > 0 && (
             <p className="mt-4 text-sm text-success">
               <CheckCircle2 className="mr-1 inline size-4 align-[-3px]" aria-hidden />
-              All done. Thank you! Your counsellor will go through your results with you.
+              All done. Thank you! Your counsellor will be in touch about the next steps.
             </p>
           )}
         </Card>
@@ -130,7 +131,7 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
           })}
         </ol>
 
-        {room.showResultsToStudents && done > 0 && (
+        {REPORTS_ENABLED && room.showResultsToStudents && done > 0 && (
           <div className="mt-8 text-center">
             <ButtonLink href="/test/report" variant="secondary">
               See your results
