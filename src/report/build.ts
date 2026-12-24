@@ -3,7 +3,7 @@
  * Pure and deterministic: every rule comes from ./config (the counsellor's
  * workbooks), so the same scores always give the same report.
  */
-import type { AptitudeSubtest } from '@/instruments/catalog';
+import type { AptitudeSection } from '@/instruments/catalog';
 import { BANDS, config, type Band } from './config';
 
 const { aptitude: A, interest: I, personality: P, stream: S, riasec: R, pps: PP } = config;
@@ -29,8 +29,8 @@ export interface Student {
 
 export interface ReportInput {
   student: Student;
-  /** Correct answers per aptitude subtest. Only subtests the student finished. */
-  aptitude: Partial<Record<AptitudeSubtest, number>>;
+  /** Raw score per Career Clarity Plus aptitude section. Only sections the student finished. */
+  aptitude: Partial<Record<AptitudeSection, number>>;
   /** Raw score per interest area symbol (A–G), or null if the interest test isn't finished. */
   interest: Record<string, number> | null;
   /** Raw score per EPPS trait code and the consistency score (0–15), or null. */
@@ -143,41 +143,41 @@ const round1 = (x: number) => Math.round(x * 10 + 1e-9) / 10;
 
 // ----------------------------------------------------------------------------- aptitude
 
-export function aptitudeBand(subtest: AptitudeSubtest, raw: number): Band {
-  const def = A.subtests.find((s) => s.id === subtest)!;
-  checkRaw(def.name, raw, def.max);
-  if (raw === 0) return 'Low'; // 0 is not in the table: the workbook treats it as Low.
-  return def.bands.find((b) => raw >= b.min && raw <= b.max)!.band as Band;
-}
+/** The Aptitude Test's five domains, in booklet order, with their maximum raw scores. */
+export const APTITUDE_DOMAINS: { id: AptitudeSection; name: string; max: number }[] = [
+  { id: 'perceptual', name: 'Perceptual Speed', max: 17 },
+  { id: 'numerical', name: 'Numerical Ability', max: 12 },
+  { id: 'verbal', name: 'Verbal Ability', max: 12 },
+  { id: 'spatial', name: 'Spatial Ability', max: 12 },
+  { id: 'abstract', name: 'Abstract Reasoning', max: 18 },
+];
 
+/**
+ * Raw scores only: the Career Clarity Plus Aptitude Test has no bands or norms yet
+ * (they come from the 200-student norm study). Add bands and texts here when they arrive.
+ */
 function aptitudeSection(scores: ReportInput['aptitude']): Section | null {
-  const rows = A.subtests
-    .filter((s) => scores[s.id as AptitudeSubtest] !== undefined)
-    .map((s) => {
-      const raw = scores[s.id as AptitudeSubtest]!;
-      const band = aptitudeBand(s.id as AptitudeSubtest, raw);
-      return { ...s, raw, band };
-    });
+  const rows = APTITUDE_DOMAINS.filter((d) => scores[d.id] !== undefined).map((d) => {
+    const raw = scores[d.id]!;
+    checkRaw(d.name, raw, d.max);
+    return { ...d, raw };
+  });
   if (rows.length === 0) return null;
-
-  const strengths = pick(rows, 'High', 'Above Average');
-  const build = pick(rows, 'Low', 'Below Average');
+  const areas = rows.length === 1 ? '1 aptitude area' : `${rows.length} aptitude areas`;
   return {
     id: 'aptitude',
     title: A.title,
-    howToRead: rows.length === 5 ? A.howToRead : A.howToRead.replace('5 aptitude areas', `${rows.length} aptitude ${rows.length === 1 ? 'area' : 'areas'}`),
+    howToRead: `This test looks at ${areas}. Each bar shows your raw score in that area: the number of points you scored out of the most you could score. Aptitude shows what you can do well, so use it to understand yourself, and talk it through with your counsellor.`,
     profileHeading: A.profileHeading,
-    profile: rows.map((r) => ({ name: r.name, bar: r.raw / r.max, highlight: isStrong(r.band), label: r.band, score: r.raw, max: r.max })),
+    profile: rows.map((r) => ({ name: r.name, bar: r.raw / r.max, highlight: false, label: null, score: r.raw, max: r.max })),
     summary: [
-      strengths.length
-        ? { lead: A.strengths.start, text: `${joinList(strengths)}.` }
-        : { lead: A.strengths.start, text: A.strengths.none.replace(A.strengths.start, '').trim() },
-      build.length
-        ? { lead: A.build.start, text: `${joinList(build)}. ${A.build.end}` }
-        : { lead: A.build.start, text: A.build.none.replace(A.build.start, '').trim() },
+      {
+        lead: 'Raw scores only.',
+        text: 'Score bands for this test are still being set from the norm study, so this page shows your raw scores without bands. Your counsellor will explain what they mean for you.',
+      },
     ],
     cardsHeading: A.cardsHeading,
-    cards: rows.map((r) => ({ badge: r.letter, title: r.name, label: r.band, meaning: r.meaning, forYou: r.forYou[r.band] })),
+    cards: [],
     remember: A.remember,
   };
 }
@@ -345,7 +345,14 @@ function ppsSection(scores: Record<string, number>): Section {
 
 // ----------------------------------------------------------------------------- stream engine
 
+/**
+ * The stream engine is a port of the stream workbook, whose aptitude norms and weights are
+ * for the five DAT subtests. DAT has been replaced by the Career Clarity Plus Aptitude Test,
+ * so buildReport doesn't run the engine until the workbook has norms and weights for the new
+ * test's domains. The engine and its tests are kept so they keep matching the workbook.
+ */
 const STREAM_APTITUDES = ['verbal', 'numerical', 'abstract', 'spatial', 'mechanical'] as const;
+export type StreamAptitude = (typeof STREAM_APTITUDES)[number];
 const pointsOf = (bandIndex: number) => S.bandPoints[bandIndex];
 /** Index of the band whose lowest raw score is the largest one not above `raw` (Excel MATCH type 1). */
 const bandIndex = (starts: number[], raw: number) => starts.reduce((idx, start, i) => (raw >= start ? i : idx), 0);
@@ -353,7 +360,7 @@ const bandIndex = (starts: number[], raw: number) => starts.reduce((idx, start, 
 const signOf = (points: number) => (points - 50) / 25;
 
 export interface StreamInput {
-  aptitude: Record<AptitudeSubtest, number>;
+  aptitude: Record<StreamAptitude, number>;
   interest: Record<string, number>;
   personality: Record<string, number>;
 }
@@ -509,7 +516,8 @@ export function streamEngine(input: StreamInput): StreamResult & { interestGap: 
   };
 }
 
-function streamSection(result: StreamResult): Section {
+/** The stream section of the report, for when the engine is reconnected. */
+export function streamSection(result: StreamResult): Section {
   return {
     id: 'stream',
     title: S.title,
@@ -556,7 +564,7 @@ export function buildReport(input: ReportInput): Report {
 
   const apt = aptitudeSection(input.aptitude);
   if (apt) sections.push(apt);
-  const missingApt = A.subtests.filter((s) => input.aptitude[s.id as AptitudeSubtest] === undefined).map((s) => s.name);
+  const missingApt = APTITUDE_DOMAINS.filter((d) => input.aptitude[d.id] === undefined).map((d) => d.name);
   missing.push(...missingApt);
 
   if (input.interest) sections.push(interestSection(input.interest));
@@ -589,33 +597,12 @@ export function buildReport(input: ReportInput): Report {
 
   if (input.pps) sections.push(ppsSection(input.pps));
 
-  let stream: StreamResult | null = null;
-  if (missingApt.length === 0 && input.interest && input.personality) {
-    const result = streamEngine({ aptitude: input.aptitude as Record<AptitudeSubtest, number>, interest: input.interest, personality: input.personality.scores });
-    stream = result;
-    sections.push(streamSection(result));
-
-    if (result.interestGap <= S.interestBorderlineGap) {
-      note = true;
-      notes.push({ level: 'note', text: `Interests are borderline: the 3rd and 4th interest scores are only ${result.interestGap} points apart.` });
-    }
-    if (result.status === 'NO CLEAR FIT') {
-      note = true;
-      notes.push({ level: 'note', text: `No clear fit: every stream is below ${S.fitBands.moderate}.` });
-    } else if (result.status === 'NO GOOD FIT') {
-      note = true;
-      notes.push({ level: 'note', text: `No stream reached Good Fit (${S.fitBands.good}). The student sees a message instead of stream cards.` });
-    }
-    if (result.flags.commerceTie) {
-      note = true;
-      notes.push({ level: 'note', text: `Both Commerce streams are within ${S.commerceTieGap} points and Numerical is Average. Decide their order with the student.` });
-    }
-    if (result.flags.gated.length) notes.push({ level: 'note', text: `Numerical gate lowered: ${result.flags.gated.join(', ')}.` });
-    if (result.flags.commerceWithoutMathsHeldBack) notes.push({ level: 'note', text: 'Commerce without Maths is held back because Numerical is high, so it appears in the fit profile only.' });
-  } else {
-    note = true;
-    notes.push({ level: 'note', text: `No stream recommendation yet: it needs every test. Still to finish: ${missing.join(', ')}.` });
-  }
+  // See STREAM_APTITUDES: no stream recommendation until the new aptitude test has norms and weights.
+  const stream: StreamResult | null = null;
+  notes.push({
+    level: 'note',
+    text: 'No stream recommendation: it is switched off until the stream rules have norms and weights for the new Career Clarity Plus Aptitude Test.',
+  });
 
   return {
     student: input.student,

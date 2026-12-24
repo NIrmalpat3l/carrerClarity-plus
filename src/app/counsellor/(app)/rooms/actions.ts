@@ -12,6 +12,7 @@ export async function createRoomAction(_prev: FormState, form: FormData): Promis
   const parsed = roomSchema.safeParse({
     name: form.get('name') ?? '',
     className: form.get('className') ?? '',
+    school: form.get('school') ?? '',
     instruments: form.getAll('instruments'),
     capacity: form.get('capacity') ?? '',
     closesAt: form.get('closesAt') ?? '',

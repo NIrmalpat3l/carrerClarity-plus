@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { CATALOG, INSTRUMENT_IDS } from './catalog';
+import { APTITUDE_IDS, CATALOG, INSTRUMENT_IDS } from './catalog';
 import { aptitudeItems, getPublicItems, interestContent, personalityContent, ppsContent, riasecContent } from './content';
-import { aptitudeLevel, scoreAptitude, scoreInterest, scorePersonality, scorePps, scoreRiasec, scoreValues } from './scoring';
+import { scoreAptitude, scoreInterest, scorePersonality, scorePps, scoreRiasec, scoreValues } from './scoring';
 import type { Answers } from './types';
 
 const answerAll = (ids: number[], pick: (id: number) => string): Answers =>
@@ -94,19 +94,85 @@ describe('scoreValues', () => {
 });
 
 describe('scoreAptitude', () => {
-  it('perfect answers score full marks and High', () => {
-    const items = aptitudeItems('verbal');
-    const r = scoreAptitude('verbal', Object.fromEntries(items.map((i) => [String(i.id), i.answer])));
-    expect(r.correct).toBe(20);
-    expect(r.level).toBe('High');
+  const key = (section: Parameters<typeof aptitudeItems>[0]) => Object.fromEntries(aptitudeItems(section).map((i) => [String(i.id), i.answer]));
+
+  it('has 71 items in five sections, in booklet order', () => {
+    const ids = APTITUDE_IDS.flatMap((id) => getPublicItems(id).map((i) => i.id));
+    expect(ids).toEqual(Array.from({ length: 71 }, (_, i) => i + 1));
+    expect(APTITUDE_IDS.map((id) => CATALOG[id].timeLimitMinutes)).toEqual([4, 7.5, 8, 6.5, 10.5]);
   });
 
-  it('bands cover every raw score without gaps or overlaps', () => {
-    for (const [sub, n] of [['verbal', 20], ['numerical', 20], ['abstract', 20], ['spatial', 25], ['mechanical', 30]] as const) {
-      for (let raw = 0; raw <= n; raw++) expect(aptitudeLevel(sub, raw)).not.toBe('Unrated');
+  it('Q1–Q16 are Same/Different; Q18–Q29 have five options; the rest four', () => {
+    const items = APTITUDE_IDS.flatMap((id) => getPublicItems(id));
+    const keys = (n: number) => items.find((i) => i.id === n)!.options.map((o) => o.key).join('');
+    expect(keys(1)).toBe('SD');
+    expect(keys(16)).toBe('SD');
+    expect(keys(17)).toBe('ABCD');
+    expect(keys(18)).toBe('ABCDE');
+    expect(keys(29)).toBe('ABCDE');
+    expect(keys(30)).toBe('ABCD');
+    expect(keys(71)).toBe('ABCD');
+  });
+
+  it('the answer key scores full marks in every section', () => {
+    for (const [section, max] of [['perceptual', 17], ['numerical', 12], ['verbal', 12], ['spatial', 12], ['abstract', 18]] as const) {
+      const r = scoreAptitude(section, key(section));
+      expect([r.score, r.max, r.answered]).toEqual([max, max, max]);
     }
-    expect(aptitudeLevel('verbal', 18)).toBe('Above Average');
-    expect(aptitudeLevel('verbal', 0)).toBe('Low');
+  });
+
+  it('Perceptual Speed: right minus wrong on Q1–Q16 (floor 0), plus Q17', () => {
+    const answers = key('perceptual');
+    const flip = (id: number) => (answers[String(id)] = answers[String(id)] === 'S' ? 'D' : 'S');
+    [1, 2, 3].forEach(flip); // 13 right, 3 wrong
+    delete answers['16']; // blanks don't count against
+    expect(scoreAptitude('perceptual', answers).score).toBe(12 - 3 + 1);
+    // All 16 wrong and Q17 right: floor at 0, then +1.
+    const allWrong = Object.fromEntries(aptitudeItems('perceptual').map((i) => [String(i.id), i.id === 17 ? i.answer : i.answer === 'S' ? 'D' : 'S']));
+    expect(scoreAptitude('perceptual', allWrong).score).toBe(1);
+  });
+
+  it('other sections: 1 point per correct answer, nothing off for wrong or blank', () => {
+    const r = scoreAptitude('numerical', { '18': 'C', '19': 'B' });
+    expect([r.score, r.correct, r.answered]).toEqual([1, 1, 2]);
+  });
+});
+
+describe('fixed display order (Career Clarity Plus shuffled config)', () => {
+  it('RIASEC follows the config order and stores answers by booklet number', () => {
+    const shown = getPublicItems('riasec');
+    expect(shown.slice(0, 6).map((i) => i.id)).toEqual([32, 18, 43, 26, 52, 1]);
+    expect(new Set(shown.map((i) => i.id)).size).toBe(60);
+  });
+
+  it('PPS follows the config order; flipped pairs show booklet B first but keep its key', () => {
+    const shown = getPublicItems('pps');
+    expect(shown.slice(0, 3).map((i) => i.id)).toEqual([82, 49, 2]);
+    // Display 2 is P49, flipped: screen option A is booklet B (Heterosexuality), so picking it stores 'B'.
+    expect(shown[1].options.map((o) => o.key)).toEqual(['B', 'A']);
+    expect(shown[1].options[0].text).toMatch(/both boys and girls/);
+    expect(shown[0].options.map((o) => o.key)).toEqual(['A', 'B']);
+    expect(shown.filter((i) => i.options[0].key === 'B')).toHaveLength(53);
+  });
+
+  it('every PPS trait is screen option A exactly 7 times', () => {
+    const scaleOf = new Map(ppsContent.items.flatMap((i) => i.options.map((o) => [`${i.id}${o.key}`, o.scale] as const)));
+    const first = new Map<string, number>();
+    for (const item of getPublicItems('pps')) {
+      const s = scaleOf.get(`${item.id}${item.options[0].key}`)!;
+      first.set(s, (first.get(s) ?? 0) + 1);
+    }
+    expect([...first.values()]).toEqual(Array(15).fill(7));
+  });
+
+  it('QA entry from the spec: picking Achievement everywhere scores ACH 14 and stores P1–P14 as A', () => {
+    const answers = Object.fromEntries(getPublicItems('pps').map((shown) => {
+      const item = ppsContent.items.find((i) => i.id === shown.id)!;
+      const ach = item.options.find((o) => o.scale === 'ACH');
+      return [String(item.id), ach ? ach.key : item.options.find((o) => o.key !== item.options[0].key)!.key];
+    }));
+    expect(scorePps(answers).scales.find((x) => x.symbol === 'ACH')!.score).toBe(14);
+    for (let n = 1; n <= 14; n++) expect(answers[String(n)]).toBe('A');
   });
 });
 
@@ -114,7 +180,7 @@ describe('scoreRiasec', () => {
   it('has ten activities per type and sends only the 0–4 scale to the browser', () => {
     for (const scale of riasecContent.scales) expect(riasecContent.items.filter((i) => i.scale === scale.symbol)).toHaveLength(10);
     const item = getPublicItems('riasec')[0];
-    expect(item.prompt).toBe('Build or repair a drone, robot, or electronic gadget');
+    expect(item.prompt).toBe('Support people dealing with stress, anxiety, or emotional issues'); // screen 1 = booklet Q32
     expect(item.options.map((o) => `${o.key} ${o.text}`)).toEqual(['0 Strongly Dislike', '1 Dislike', '2 Unsure', '3 Like', '4 Strongly Like']);
   });
 

@@ -1,710 +1,489 @@
 {
-  "verbal": [
+  "source": "Career_Clarity_Plus_Aptitude_Assessment_Booklet-v6.docx",
+  "scoring": "Q1-Q16: right minus wrong, floor 0. Q17-Q71: 1 point per correct answer.",
+  "sections": [
+    {
+      "id": "perceptual",
+      "title": "Perceptual Speed",
+      "first": 1,
+      "last": 17,
+      "minutes": 4.0,
+      "directions": "For items 1-16, compare the two names, numbers, or codes. Choose S (Same) if they are exactly identical, or D (Different) if there is any difference in spelling, spacing, punctuation, or digits. (Scoring note: Same/Different items are scored Right minus Wrong, so do not guess blindly.) For item 17, match the visual figure that is identical to the Reference.",
+      "examples": [
+        [
+          "S. G. Barton ----- S. G. Barton S (Same) D (Different)",
+          "The right answer is S. Both names are exactly the same."
+        ],
+        [
+          "Harry Steiner ----- Harry Stiener S (Same) D (Different)",
+          "The right answer is D. The letters 'ei' and 'ie' are reversed."
+        ]
+      ]
+    },
+    {
+      "id": "numerical",
+      "title": "Numerical Ability",
+      "first": 18,
+      "last": 29,
+      "minutes": 7.5,
+      "directions": "Part A tests fast arithmetic calculation (Number Facility). Part B tests everyday math word problems (Mathematical Reasoning). Choose the best answer. Note: E (None of these) is the correct answer for some items. Calculators are not permitted.",
+      "examples": [
+        [
+          "SUBTRACT (-): 9 - 4 = ? A) 2 B) 3 C) 5 D) 9 E) None of these",
+          "The right answer is C. 9 minus 4 equals 5."
+        ],
+        [
+          "It takes half an hour to do one piece of work. How many pieces can be finished in 8 hours?",
+          "A) 8 B) 10 C) 16 D) 24 E) None of these",
+          "The right answer is C. 8 hours divided by 0.5 hours equals 16 pieces."
+        ]
+      ]
+    },
+    {
+      "id": "verbal",
+      "title": "Verbal Ability",
+      "first": 30,
+      "last": 41,
+      "minutes": 8.0,
+      "directions": "This section tests vocabulary, reading and grammar. Read each short passage (30-32), word pair (33-35), or sentence (36-41) carefully and choose the single best answer. Note: This section is reported as 'vocabulary, reading and grammar' in the Career Clarity Plus report.",
+      "examples": [
+        [
+          "Find the two words that are most nearly the SAME or OPPOSITE in meaning:",
+          "a. big b. large c. dry d. slow",
+          "The right answer is a-b. Big and large have the same meaning."
+        ],
+        [
+          "Choose the clearest sentence:",
+          "A) Although it rained, but we played. B) Although it rained, we played.",
+          "The right answer is B. Do not use 'although' and 'but' together."
+        ]
+      ]
+    },
+    {
+      "id": "spatial",
+      "title": "Spatial Ability",
+      "first": 42,
+      "last": 53,
+      "minutes": 6.5,
+      "directions": "Each item in this section asks you to picture folded 3D patterns, paper punching, rotated shapes, block views, maps, or directions in your mind. Study each diagram and choose the matching option (A, B, C, or D).",
+      "examples": []
+    },
+    {
+      "id": "abstract",
+      "title": "Abstract Reasoning",
+      "first": 54,
+      "last": 71,
+      "minutes": 10.5,
+      "directions": "This section measures four reasoning skills: Deductive Reasoning (54-58), Inductive Reasoning (59-63), Rule-Based Information Ordering (64-67), and Category Flexibility (68-71). Read each item carefully and choose the best option.",
+      "examples": []
+    }
+  ],
+  "items": [
     {
       "id": 1,
-      "prompt": "...... is to fake as genuine is to ......",
+      "prompt": "K. M. Verma  -----  K. M. Verma",
       "image": null,
       "options": [
         {
-          "key": "A",
-          "text": "phoney — authentic",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "real — true",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "mask — real",
+          "key": "S",
+          "text": "Same",
           "image": null
         },
         {
           "key": "D",
-          "text": "authentic — sincere",
-          "image": null
-        },
-        {
-          "key": "E",
-          "text": "fraud — phoney",
+          "text": "Different",
           "image": null
         }
       ],
-      "answer": "A",
-      "explanation": "Phoney means fake, and authentic means genuine (synonyms)."
+      "answer": "S"
     },
     {
       "id": 2,
-      "prompt": "...... is to often as rarely is to ......",
+      "prompt": "R. K. Sharma & Co.  -----  R. K. Sharma & Co.",
       "image": null,
       "options": [
         {
-          "key": "F",
-          "text": "seldom — hardly",
+          "key": "S",
+          "text": "Same",
           "image": null
         },
         {
-          "key": "G",
-          "text": "always — sometimes",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "frequently — seldom",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "frequently — always",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "occasionally — never",
+          "key": "D",
+          "text": "Different",
           "image": null
         }
       ],
-      "answer": "H",
-      "explanation": "Frequently means often, and seldom means rarely."
+      "answer": "S"
     },
     {
       "id": 3,
-      "prompt": "...... is to begin as close is to ......",
+      "prompt": "Mehta Traders Ltd.  -----  Mehta Trdaers Ltd.",
       "image": null,
       "options": [
         {
-          "key": "A",
-          "text": "finish — stop",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "finish — near",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "end — open",
+          "key": "S",
+          "text": "Same",
           "image": null
         },
         {
           "key": "D",
-          "text": "stop — go",
-          "image": null
-        },
-        {
-          "key": "E",
-          "text": "start — open",
+          "text": "Different",
           "image": null
         }
       ],
-      "answer": "C",
-      "explanation": "End is the opposite of begin, as open is the opposite of close."
+      "answer": "D"
     },
     {
       "id": 4,
-      "prompt": "...... is to stream as deep is to ......",
+      "prompt": "IN-4829-B7  -----  IN-4829-B7",
       "image": null,
       "options": [
         {
-          "key": "F",
-          "text": "shallow — ocean",
+          "key": "S",
+          "text": "Same",
           "image": null
         },
         {
-          "key": "G",
-          "text": "water — well",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "winding — well",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "brook — ocean",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "shallow — bottomless",
+          "key": "D",
+          "text": "Different",
           "image": null
         }
       ],
-      "answer": "F",
-      "explanation": "A stream is shallow, and an ocean is deep."
+      "answer": "S"
     },
     {
       "id": 5,
-      "prompt": "...... is to top as roll is to ......",
+      "prompt": "VAD-39021-XJ  -----  VAD-39012-XJ",
       "image": null,
       "options": [
         {
-          "key": "A",
-          "text": "spin — round",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "twirl — spin",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "spin — ball",
+          "key": "S",
+          "text": "Same",
           "image": null
         },
         {
           "key": "D",
-          "text": "bottom — round",
-          "image": null
-        },
-        {
-          "key": "E",
-          "text": "toy — ball",
+          "text": "Different",
           "image": null
         }
       ],
-      "answer": "C",
-      "explanation": "A top spins, and a ball rolls."
+      "answer": "D"
     },
     {
       "id": 6,
-      "prompt": "...... is to magician as joke is to ......",
+      "prompt": "N. P. Patel, Inc.  -----  N. P. Patel Inc.",
       "image": null,
       "options": [
         {
-          "key": "F",
-          "text": "charm — gag",
-          "image": null
-        },
-        {
-          "key": "G",
-          "text": "trick — humour",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "wizard — comedian",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "charm — laughter",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "trick — comedian",
-          "image": null
-        }
-      ],
-      "answer": "K",
-      "explanation": "A magician performs a trick, and a comedian tells a joke."
-    },
-    {
-      "id": 7,
-      "prompt": "...... is to contract as handshake is to ......",
-      "image": null,
-      "options": [
-        {
-          "key": "A",
-          "text": "signature — gesture",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "business — greeting",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "signature — agreement",
+          "key": "S",
+          "text": "Same",
           "image": null
         },
         {
           "key": "D",
-          "text": "business — gesture",
-          "image": null
-        },
-        {
-          "key": "E",
-          "text": "treaty — friendship",
+          "text": "Different",
           "image": null
         }
       ],
-      "answer": "C",
-      "explanation": "A signature seals a contract, and a handshake seals an agreement."
+      "answer": "D"
     },
     {
-      "id": 8,
-      "prompt": "...... is to four as duet is to ......",
+      "id": 7,
+      "prompt": "849203847  -----  849203847",
       "image": null,
       "options": [
         {
-          "key": "F",
-          "text": "quartet — song",
+          "key": "S",
+          "text": "Same",
           "image": null
         },
         {
-          "key": "G",
-          "text": "quartet — two",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "quarter — two",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "two — one",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "number — song",
+          "key": "D",
+          "text": "Different",
           "image": null
         }
       ],
-      "answer": "G",
-      "explanation": "A quartet has four performers, and a duet has two."
+      "answer": "S"
+    },
+    {
+      "id": 8,
+      "prompt": "61549820  -----  61548920",
+      "image": null,
+      "options": [
+        {
+          "key": "S",
+          "text": "Same",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "Different",
+          "image": null
+        }
+      ],
+      "answer": "D"
     },
     {
       "id": 9,
-      "prompt": "...... is to slumber as rouse is to ......",
+      "prompt": "Aarav Desai Pvt.  -----  Aarav Desia Pvt.",
       "image": null,
       "options": [
         {
-          "key": "A",
-          "text": "dream — wake",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "sleep — wake",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "nap — doze",
+          "key": "S",
+          "text": "Same",
           "image": null
         },
         {
           "key": "D",
-          "text": "dream — sleep",
-          "image": null
-        },
-        {
-          "key": "E",
-          "text": "wake — stir",
+          "text": "Different",
           "image": null
         }
       ],
-      "answer": "B",
-      "explanation": "Sleep means slumber, and wake means rouse (synonyms)."
+      "answer": "D"
     },
     {
       "id": 10,
-      "prompt": "...... is to retract as forward is to ......",
+      "prompt": "GUJ-2026-044  -----  GUJ-2026-044",
       "image": null,
       "options": [
         {
-          "key": "F",
-          "text": "retreat — backward",
+          "key": "S",
+          "text": "Same",
           "image": null
         },
         {
-          "key": "G",
-          "text": "reject — reverse",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "extend — advance",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "extend — backward",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "enlarge — advance",
+          "key": "D",
+          "text": "Different",
           "image": null
         }
       ],
-      "answer": "J",
-      "explanation": "Extend is the opposite of retract, as backward is the opposite of forward."
+      "answer": "S"
     },
     {
       "id": 11,
-      "prompt": "...... is to party as summon is to ......",
+      "prompt": "Dr. A. M. Joshi  -----  Dr. A. N. Joshi",
       "image": null,
       "options": [
         {
-          "key": "A",
-          "text": "invite — court",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "attend — order",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "gather — jury",
+          "key": "S",
+          "text": "Same",
           "image": null
         },
         {
           "key": "D",
-          "text": "attend — ticket",
-          "image": null
-        },
-        {
-          "key": "E",
-          "text": "celebrate — trial",
+          "text": "Different",
           "image": null
         }
       ],
-      "answer": "A",
-      "explanation": "You are invited to a party, and summoned to court."
+      "answer": "D"
     },
     {
       "id": 12,
-      "prompt": "...... is to bite as wasp is to ......",
+      "prompt": "77382-9910-K  -----  77382-9910-K",
       "image": null,
       "options": [
         {
-          "key": "F",
-          "text": "snake — nest",
+          "key": "S",
+          "text": "Same",
           "image": null
         },
         {
-          "key": "G",
-          "text": "spider — sting",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "dog — insect",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "bark — sting",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "spider — insect",
+          "key": "D",
+          "text": "Different",
           "image": null
         }
       ],
-      "answer": "G",
-      "explanation": "A spider bites, and a wasp stings."
+      "answer": "S"
     },
     {
       "id": 13,
-      "prompt": "...... is to street as corridor is to ......",
+      "prompt": "BlueStar Agency  -----  Blue Star Agency",
       "image": null,
       "options": [
         {
-          "key": "A",
-          "text": "drive — lane",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "car — passage",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "corner — canal",
+          "key": "S",
+          "text": "Same",
           "image": null
         },
         {
           "key": "D",
-          "text": "pedestrian — house",
-          "image": null
-        },
-        {
-          "key": "E",
-          "text": "avenue — hallway",
+          "text": "Different",
           "image": null
         }
       ],
-      "answer": "E",
-      "explanation": "An avenue is a kind of street, and a hallway is a kind of corridor."
+      "answer": "D"
     },
     {
       "id": 14,
-      "prompt": "...... is to tree as bud is to ......",
+      "prompt": "990045128  -----  990045182",
       "image": null,
       "options": [
         {
-          "key": "F",
-          "text": "seed — rose",
+          "key": "S",
+          "text": "Same",
           "image": null
         },
         {
-          "key": "G",
-          "text": "sapling — flower",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "oak — petal",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "seed — petal",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "forest — bouquet",
+          "key": "D",
+          "text": "Different",
           "image": null
         }
       ],
-      "answer": "G",
-      "explanation": "A sapling is a young tree, and a bud is a young flower."
+      "answer": "D"
     },
     {
       "id": 15,
-      "prompt": "...... is to question as reply is to ......",
+      "prompt": "P. V. Sindhu  -----  P. V. Sindhu",
       "image": null,
       "options": [
         {
-          "key": "A",
-          "text": "answer — respond",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "challenge — ask",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "quiz — ask",
+          "key": "S",
+          "text": "Same",
           "image": null
         },
         {
           "key": "D",
-          "text": "query — answer",
-          "image": null
-        },
-        {
-          "key": "E",
-          "text": "inquire — challenge",
+          "text": "Different",
           "image": null
         }
       ],
-      "answer": "D",
-      "explanation": "A query is a question, and an answer is a reply."
+      "answer": "S"
     },
     {
       "id": 16,
-      "prompt": "...... is to dig as spoon is to ......",
+      "prompt": "REF#884-AX  -----  REF#848-AX",
       "image": null,
       "options": [
         {
-          "key": "F",
-          "text": "ditch — scoop",
+          "key": "S",
+          "text": "Same",
           "image": null
         },
         {
-          "key": "G",
-          "text": "shovel — soup",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "ditch — knife",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "shovel — scoop",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "dirt — ladle",
+          "key": "D",
+          "text": "Different",
           "image": null
         }
       ],
-      "answer": "J",
-      "explanation": "A shovel is used to dig, and a spoon to scoop."
+      "answer": "D"
     },
     {
       "id": 17,
-      "prompt": "...... is to write as mumble is to ......",
-      "image": null,
+      "prompt": null,
+      "image": "/media/aptitude/q17.png",
       "options": [
         {
           "key": "A",
-          "text": "read — listen",
+          "text": null,
           "image": null
         },
         {
           "key": "B",
-          "text": "print — whisper",
+          "text": null,
           "image": null
         },
         {
           "key": "C",
-          "text": "print — hear",
+          "text": null,
           "image": null
         },
         {
           "key": "D",
-          "text": "scribble — listen",
-          "image": null
-        },
-        {
-          "key": "E",
-          "text": "scribble — speak",
+          "text": null,
           "image": null
         }
       ],
-      "answer": "E",
-      "explanation": "Scribble is careless writing, and mumble is careless speaking."
+      "answer": "C"
     },
     {
       "id": 18,
-      "prompt": "...... is to late as first is to ......",
+      "prompt": "ADD (+): 247 + 168 =",
       "image": null,
       "options": [
         {
-          "key": "F",
-          "text": "early — second",
+          "key": "A",
+          "text": "405",
           "image": null
         },
         {
-          "key": "G",
-          "text": "last — second",
+          "key": "B",
+          "text": "425",
           "image": null
         },
         {
-          "key": "H",
-          "text": "slow — fast",
+          "key": "C",
+          "text": "415",
           "image": null
         },
         {
-          "key": "J",
-          "text": "early — last",
+          "key": "D",
+          "text": "435",
           "image": null
         },
         {
-          "key": "K",
-          "text": "behind — last",
+          "key": "E",
+          "text": "None of these",
           "image": null
         }
       ],
-      "answer": "J",
-      "explanation": "Early is the opposite of late, as last is the opposite of first."
+      "answer": "C"
     },
     {
       "id": 19,
-      "prompt": "...... is to hand as sock is to ......",
+      "prompt": "SUBTRACT (-): 805 - 378 =",
       "image": null,
       "options": [
         {
           "key": "A",
-          "text": "glove — shoe",
+          "text": "427",
           "image": null
         },
         {
           "key": "B",
-          "text": "glove — foot",
+          "text": "437",
           "image": null
         },
         {
           "key": "C",
-          "text": "ring — toe",
+          "text": "417",
           "image": null
         },
         {
           "key": "D",
-          "text": "finger — foot",
+          "text": "429",
           "image": null
         },
         {
           "key": "E",
-          "text": "fist — punch",
+          "text": "None of these",
           "image": null
         }
       ],
-      "answer": "B",
-      "explanation": "A glove covers the hand, and a sock covers the foot."
+      "answer": "A"
     },
     {
       "id": 20,
-      "prompt": "...... is to thin as abundant is to ......",
-      "image": null,
-      "options": [
-        {
-          "key": "F",
-          "text": "fat — plentiful",
-          "image": null
-        },
-        {
-          "key": "G",
-          "text": "skinny — scarce",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "diet — feast",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "fat — skinny",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "thick — sparse",
-          "image": null
-        }
-      ],
-      "answer": "K",
-      "explanation": "Thick is the opposite of thin, as sparse is the opposite of abundant."
-    }
-  ],
-  "numerical": [
-    {
-      "id": 1,
-      "prompt": "What number should replace F in this correct division example? (F73 ÷ F3 = 11)",
+      "prompt": "MULTIPLY (x): 46 x 12 =",
       "image": null,
       "options": [
         {
           "key": "A",
-          "text": "9",
+          "text": "542",
           "image": null
         },
         {
           "key": "B",
-          "text": "8",
+          "text": "532",
           "image": null
         },
         {
           "key": "C",
-          "text": "6",
+          "text": "562",
           "image": null
         },
         {
           "key": "D",
-          "text": "4",
+          "text": "512",
           "image": null
         },
         {
@@ -713,66 +492,31 @@
           "image": null
         }
       ],
-      "answer": "D",
-      "explanation": "43 × 11 = 473."
+      "answer": "E"
     },
     {
-      "id": 2,
-      "prompt": "3x² + 7x − 9x + 10 =",
-      "image": null,
-      "options": [
-        {
-          "key": "F",
-          "text": "−60x² + 10",
-          "image": null
-        },
-        {
-          "key": "G",
-          "text": "3x² − 63x + 10",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "3x² − 2x + 10",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "3x² − 16x + 10",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "None of these",
-          "image": null
-        }
-      ],
-      "answer": "H",
-      "explanation": "7x − 9x = −2x."
-    },
-    {
-      "id": 3,
-      "prompt": "5 − 12 =",
+      "id": 21,
+      "prompt": "DIVIDE (/): 648 / 8 =",
       "image": null,
       "options": [
         {
           "key": "A",
-          "text": "−12 + 5",
+          "text": "71",
           "image": null
         },
         {
           "key": "B",
-          "text": "12 − 5",
+          "text": "82",
           "image": null
         },
         {
           "key": "C",
-          "text": "−(5 − 12)",
+          "text": "91",
           "image": null
         },
         {
           "key": "D",
-          "text": "−(12 + 5)",
+          "text": "81",
           "image": null
         },
         {
@@ -781,202 +525,31 @@
           "image": null
         }
       ],
-      "answer": "A",
-      "explanation": "5 − 12 = −7 = −12 + 5."
+      "answer": "D"
     },
     {
-      "id": 4,
-      "prompt": "What number should replace P in this correct addition example?\n\n```\n  4PPP4\n+  4PP7\n-------\n 47671\n```",
-      "image": null,
-      "options": [
-        {
-          "key": "F",
-          "text": "9",
-          "image": null
-        },
-        {
-          "key": "G",
-          "text": "8",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "3",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "2",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "None of these",
-          "image": null
-        }
-      ],
-      "answer": "H",
-      "explanation": "43334 + 4337 = 47671."
-    },
-    {
-      "id": 5,
-      "prompt": "2,480,739 divided by 20 has a remainder of —",
+      "id": 22,
+      "prompt": "PERCENTAGE: What is 15% of 400?",
       "image": null,
       "options": [
         {
           "key": "A",
-          "text": "1",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "9",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "29",
-          "image": null
-        },
-        {
-          "key": "D",
-          "text": "39",
-          "image": null
-        },
-        {
-          "key": "E",
-          "text": "None of these",
-          "image": null
-        }
-      ],
-      "answer": "E",
-      "explanation": "The remainder is 19."
-    },
-    {
-      "id": 6,
-      "prompt": "What number should replace L to make the equation correct? (4/L = L/36)",
-      "image": null,
-      "options": [
-        {
-          "key": "F",
-          "text": "3",
-          "image": null
-        },
-        {
-          "key": "G",
-          "text": "9",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "12",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "18",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "None of these",
-          "image": null
-        }
-      ],
-      "answer": "H",
-      "explanation": "L² = 144."
-    },
-    {
-      "id": 7,
-      "prompt": "(1/2 + 1/4) / (1/2 + 1/2) =",
-      "image": null,
-      "options": [
-        {
-          "key": "A",
-          "text": "1/2",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "3/4",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "4/3",
-          "image": null
-        },
-        {
-          "key": "D",
-          "text": "3/2",
-          "image": null
-        },
-        {
-          "key": "E",
-          "text": "None of these",
-          "image": null
-        }
-      ],
-      "answer": "B",
-      "explanation": "(3/4) ÷ 1."
-    },
-    {
-      "id": 8,
-      "prompt": "30% of 50% of 300 =",
-      "image": null,
-      "options": [
-        {
-          "key": "F",
-          "text": "150",
-          "image": null
-        },
-        {
-          "key": "G",
-          "text": "90",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "50",
-          "image": null
-        },
-        {
-          "key": "J",
           "text": "45",
           "image": null
         },
         {
-          "key": "K",
-          "text": "None of these",
-          "image": null
-        }
-      ],
-      "answer": "J",
-      "explanation": "0.3 × 150 = 45."
-    },
-    {
-      "id": 9,
-      "prompt": "What number should replace K in this correct division example? (11K8 ÷ K4 = 47)",
-      "image": null,
-      "options": [
-        {
-          "key": "A",
-          "text": "2",
-          "image": null
-        },
-        {
           "key": "B",
-          "text": "3",
+          "text": "55",
           "image": null
         },
         {
           "key": "C",
-          "text": "5",
+          "text": "60",
           "image": null
         },
         {
           "key": "D",
-          "text": "6",
+          "text": "65",
           "image": null
         },
         {
@@ -985,66 +558,31 @@
           "image": null
         }
       ],
-      "answer": "A",
-      "explanation": "24 × 47 = 1128."
+      "answer": "C"
     },
     {
-      "id": 10,
-      "prompt": "4 = 10% of —",
-      "image": null,
-      "options": [
-        {
-          "key": "F",
-          "text": "0.4",
-          "image": null
-        },
-        {
-          "key": "G",
-          "text": "4",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "40",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "400",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "None of these",
-          "image": null
-        }
-      ],
-      "answer": "H",
-      "explanation": ""
-    },
-    {
-      "id": 11,
-      "prompt": "16x² + 4y² + 3x² =",
+      "id": 23,
+      "prompt": "DECIMAL: 12.5 + 7.75 - 4.25 =",
       "image": null,
       "options": [
         {
           "key": "A",
-          "text": "19x² + 4y²",
+          "text": "16.0",
           "image": null
         },
         {
           "key": "B",
-          "text": "19x⁴ + 4y²",
+          "text": "15.0",
           "image": null
         },
         {
           "key": "C",
-          "text": "23x²y²",
+          "text": "16.5",
           "image": null
         },
         {
           "key": "D",
-          "text": "23x⁴y²",
+          "text": "17.0",
           "image": null
         },
         {
@@ -1053,66 +591,31 @@
           "image": null
         }
       ],
-      "answer": "A",
-      "explanation": "Only the x² terms combine."
+      "answer": "A"
     },
     {
-      "id": 12,
-      "prompt": "What number should replace N to make the equation correct? (8/12 = N/6)",
-      "image": null,
-      "options": [
-        {
-          "key": "F",
-          "text": "16",
-          "image": null
-        },
-        {
-          "key": "G",
-          "text": "5",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "4",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "2",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "None of these",
-          "image": null
-        }
-      ],
-      "answer": "H",
-      "explanation": ""
-    },
-    {
-      "id": 13,
-      "prompt": "If 2x² + 6x = 2x² + 3x + 5, then x =",
+      "id": 24,
+      "prompt": "FRACTION: 3/4 + 1/2 =",
       "image": null,
       "options": [
         {
           "key": "A",
-          "text": "−2.5",
+          "text": "4/6",
           "image": null
         },
         {
           "key": "B",
-          "text": "−5/4",
+          "text": "3/2",
           "image": null
         },
         {
           "key": "C",
-          "text": "−1",
+          "text": "5/8",
           "image": null
         },
         {
           "key": "D",
-          "text": "0.6",
+          "text": "5/4",
           "image": null
         },
         {
@@ -1121,66 +624,31 @@
           "image": null
         }
       ],
-      "answer": "E",
-      "explanation": "3x = 5, so x = 5/3."
+      "answer": "D"
     },
     {
-      "id": 14,
-      "prompt": "Which is GREATER than one?",
-      "image": null,
-      "options": [
-        {
-          "key": "F",
-          "text": "1/5 + 3/4",
-          "image": null
-        },
-        {
-          "key": "G",
-          "text": "2/3 + 3/8",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "8/12 + 1/3",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "5/8 + 1/4",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "None of these",
-          "image": null
-        }
-      ],
-      "answer": "G",
-      "explanation": "2/3 + 3/8 = 25/24. F = 19/20, H = exactly 1, J = 7/8."
-    },
-    {
-      "id": 15,
-      "prompt": "What number should replace J in this correct addition example?\n\n```\n  24J4\n+ 2JJ7\n------\n  54J1\n```",
+      "id": 25,
+      "prompt": "A coaching institute charges Rs. 1,500 per month for tuition and a one-time registration fee of Rs. 800. Which equation gives the total cost (C) for m months?",
       "image": null,
       "options": [
         {
           "key": "A",
-          "text": "0",
+          "text": "C = 1500m + 800",
           "image": null
         },
         {
           "key": "B",
-          "text": "6",
+          "text": "C = 800m + 1500",
           "image": null
         },
         {
           "key": "C",
-          "text": "8",
+          "text": "C = (1500 + 800)m",
           "image": null
         },
         {
           "key": "D",
-          "text": "9",
+          "text": "C = 1500m - 800",
           "image": null
         },
         {
@@ -1189,66 +657,31 @@
           "image": null
         }
       ],
-      "answer": "D",
-      "explanation": "2494 + 2997 = 5491."
+      "answer": "A"
     },
     {
-      "id": 16,
-      "prompt": "What number continues this number sequence?\n\n`√100   9   √64   7   ?`",
-      "image": null,
-      "options": [
-        {
-          "key": "F",
-          "text": "5",
-          "image": null
-        },
-        {
-          "key": "G",
-          "text": "√36",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "√49",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "8",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "None of these",
-          "image": null
-        }
-      ],
-      "answer": "G",
-      "explanation": "The sequence is 10, 9, 8, 7, 6."
-    },
-    {
-      "id": 17,
-      "prompt": "What is the SMALLEST number that is exactly divisible by 2, 4, 7, and 21?",
+      "id": 26,
+      "prompt": "A water tank is 3/4 full. After 150 litres are used, it becomes 1/2 full. How much water can the full tank hold?",
       "image": null,
       "options": [
         {
           "key": "A",
-          "text": "1176",
+          "text": "300 litres",
           "image": null
         },
         {
           "key": "B",
-          "text": "168",
+          "text": "450 litres",
           "image": null
         },
         {
           "key": "C",
-          "text": "84",
+          "text": "600 litres",
           "image": null
         },
         {
           "key": "D",
-          "text": "42",
+          "text": "750 litres",
           "image": null
         },
         {
@@ -1257,61 +690,92 @@
           "image": null
         }
       ],
-      "answer": "C",
-      "explanation": ""
+      "answer": "C"
     },
     {
-      "id": 18,
-      "prompt": "What number should replace N in this correct subtraction example?\n\n```\n  3N3N3\n-  3NN3\n-------\n  32700\n```",
-      "image": null,
-      "options": [
-        {
-          "key": "F",
-          "text": "1",
-          "image": null
-        },
-        {
-          "key": "G",
-          "text": "4",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "5",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "6",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "None of these",
-          "image": null
-        }
-      ],
-      "answer": "J",
-      "explanation": "36363 − 3663 = 32700."
-    },
-    {
-      "id": 19,
-      "prompt": "(15/21) / (7/3) =",
+      "id": 27,
+      "prompt": "A train travels at 60 km/h. How long will it take to cover 150 km?",
       "image": null,
       "options": [
         {
           "key": "A",
-          "text": "15/49",
+          "text": "2 hours",
           "image": null
         },
         {
           "key": "B",
-          "text": "5/3",
+          "text": "3 hours",
           "image": null
         },
         {
           "key": "C",
-          "text": "15/7",
+          "text": "3.5 hours",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "4 hours",
+          "image": null
+        },
+        {
+          "key": "E",
+          "text": "None of these",
+          "image": null
+        }
+      ],
+      "answer": "E"
+    },
+    {
+      "id": 28,
+      "prompt": "Rohan earns Rs. 180 per hour. How much will he earn in 7.5 hours?",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Rs. 1,250",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "Rs. 1,300",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "Rs. 1,400",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "Rs. 1,350",
+          "image": null
+        },
+        {
+          "key": "E",
+          "text": "None of these",
+          "image": null
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": 29,
+      "prompt": "The ratio of boys to girls in a class is 3:5. If there are 40 students in total, how many are girls?",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "25",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "20",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "24",
           "image": null
         },
         {
@@ -1325,2173 +789,1183 @@
           "image": null
         }
       ],
-      "answer": "A",
-      "explanation": ""
-    },
-    {
-      "id": 20,
-      "prompt": "What is (84.189 × 1.99) / 6.889 rounded to the nearest whole number?",
-      "image": null,
-      "options": [
-        {
-          "key": "F",
-          "text": "28",
-          "image": null
-        },
-        {
-          "key": "G",
-          "text": "24",
-          "image": null
-        },
-        {
-          "key": "H",
-          "text": "20",
-          "image": null
-        },
-        {
-          "key": "J",
-          "text": "16",
-          "image": null
-        },
-        {
-          "key": "K",
-          "text": "None of these",
-          "image": null
-        }
-      ],
-      "answer": "G",
-      "explanation": "About 167.54 ÷ 6.889 ≈ 24.3."
-    }
-  ],
-  "abstract": [
-    {
-      "id": 1,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_01/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_01/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_01/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_01/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_01/ans_D.png"
-        },
-        {
-          "key": "E",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_01/ans_E.png"
-        }
-      ],
-      "answer": "D",
-      "explanation": null
-    },
-    {
-      "id": 2,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_02/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_02/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_02/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_02/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_02/ans_D.png"
-        },
-        {
-          "key": "K",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_02/ans_E.png"
-        }
-      ],
-      "answer": "K",
-      "explanation": null
-    },
-    {
-      "id": 3,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_03/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_03/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_03/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_03/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_03/ans_D.png"
-        },
-        {
-          "key": "E",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_03/ans_E.png"
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    },
-    {
-      "id": 4,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_04/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_04/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_04/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_04/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_04/ans_D.png"
-        },
-        {
-          "key": "K",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_04/ans_E.png"
-        }
-      ],
-      "answer": "G",
-      "explanation": null
-    },
-    {
-      "id": 5,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_05/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_05/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_05/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_05/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_05/ans_D.png"
-        },
-        {
-          "key": "E",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_05/ans_E.png"
-        }
-      ],
-      "answer": "C",
-      "explanation": null
-    },
-    {
-      "id": 6,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_06/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_06/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_06/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_06/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_06/ans_D.png"
-        },
-        {
-          "key": "K",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_06/ans_E.png"
-        }
-      ],
-      "answer": "F",
-      "explanation": null
-    },
-    {
-      "id": 7,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_07/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_07/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_07/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_07/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_07/ans_D.png"
-        },
-        {
-          "key": "E",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_07/ans_E.png"
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    },
-    {
-      "id": 8,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_08/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_08/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_08/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_08/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_08/ans_D.png"
-        },
-        {
-          "key": "K",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_08/ans_E.png"
-        }
-      ],
-      "answer": "G",
-      "explanation": null
-    },
-    {
-      "id": 9,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_09/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_09/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_09/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_09/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_09/ans_D.png"
-        },
-        {
-          "key": "E",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_09/ans_E.png"
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    },
-    {
-      "id": 10,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_10/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_10/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_10/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_10/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_10/ans_D.png"
-        },
-        {
-          "key": "K",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_10/ans_E.png"
-        }
-      ],
-      "answer": "H",
-      "explanation": null
-    },
-    {
-      "id": 11,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_11/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_11/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_11/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_11/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_11/ans_D.png"
-        },
-        {
-          "key": "E",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_11/ans_E.png"
-        }
-      ],
-      "answer": "E",
-      "explanation": null
-    },
-    {
-      "id": 12,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_12/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_12/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_12/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_12/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_12/ans_D.png"
-        },
-        {
-          "key": "K",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_12/ans_E.png"
-        }
-      ],
-      "answer": "F",
-      "explanation": null
-    },
-    {
-      "id": 13,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_13/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_13/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_13/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_13/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_13/ans_D.png"
-        },
-        {
-          "key": "E",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_13/ans_E.png"
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    },
-    {
-      "id": 14,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_14/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_14/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_14/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_14/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_14/ans_D.png"
-        },
-        {
-          "key": "K",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_14/ans_E.png"
-        }
-      ],
-      "answer": "H",
-      "explanation": null
-    },
-    {
-      "id": 15,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_15/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_15/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_15/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_15/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_15/ans_D.png"
-        },
-        {
-          "key": "E",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_15/ans_E.png"
-        }
-      ],
-      "answer": "D",
-      "explanation": null
-    },
-    {
-      "id": 16,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_16/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_16/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_16/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_16/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_16/ans_D.png"
-        },
-        {
-          "key": "K",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_16/ans_E.png"
-        }
-      ],
-      "answer": "K",
-      "explanation": null
-    },
-    {
-      "id": 17,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_17/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_17/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_17/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_17/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_17/ans_D.png"
-        },
-        {
-          "key": "E",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_17/ans_E.png"
-        }
-      ],
-      "answer": "C",
-      "explanation": null
-    },
-    {
-      "id": 18,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_18/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_18/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_18/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_18/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_18/ans_D.png"
-        },
-        {
-          "key": "K",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_18/ans_E.png"
-        }
-      ],
-      "answer": "K",
-      "explanation": null
-    },
-    {
-      "id": 19,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_19/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_19/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_19/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_19/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_19/ans_D.png"
-        },
-        {
-          "key": "E",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_19/ans_E.png"
-        }
-      ],
-      "answer": "C",
-      "explanation": null
-    },
-    {
-      "id": 20,
-      "prompt": "Which of the answer figures comes next in the problem figures series?",
-      "image": "/media/aptitude/abstract_reasoning/question_20/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_20/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_20/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_20/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_20/ans_D.png"
-        },
-        {
-          "key": "K",
-          "text": null,
-          "image": "/media/aptitude/abstract_reasoning/question_20/ans_E.png"
-        }
-      ],
-      "answer": "H",
-      "explanation": null
-    }
-  ],
-  "spatial": [
-    {
-      "id": 1,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_01/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_01/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_01/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_01/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_01/ans_D.png"
-        }
-      ],
-      "answer": "D",
-      "explanation": null
-    },
-    {
-      "id": 2,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_02/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_02/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_02/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_02/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_02/ans_D.png"
-        }
-      ],
-      "answer": "H",
-      "explanation": null
-    },
-    {
-      "id": 3,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_03/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_03/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_03/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_03/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_03/ans_D.png"
-        }
-      ],
-      "answer": "C",
-      "explanation": null
-    },
-    {
-      "id": 4,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_04/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_04/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_04/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_04/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_04/ans_D.png"
-        }
-      ],
-      "answer": "G",
-      "explanation": null
-    },
-    {
-      "id": 5,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_05/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_05/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_05/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_05/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_05/ans_D.png"
-        }
-      ],
-      "answer": "A",
-      "explanation": null
-    },
-    {
-      "id": 6,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_06/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_06/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_06/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_06/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_06/ans_D.png"
-        }
-      ],
-      "answer": "F",
-      "explanation": null
-    },
-    {
-      "id": 7,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_07/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_07/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_07/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_07/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_07/ans_D.png"
-        }
-      ],
-      "answer": "D",
-      "explanation": null
-    },
-    {
-      "id": 8,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_08/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_08/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_08/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_08/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_08/ans_D.png"
-        }
-      ],
-      "answer": "G",
-      "explanation": null
-    },
-    {
-      "id": 9,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_09/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_09/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_09/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_09/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_09/ans_D.png"
-        }
-      ],
-      "answer": "D",
-      "explanation": null
-    },
-    {
-      "id": 10,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_10/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_10/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_10/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_10/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_10/ans_D.png"
-        }
-      ],
-      "answer": "J",
-      "explanation": null
-    },
-    {
-      "id": 11,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_11/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_11/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_11/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_11/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_11/ans_D.png"
-        }
-      ],
-      "answer": "A",
-      "explanation": null
-    },
-    {
-      "id": 12,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_12/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_12/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_12/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_12/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_12/ans_D.png"
-        }
-      ],
-      "answer": "H",
-      "explanation": null
-    },
-    {
-      "id": 13,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_13/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_13/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_13/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_13/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_13/ans_D.png"
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    },
-    {
-      "id": 14,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_14/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_14/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_14/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_14/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_14/ans_D.png"
-        }
-      ],
-      "answer": "J",
-      "explanation": null
-    },
-    {
-      "id": 15,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_15/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_15/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_15/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_15/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_15/ans_D.png"
-        }
-      ],
-      "answer": "A",
-      "explanation": null
-    },
-    {
-      "id": 16,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_16/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_16/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_16/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_16/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_16/ans_D.png"
-        }
-      ],
-      "answer": "F",
-      "explanation": null
-    },
-    {
-      "id": 17,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_17/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_17/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_17/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_17/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_17/ans_D.png"
-        }
-      ],
-      "answer": "A",
-      "explanation": null
-    },
-    {
-      "id": 18,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_18/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_18/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_18/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_18/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_18/ans_D.png"
-        }
-      ],
-      "answer": "H",
-      "explanation": null
-    },
-    {
-      "id": 19,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_19/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_19/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_19/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_19/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_19/ans_D.png"
-        }
-      ],
-      "answer": "D",
-      "explanation": null
-    },
-    {
-      "id": 20,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_20/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_20/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_20/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_20/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_20/ans_D.png"
-        }
-      ],
-      "answer": "F",
-      "explanation": null
-    },
-    {
-      "id": 21,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_21/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_21/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_21/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_21/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_21/ans_D.png"
-        }
-      ],
-      "answer": "C",
-      "explanation": null
-    },
-    {
-      "id": 22,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_22/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_22/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_22/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_22/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_22/ans_D.png"
-        }
-      ],
-      "answer": "J",
-      "explanation": null
-    },
-    {
-      "id": 23,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_23/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_23/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_23/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_23/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_23/ans_D.png"
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    },
-    {
-      "id": 24,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_24/question.png",
-      "options": [
-        {
-          "key": "F",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_24/ans_A.png"
-        },
-        {
-          "key": "G",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_24/ans_B.png"
-        },
-        {
-          "key": "H",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_24/ans_C.png"
-        },
-        {
-          "key": "J",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_24/ans_D.png"
-        }
-      ],
-      "answer": "J",
-      "explanation": null
-    },
-    {
-      "id": 25,
-      "prompt": "Which of these 3D folded figures can be made from the unfolded pattern?",
-      "image": "/media/aptitude/spatial_reasoning/question_25/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_25/ans_A.png"
-        },
-        {
-          "key": "B",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_25/ans_B.png"
-        },
-        {
-          "key": "C",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_25/ans_C.png"
-        },
-        {
-          "key": "D",
-          "text": null,
-          "image": "/media/aptitude/spatial_reasoning/question_25/ans_D.png"
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    }
-  ],
-  "mechanical": [
-    {
-      "id": 1,
-      "prompt": "Which hammock can hold more weight? (If no difference, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_01/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Hammock A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Hammock B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If no difference, mark C",
-          "image": null
-        }
-      ],
-      "answer": "A",
-      "explanation": null
-    },
-    {
-      "id": 2,
-      "prompt": "Which doorstop is more likely to slip? (If no difference, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_02/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Doorstop A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Doorstop B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If no difference, mark C",
-          "image": null
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    },
-    {
-      "id": 3,
-      "prompt": "Which weight will be lifted more easily? (If no difference, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_03/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "System A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "System B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If no difference, mark C",
-          "image": null
-        }
-      ],
-      "answer": "A",
-      "explanation": null
-    },
-    {
-      "id": 4,
-      "prompt": "Which person can see the other person in the mirror? (If both, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_04/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Person A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Person B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If both, mark C",
-          "image": null
-        }
-      ],
-      "answer": "C",
-      "explanation": null
-    },
-    {
-      "id": 5,
-      "prompt": "If shaft \"Y\" is turning in the direction shown, in which direction will gear \"X\" turn? (If either, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_05/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Direction A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Direction B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If either, mark C",
-          "image": null
-        }
-      ],
-      "answer": "A",
-      "explanation": null
-    },
-    {
-      "id": 6,
-      "prompt": "Which picture shows how the bulb should be connected to the battery for the bulb to light?",
-      "image": "/media/aptitude/mechanical_reasoning/question_06/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Connection A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Connection B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "Connection C",
-          "image": null
-        }
-      ],
-      "answer": "C",
-      "explanation": null
-    },
-    {
-      "id": 7,
-      "prompt": "Which box can be pushed further without hitting the floor? (If no difference, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_07/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Box A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Box B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If no difference, mark C",
-          "image": null
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    },
-    {
-      "id": 8,
-      "prompt": "To unwind the ropes, in which direction should the board be turned? (If either, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_08/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Direction A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Direction B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If either, mark C",
-          "image": null
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    },
-    {
-      "id": 9,
-      "prompt": "When struck, which drum will make a higher-pitched sound? (If no difference, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_09/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Drum A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Drum B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If no difference, mark C",
-          "image": null
-        }
-      ],
-      "answer": "A",
-      "explanation": null
-    },
-    {
-      "id": 10,
-      "prompt": "When the handle is moved in the direction shown, in which direction will gear \"X\" turn? (If back and forth in both directions, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_10/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Direction A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Direction B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If back and forth in both directions, mark C",
-          "image": null
-        }
-      ],
-      "answer": "A",
-      "explanation": null
-    },
-    {
-      "id": 11,
-      "prompt": "With which nutcracker can a nut be cracked more easily? (If no difference, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_11/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Nutcracker A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Nutcracker B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If no difference, mark C",
-          "image": null
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    },
-    {
-      "id": 12,
-      "prompt": "The trolley has just been moving in which direction? (If either, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_12/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Direction A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Direction B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If either, mark C",
-          "image": null
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    },
-    {
-      "id": 13,
-      "prompt": "When shaft \"X\" turns in the direction shown, which way will the fan blades turn? (If either, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_13/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Direction A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Direction B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If either, mark C",
-          "image": null
-        }
-      ],
-      "answer": "A",
-      "explanation": null
-    },
-    {
-      "id": 14,
-      "prompt": "If only the right oar of the boat is pulled, in which direction will the boat move?",
-      "image": "/media/aptitude/mechanical_reasoning/question_14/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Direction A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Direction B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "Direction C",
-          "image": null
-        }
-      ],
-      "answer": "C",
-      "explanation": null
-    },
-    {
-      "id": 15,
-      "prompt": "If the person does not grip the sander firmly, in which direction will it move? (If back and forth in both directions, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_15/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Direction A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Direction B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If back and forth in both directions, mark C",
-          "image": null
-        }
-      ],
-      "answer": "A",
-      "explanation": null
-    },
-    {
-      "id": 16,
-      "prompt": "The trains are moving in the same direction that the wind is blowing. Which picture shows that the wind is blowing faster than the train is moving? (If neither, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_16/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Train A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Train B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If neither, mark C",
-          "image": null
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    },
-    {
-      "id": 17,
-      "prompt": "Which pulley system allows the crossbar to slide in the direction of the arrow? (If neither, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_17/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "System A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "System B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If neither, mark C",
-          "image": null
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    },
-    {
-      "id": 18,
-      "prompt": "If gear \"X\" makes only one complete turn, gear \"Y\" will make —",
-      "image": "/media/aptitude/mechanical_reasoning/question_18/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "two complete turns",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "one-half turn",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "one complete turn",
-          "image": null
-        }
-      ],
-      "answer": "C",
-      "explanation": null
-    },
-    {
-      "id": 19,
-      "prompt": "Which drain is less likely to leak? (If no difference, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_19/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Drain A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Drain B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If no difference, mark C",
-          "image": null
-        }
-      ],
-      "answer": "A",
-      "explanation": null
-    },
-    {
-      "id": 20,
-      "prompt": "When the car moves at a constant speed, which pair of wheels will spin faster? (If no difference, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_20/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Wheels A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Wheels B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If no difference, mark C",
-          "image": null
-        }
-      ],
-      "answer": "C",
-      "explanation": null
-    },
-    {
-      "id": 21,
-      "prompt": "When the ball is dropped, at which point will it be moving faster? (If no difference, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_21/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Point A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Point B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If no difference, mark C",
-          "image": null
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    },
-    {
-      "id": 22,
-      "prompt": "In which group will all three magnets pull together?",
-      "image": "/media/aptitude/mechanical_reasoning/question_22/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Group A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Group B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "Group C",
-          "image": null
-        }
-      ],
-      "answer": "A",
-      "explanation": null
-    },
-    {
-      "id": 23,
-      "prompt": "Which tug boat will get its barge through the canal more easily? (If no difference, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_23/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Tug A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Tug B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If no difference, mark C",
-          "image": null
-        }
-      ],
-      "answer": "A",
-      "explanation": null
-    },
-    {
-      "id": 24,
-      "prompt": "Which bulb can continue to glow when the switch is opened? (If neither, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_24/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Bulb A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Bulb B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If neither, mark C",
-          "image": null
-        }
-      ],
-      "answer": "C",
-      "explanation": null
-    },
-    {
-      "id": 25,
-      "prompt": "If the belt is moving, which shaft will turn faster? (If no difference, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_25/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Shaft A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Shaft B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If no difference, mark C",
-          "image": null
-        }
-      ],
-      "answer": "A",
-      "explanation": null
-    },
-    {
-      "id": 26,
-      "prompt": "As the person approaches the wall, in which direction will the top of her shadow move? (If neither, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_26/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Direction A (Up)",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Direction B (Down)",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If neither, mark C",
-          "image": null
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    },
-    {
-      "id": 27,
-      "prompt": "If both objects are pushed, which one will roll in circles? (If both, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_27/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Object A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Object B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If both, mark C",
-          "image": null
-        }
-      ],
-      "answer": "C",
-      "explanation": null
-    },
-    {
-      "id": 28,
-      "prompt": "Which wooden joint will be harder to pull apart? (If no difference, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_28/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Joint A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Joint B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If no difference, mark C",
-          "image": null
-        }
-      ],
-      "answer": "B",
-      "explanation": null
-    },
-    {
-      "id": 29,
-      "prompt": "When the handle is pushed down, in which direction will the wheel turn? (If up and down in both directions, mark C.)",
-      "image": "/media/aptitude/mechanical_reasoning/question_29/question.png",
-      "options": [
-        {
-          "key": "A",
-          "text": "Direction A",
-          "image": null
-        },
-        {
-          "key": "B",
-          "text": "Direction B",
-          "image": null
-        },
-        {
-          "key": "C",
-          "text": "If up and down in both directions, mark C",
-          "image": null
-        }
-      ],
-      "answer": "A",
-      "explanation": null
+      "answer": "A"
     },
     {
       "id": 30,
-      "prompt": "What will happen to the balloon as it rises to the surface?",
-      "image": "/media/aptitude/mechanical_reasoning/question_30/question.png",
+      "prompt": "Reading: \"The school lab will remain closed on Tuesday for equipment checks. Students in the morning batch may use the library computer room instead, provided they submit their roll numbers to the librarian.\" Who is allowed to use the library computer room on Tuesday?",
+      "image": null,
       "options": [
         {
           "key": "A",
-          "text": "It will become larger.",
+          "text": "Any student who submits a roll number",
           "image": null
         },
         {
           "key": "B",
-          "text": "It will become smaller.",
+          "text": "Morning batch students who submit their roll numbers",
           "image": null
         },
         {
           "key": "C",
-          "text": "It will stay the same size.",
+          "text": "Afternoon batch students needing equipment checks",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "Only students working on lab experiments",
           "image": null
         }
       ],
-      "answer": "A",
-      "explanation": null
+      "answer": "B"
+    },
+    {
+      "id": 31,
+      "prompt": "Reading: \"Unlike traditional paper records that take days to search, digital databases allow hospitals to locate patient histories in seconds.\" What is the main advantage of digital databases mentioned?",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "They are cheaper than paper",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "They completely prevent medical errors",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "They make finding information much faster",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "They require fewer doctors",
+          "image": null
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": 32,
+      "prompt": "Reading: \"Solar panels generate more electricity during clear summer afternoons than on cloudy winter mornings, though modern batteries help store excess power for night use.\" Why are modern batteries useful here?",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "They stop clouds from forming",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "They make afternoons longer",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "They replace solar panels in summer",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "They store extra power for later use",
+          "image": null
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": 33,
+      "prompt": "Vocabulary: Find the two words most nearly SAME or OPPOSITE in meaning: a. brief b. loud c. short d. rough",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "a-c",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "a-b",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "b-d",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "c-d",
+          "image": null
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 34,
+      "prompt": "Vocabulary: Find the two words most nearly SAME or OPPOSITE in meaning: a. expand b. dull c. shrink d. heavy",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "a-b",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "b-c",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "a-c",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "b-d",
+          "image": null
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": 35,
+      "prompt": "Vocabulary: Find the two words most nearly SAME or OPPOSITE in meaning: a. vacant b. polite c. empty d. early",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "a-b",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "b-d",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "c-d",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "a-c",
+          "image": null
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": 36,
+      "prompt": "Grammar: Choose the clearest, grammatically correct sentence:",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Even though it was raining heavily, the match continued.",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "Although it was raining heavily, but the match continued.",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "Raining heavily it was, yet continued the match.",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "The match continued because it was raining heavily.",
+          "image": null
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 37,
+      "prompt": "Grammar: Fill in the blank for a formal email: \"I am writing to ______ about the status of my scholarship application.\"",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "poke",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "chat",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "inquire",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "tell",
+          "image": null
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": 38,
+      "prompt": "Grammar: Choose the best way to combine these sentences: \"Priya finished her project early. She helped her classmates.\"",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Priya finished her project early, but she helped her classmates.",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "Priya finished her project early although she helped her classmates.",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "Because she helped her classmates, Priya finished her project early.",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "Priya finished her project early, so she helped her classmates.",
+          "image": null
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": 39,
+      "prompt": "Grammar: Choose the most concise and clear phrasing:",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Due to the fact that there was heavy traffic, we arrived late.",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "Because of heavy traffic, we arrived late.",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "Owing to the reason of heavy traffic, we were late to arrive.",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "On account of heavy traffic being present, we arrived late.",
+          "image": null
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": 40,
+      "prompt": "Grammar: Which word best completes this formal sentence? \"The manager requested a ______ summary of the monthly sales report.\"",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "concise",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "messy",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "tiny",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "noisy",
+          "image": null
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 41,
+      "prompt": "Grammar: Identify the grammatically correct sentence:",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Neither of the students have submitted their form.",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "Neither of the student have submitted their form.",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "Neither of the students has submitted their form.",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "Neither of the students are submitting their form.",
+          "image": null
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": 42,
+      "prompt": null,
+      "image": "/media/aptitude/q42.png",
+      "options": [
+        {
+          "key": "A",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": null,
+          "image": null
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": 43,
+      "prompt": null,
+      "image": "/media/aptitude/q43.png",
+      "options": [
+        {
+          "key": "A",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": null,
+          "image": null
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": 44,
+      "prompt": null,
+      "image": "/media/aptitude/q44.png",
+      "options": [
+        {
+          "key": "A",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": null,
+          "image": null
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 45,
+      "prompt": null,
+      "image": "/media/aptitude/q45.png",
+      "options": [
+        {
+          "key": "A",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": null,
+          "image": null
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": 46,
+      "prompt": null,
+      "image": "/media/aptitude/q46.png",
+      "options": [
+        {
+          "key": "A",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": null,
+          "image": null
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": 47,
+      "prompt": null,
+      "image": "/media/aptitude/q47.png",
+      "options": [
+        {
+          "key": "A",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": null,
+          "image": null
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": 48,
+      "prompt": null,
+      "image": "/media/aptitude/q48.png",
+      "options": [
+        {
+          "key": "A",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": null,
+          "image": null
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 49,
+      "prompt": null,
+      "image": "/media/aptitude/q49.png",
+      "options": [
+        {
+          "key": "A",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": null,
+          "image": null
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": 50,
+      "prompt": null,
+      "image": "/media/aptitude/q50.png",
+      "options": [
+        {
+          "key": "A",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": null,
+          "image": null
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 51,
+      "prompt": null,
+      "image": "/media/aptitude/q51.png",
+      "options": [
+        {
+          "key": "A",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": null,
+          "image": null
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": 52,
+      "prompt": null,
+      "image": "/media/aptitude/q52.png",
+      "options": [
+        {
+          "key": "A",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": null,
+          "image": null
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 53,
+      "prompt": null,
+      "image": "/media/aptitude/q53.png",
+      "options": [
+        {
+          "key": "A",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": null,
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": null,
+          "image": null
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": 54,
+      "prompt": "Deductive: \"All engineering students take Physics lab. No student in Physics lab may skip safety briefing.\" Rohan is an engineering student. Which must be true?",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Rohan cannot skip the safety briefing",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "Rohan enjoys Physics",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "Rohan is in first year",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "Only engineers attend the briefing",
+          "image": null
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 55,
+      "prompt": "Deductive: \"All boxes with a red dot contain glass. Box X does not contain glass.\" Therefore:",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Box X has a red dot",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "Box X is empty",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "Box X is plastic",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "Box X does not have a red dot",
+          "image": null
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": 56,
+      "prompt": "Deductive: \"If a website is down, students cannot log in. Students are currently logging in.\" Therefore:",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "The website is down",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "The website is not down",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "Students have bad internet",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "The server crashed yesterday",
+          "image": null
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": 57,
+      "prompt": "Deductive: \"Every manager in this company has an ID badge. Amit is a manager.\" Therefore:",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Amit works in HR",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "Everyone with an ID badge is a manager",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "Amit has an ID badge",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "Amit joined last month",
+          "image": null
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": 58,
+      "prompt": "Deductive: \"No reptiles are warm-blooded. All snakes are reptiles.\" Therefore:",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "No snakes are warm-blooded",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "Some snakes are warm-blooded",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "All warm-blooded animals are snakes",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "Snakes live in water",
+          "image": null
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 59,
+      "prompt": "Inductive: Find the next number in the series: 3, 6, 12, 24, ___",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "36",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "42",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "54",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "48",
+          "image": null
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": 60,
+      "prompt": "Inductive: Find the next pattern: A2B, C4D, E6F, ___",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "G8H",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "G7H",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "F8G",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "H8I",
+          "image": null
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 61,
+      "prompt": "Inductive: Find the next number in the series: 2, 5, 10, 17, 26, ___",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "35",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "36",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "37",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "38",
+          "image": null
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": 62,
+      "prompt": "Inductive: Find the next letter: Z, X, V, T, R, ___",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Q",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "P",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "O",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "N",
+          "image": null
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": 63,
+      "prompt": "Inductive: Find the missing number: 5, 10, 8, 16, 14, 28, ___",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "30",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "32",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "56",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "26",
+          "image": null
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": 64,
+      "prompt": "Information Ordering: Four tasks (P, Q, R, S) must be scheduled one per slot from 1 to 4:\nRules: P must finish before Q. R must be immediately after Q. S cannot be in slot 1.\nWhich order is valid from slot 1 to slot 4?",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "S, P, Q, R",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "P, Q, R, S",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "P, R, Q, S",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "Q, R, P, S",
+          "image": null
+        }
+      ],
+      "answer": "B"
+    },
+    {
+      "id": 65,
+      "prompt": "Information Ordering: Five files (M, N, O, P, Q) are lined up left to right:\nRules: M is to the left of N. O is directly between N and P. Q is at the far left end.\nWhich file is fourth from the left?",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "M",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "N",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "P",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "O",
+          "image": null
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": 66,
+      "prompt": "Information Ordering: Three alarms (Red, Blue, Green) ring in sequence from first to third.\nRules: Green rings second. Blue does not ring first.\nWhich order from first to third is valid?",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Red, Green, Blue",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "Blue, Green, Red",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "Green, Red, Blue",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "Red, Blue, Green",
+          "image": null
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 67,
+      "prompt": "Information Ordering: Arrange these four codes by applying two rules in order:\nRule 1: Lower letter first (A before B before C). Rule 2: If letters match, higher number first.\nCodes: (1) B4 (2) A2 (3) B9 (4) A7",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "2, 4, 3, 1",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "4, 2, 1, 3",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "4, 2, 3, 1",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "3, 1, 4, 2",
+          "image": null
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": 68,
+      "prompt": "Category Flexibility: Four cards are labeled: [2-Red] [5-Red] [4-Blue] [7-Blue].\nFirst, sort them into two groups by COLOR. Next, ignore color and re-sort them into two groups by EVEN vs ODD.\nWhich two cards stay in the SAME group as each other only in the FIRST sort?",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "2-Red and 4-Blue",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "5-Red and 7-Blue",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "2-Red and 5-Red",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "None of the cards",
+          "image": null
+        }
+      ],
+      "answer": "C"
+    },
+    {
+      "id": 69,
+      "prompt": "Category Flexibility: Consider the list: [Square] [Triangle] [Circle] [Cube].\nSorted by NUMBER OF CORNERS, Square and Cube are grouped together (more than 3). Now re-sort by FLAT (2D) vs SOLID (3D). Which item moves into a group by itself?",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Cube",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "Circle",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "Square",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "Triangle",
+          "image": null
+        }
+      ],
+      "answer": "A"
+    },
+    {
+      "id": 70,
+      "prompt": "Category Flexibility: Four students are listed as: (Name, Subject, Year):\nAnil (Math, Y1), Bina (Bio, Y2), Charu (Math, Y2), Dev (Bio, Y1).\nWhen you switch from grouping by SUBJECT to grouping by YEAR, who is paired with Anil in the second grouping?",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "Bina",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "Charu",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "Both Charu and Dev",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "Dev",
+          "image": null
+        }
+      ],
+      "answer": "D"
+    },
+    {
+      "id": 71,
+      "prompt": "Category Flexibility: Sort these words: MAP, PAN, TAP, PEN.\nFirst rule: group by VOWEL (A vs E). Second rule: group by LAST LETTER (P vs N).\nWhich word is in the SAME group as MAP under the first rule, and ALSO under the second rule?",
+      "image": null,
+      "options": [
+        {
+          "key": "A",
+          "text": "PAN",
+          "image": null
+        },
+        {
+          "key": "B",
+          "text": "TAP",
+          "image": null
+        },
+        {
+          "key": "C",
+          "text": "PEN",
+          "image": null
+        },
+        {
+          "key": "D",
+          "text": "None of them",
+          "image": null
+        }
+      ],
+      "answer": "B"
     }
   ]
 }

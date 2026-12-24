@@ -61,6 +61,8 @@ model Room {
   code                  String        @unique
   name                  String
   className             String?
+  /// School name, printed in the Excel export (School_Name).
+  school                String?
   counsellorId          String
   counsellor            User          @relation(fields: [counsellorId], references: [id], onDelete: Cascade)
   /// Instrument ids from src/instruments/catalog.ts, in the order students see them.
@@ -86,6 +88,8 @@ model Participant {
   className   String?
   age         Int?
   gender      String?
+  /// Stream the student is in, if any (Science, Commerce, Arts, General, None). Exported as Stream_If_Any.
+  stream      String?
   sessionHash String?   @unique
   joinedAt    DateTime  @default(now())
   lastSeenAt  DateTime  @default(now())

@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { INSTRUMENT_IDS } from '@/instruments/catalog';
 import { GENDERS } from './genders';
+import { STREAMS } from './streams';
 
 const trimmed = (max: number) => z.string().trim().min(1, 'Required').max(max, `Keep it under ${max} characters`);
 const optionalText = (max: number) =>
@@ -17,6 +18,7 @@ export const joinSchema = z.object({
   className: trimmed(40),
   age: z.coerce.number({ error: 'Enter your age' }).int('Enter your age in years').min(8, 'Enter your age in years').max(40, 'Enter your age in years'),
   gender: z.enum(GENDERS, { error: 'Choose one' }),
+  stream: z.enum(STREAMS, { error: 'Choose one' }),
 });
 
 export const loginSchema = z.object({
@@ -27,6 +29,7 @@ export const loginSchema = z.object({
 export const roomSchema = z.object({
   name: trimmed(100),
   className: optionalText(60),
+  school: optionalText(120),
   instruments: z.array(z.enum(INSTRUMENT_IDS)).min(1, 'Pick at least one assessment'),
   capacity: z
     .string()

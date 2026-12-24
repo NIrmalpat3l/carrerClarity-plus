@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { aptitudeBand, buildReport, joinList, personalityBand, ppsBand, riasecLevel, streamEngine, type ReportInput } from './build';
+import { buildReport, joinList, personalityBand, ppsBand, riasecLevel, streamEngine, type ReportInput } from './build';
 
-// Scores behind docs/sample_report.pdf (the workbooks' Score_Tester examples).
-const aptitude = { verbal: 17, numerical: 19, abstract: 10, mechanical: 6, spatial: 22 };
+// Career Clarity Plus Aptitude Test raw scores (out of 17, 12, 12, 12, 18).
+const aptitude = { perceptual: 12, numerical: 9, verbal: 10, spatial: 6, abstract: 14 };
+// DAT scores behind docs/sample_report.pdf, for the stream engine (the workbooks' Score_Tester examples).
+const datAptitude = { verbal: 17, numerical: 19, abstract: 10, mechanical: 6, spatial: 22 };
 const interest = { A: 21, B: 32, C: 34, D: 12, E: 21, F: 15, G: 23 };
 const personality = {
   ACH: 26, DEF: 20, ORD: 14, EXH: 8, AUT: 21, AFF: 7, INT: 25, SUC: 3, DOM: 15, ABA: 6, NUR: 12, CHG: 13, END: 16, HET: 9, AGG: 2,
@@ -20,37 +22,25 @@ describe('joinList', () => {
 });
 
 describe('aptitude', () => {
-  it('bands follow the scoring table, with 0 as Low', () => {
-    expect(aptitudeBand('verbal', 0)).toBe('Low');
-    expect(aptitudeBand('verbal', 2)).toBe('Low');
-    expect(aptitudeBand('verbal', 14)).toBe('Average');
-    expect(aptitudeBand('verbal', 18)).toBe('Above Average');
-    expect(aptitudeBand('spatial', 23)).toBe('Above Average');
-    expect(aptitudeBand('mechanical', 27)).toBe('High');
-    expect(() => aptitudeBand('verbal', 21)).toThrow();
-  });
-
-  it('matches the sample report', () => {
+  it('shows raw scores for the five domains, without bands until norms exist', () => {
     const s = section('aptitude');
-    expect(s.profile.map((r) => `${r.name}: ${r.label}`)).toEqual([
-      'Verbal Reasoning: Above Average',
-      'Numerical Reasoning: High',
-      'Abstract Reasoning: Average',
-      'Mechanical Reasoning: Below Average',
-      'Spatial Reasoning: Above Average',
+    expect(s.profile.map((r) => `${r.name} ${r.score}/${r.max} ${r.label}`)).toEqual([
+      'Perceptual Speed 12/17 null',
+      'Numerical Ability 9/12 null',
+      'Verbal Ability 10/12 null',
+      'Spatial Ability 6/12 null',
+      'Abstract Reasoning 14/18 null',
     ]);
-    expect(s.profile[0].bar).toBeCloseTo(0.85);
-    expect(s.summary.map((l) => `${l.lead} ${l.text}`)).toEqual([
-      'Your key strengths: Numerical Reasoning, Verbal Reasoning and Spatial Reasoning.',
-      'Areas to build: Mechanical Reasoning. The next pages explain what each area means for you.',
-    ]);
-    expect(s.cards[1].forYou).toBe('Your score is high, so tasks involving numbers, data, maths and logic are likely to come very naturally to you.');
+    expect(s.profile[1].bar).toBeCloseTo(0.75);
+    expect(s.cards).toEqual([]);
+    expect(s.howToRead).toMatch(/^This test looks at 5 aptitude areas/);
   });
 
-  it('says so when nothing stands out', () => {
-    const s = section('aptitude', { ...full, aptitude: { verbal: 10, numerical: 10, abstract: 10, mechanical: 15, spatial: 10 } });
-    expect(s.summary[0].text).toMatch(/^None of the five areas is above average yet/);
-    expect(s.summary[1].text).toMatch(/^None of the five areas is below average/);
+  it('lists unfinished sections as missing and rejects impossible scores', () => {
+    const r = buildReport({ ...full, aptitude: { perceptual: 3 } });
+    expect(r.sections[0].profile).toHaveLength(1);
+    expect(r.missing.slice(0, 4)).toEqual(['Numerical Ability', 'Verbal Ability', 'Spatial Ability', 'Abstract Reasoning']);
+    expect(() => buildReport({ ...full, aptitude: { numerical: 13 } })).toThrow();
   });
 });
 
@@ -101,7 +91,7 @@ describe('personality', () => {
 });
 
 describe('stream engine', () => {
-  const r = streamEngine({ aptitude, interest, personality });
+  const r = streamEngine({ aptitude: datAptitude, interest, personality });
   const fit = (name: string) => r.fits.find((f) => f.name === name)!;
 
   it('computes fit scores by hand-checked arithmetic', () => {
@@ -131,7 +121,7 @@ describe('stream engine', () => {
 
   it('applies the numerical gate', () => {
     // Numerical Low caps both Maths streams at Moderate (59).
-    const g = streamEngine({ aptitude: { ...aptitude, numerical: 1 }, interest, personality });
+    const g = streamEngine({ aptitude: { ...datAptitude, numerical: 1 }, interest, personality });
     const sm = g.fits.find((f) => f.name === 'Science with Maths')!;
     expect(sm.finalFit).toBeLessThanOrEqual(59);
     expect(sm.capApplied || sm.rawFit <= 59).toBe(true);
@@ -154,8 +144,12 @@ describe('whole report', () => {
     expect(r.counsellor.release).toBe('HOLD - counsellor review needed');
   });
 
-  it('notes borderline interests and leaves out the stream until every test is done', () => {
-    expect(buildReport(full).counsellor.release).toBe('OK to release, with counsellor note');
+  it('leaves out the stream recommendation until the new aptitude test has stream rules', () => {
+    const r = buildReport(full);
+    expect(r.stream).toBeNull();
+    expect(r.sections.map((s) => s.id)).not.toContain('stream');
+    expect(r.counsellor.release).toBe('OK to release');
+    expect(r.counsellor.notes.some((n) => n.text.startsWith('No stream recommendation'))).toBe(true);
     const partial = buildReport({ ...full, interest: null });
     expect(partial.sections.map((s) => s.id)).toEqual(['aptitude', 'personality']);
     expect(partial.stream).toBeNull();
@@ -175,7 +169,7 @@ describe('career interest schedule (RIASEC)', () => {
 
   it('gives the Holland code and explains the top three types', () => {
     const r = buildReport({ ...full, riasec });
-    expect(r.sections.map((x) => x.id)).toEqual(['aptitude', 'interest', 'riasec', 'personality', 'stream']);
+    expect(r.sections.map((x) => x.id)).toEqual(['aptitude', 'interest', 'riasec', 'personality']);
     const s = r.sections.find((x) => x.id === 'riasec')!;
     expect(s.summary[0]).toEqual({ lead: 'Your Holland code:', text: 'I-A-E (Investigative, Artistic and Enterprising). The next page explains each of these.' });
     expect(s.profile.map((p) => `${p.name} ${p.score} ${p.label}${p.highlight ? ' *' : ''}`)).toEqual([
@@ -210,7 +204,7 @@ describe('personal preference schedule (PPS)', () => {
 
   it('reports all 15 styles, with Assertiveness in place of Aggression', () => {
     const r = buildReport({ ...full, pps });
-    expect(r.sections.map((x) => x.id)).toEqual(['aptitude', 'interest', 'personality', 'pps', 'stream']);
+    expect(r.sections.map((x) => x.id)).toEqual(['aptitude', 'interest', 'personality', 'pps']);
     const s = r.sections.find((x) => x.id === 'pps')!;
     expect(s.profile).toHaveLength(15);
     expect(s.profile.at(-1)).toMatchObject({ name: 'Assertiveness', score: 10, max: 14, label: 'Above Average' });

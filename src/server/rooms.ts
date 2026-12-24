@@ -7,6 +7,7 @@ import { db } from './db';
 export interface RoomInput {
   name: string;
   className: string | null;
+  school: string | null;
   instruments: InstrumentId[];
   capacity: number | null;
   closesAt: Date | null;

@@ -1,6 +1,5 @@
 import 'server-only';
-import { aptitudeBand } from '@/report/build';
-import { getMeta, type AptitudeSubtest, type InstrumentId } from './catalog';
+import { getMeta, type AptitudeSection, type InstrumentId } from './catalog';
 import { aptitudeItems, interestContent, personalityContent, ppsContent, riasecContent, valuesContent } from './content';
 import type {
   Answers,
@@ -18,7 +17,7 @@ import type {
  * Bump when scoring logic or keys change, so stored results can be traced
  * back to the rules that produced them.
  */
-export const SCORING_VERSION = '2026.12.3';
+export const SCORING_VERSION = '2026.12.4';
 
 export function scoreInterest(answers: Answers): InterestResult {
   const { factors, items } = interestContent;
@@ -149,28 +148,37 @@ export function scoreValues(answers: Answers): ValuesResult {
   };
 }
 
-export function aptitudeLevel(subtest: AptitudeSubtest, correct: number): string {
-  return aptitudeBand(subtest, correct);
-}
+/** Same/Different items of Perceptual Speed, scored right minus wrong so blind guessing doesn't pay. */
+const RIGHT_MINUS_WRONG = (id: number) => id >= 1 && id <= 16;
 
-export function scoreAptitude(subtest: AptitudeSubtest, answers: Answers): AptitudeResult {
-  const items = aptitudeItems(subtest);
+export function scoreAptitude(section: AptitudeSection, answers: Answers): AptitudeResult {
+  const items = aptitudeItems(section);
   let correct = 0;
   let answered = 0;
+  let right = 0;
+  let wrong = 0;
+  let points = 0;
   const breakdown = items.map((item) => {
     const given = answers[String(item.id)] ?? null;
-    if (given) answered++;
     const isCorrect = given === item.answer;
+    if (given) answered++;
     if (isCorrect) correct++;
+    if (RIGHT_MINUS_WRONG(item.id)) {
+      if (isCorrect) right++;
+      else if (given) wrong++;
+    } else if (isCorrect) {
+      points++;
+    }
     return { id: item.id, given, correct: item.answer, isCorrect };
   });
   return {
     kind: 'aptitude',
-    subtest,
+    section,
     answered,
     total: items.length,
     correct,
-    level: aptitudeLevel(subtest, correct),
+    score: Math.max(0, right - wrong) + points,
+    max: items.length,
     items: breakdown,
   };
 }
@@ -195,7 +203,7 @@ export function scoreAttempt(instrument: InstrumentId, answers: Answers): Scored
       result = scoreValues(answers);
       break;
     case 'aptitude':
-      result = scoreAptitude(meta.subtest!, answers);
+      result = scoreAptitude(meta.section!, answers);
       break;
   }
   return { instrument, result, scoringVersion: SCORING_VERSION };

@@ -3,22 +3,33 @@
  * Item content and answer keys live in ./content and are server-only.
  */
 
+/**
+ * Every test, in the order students must take them: a room's tests unlock one after
+ * another in this order. The Career Clarity Plus battery comes first (Aptitude, then
+ * RIASEC-60, then PPS-105), as its administration rules require.
+ */
 export const INSTRUMENT_IDS = [
-  'interest',
+  'apt_perceptual',
+  'apt_numerical',
+  'apt_verbal',
+  'apt_spatial',
+  'apt_abstract',
   'riasec',
-  'personality',
   'pps',
+  'interest',
+  'personality',
   'values',
-  'aptitude_verbal',
-  'aptitude_numerical',
-  'aptitude_abstract',
-  'aptitude_spatial',
-  'aptitude_mechanical',
 ] as const;
 
 export type InstrumentId = (typeof INSTRUMENT_IDS)[number];
 export type InstrumentFamily = 'interest' | 'riasec' | 'personality' | 'pps' | 'values' | 'aptitude';
-export type AptitudeSubtest = 'verbal' | 'numerical' | 'abstract' | 'spatial' | 'mechanical';
+/** The five timed sections of the Career Clarity Plus Aptitude Test. */
+export type AptitudeSection = 'perceptual' | 'numerical' | 'verbal' | 'spatial' | 'abstract';
+
+export const APTITUDE_IDS = INSTRUMENT_IDS.filter((id) => id.startsWith('apt_'));
+
+/** Tests that can't be submitted until every question is answered. */
+export const MANDATORY: ReadonlySet<InstrumentId> = new Set(['riasec', 'pps']);
 
 export interface InstrumentMeta {
   id: InstrumentId;
@@ -32,7 +43,9 @@ export interface InstrumentMeta {
   timeLimitMinutes: number | null;
   /** Typical completion time shown to students for untimed instruments. */
   typicalMinutes: number;
-  subtest?: AptitudeSubtest;
+  /** Aptitude section, and its number (1-5) in the test. */
+  section?: AptitudeSection;
+  sectionNumber?: number;
 }
 
 export const CATALOG: Record<InstrumentId, InstrumentMeta> = {
@@ -96,69 +109,77 @@ export const CATALOG: Record<InstrumentId, InstrumentMeta> = {
     timeLimitMinutes: null,
     typicalMinutes: 10,
   },
-  aptitude_verbal: {
-    id: 'aptitude_verbal',
+  apt_perceptual: {
+    id: 'apt_perceptual',
     family: 'aptitude',
-    subtest: 'verbal',
-    title: 'Verbal Reasoning',
-    source: 'Differential Aptitude Tests (DAT)',
-    summary: 'Word analogies: how well you see relationships between ideas expressed in words.',
-    instructions:
-      'Each sentence has a word missing at the start and at the end. Pick the pair of words that completes it best.',
-    itemCount: 20,
-    timeLimitMinutes: 15,
-    typicalMinutes: 15,
+    section: 'perceptual',
+    sectionNumber: 1,
+    title: 'Aptitude 1: Perceptual Speed',
+    source: 'Career Clarity Plus Aptitude Test',
+    summary: 'Spotting small differences in names, numbers and codes quickly and accurately.',
+    instructions: 'Read the directions and examples, then start the section. The timer starts only when you press Start section.',
+    itemCount: 17,
+    timeLimitMinutes: 4,
+    typicalMinutes: 4,
   },
-  aptitude_numerical: {
-    id: 'aptitude_numerical',
+  apt_numerical: {
+    id: 'apt_numerical',
     family: 'aptitude',
-    subtest: 'numerical',
-    title: 'Numerical Reasoning',
-    source: 'Differential Aptitude Tests (DAT)',
-    summary: 'Arithmetic and number reasoning without a calculator.',
-    instructions:
-      'Work out each problem on scratch paper and pick the correct answer. If the right answer is not listed, pick “None of these”.',
-    itemCount: 20,
-    timeLimitMinutes: 20,
-    typicalMinutes: 20,
+    section: 'numerical',
+    sectionNumber: 2,
+    title: 'Aptitude 2: Numerical Ability',
+    source: 'Career Clarity Plus Aptitude Test',
+    summary: 'Fast arithmetic and everyday maths word problems, without a calculator.',
+    instructions: 'Read the directions and examples, then start the section. The timer starts only when you press Start section.',
+    itemCount: 12,
+    timeLimitMinutes: 7.5,
+    typicalMinutes: 7.5,
   },
-  aptitude_abstract: {
-    id: 'aptitude_abstract',
+  apt_verbal: {
+    id: 'apt_verbal',
     family: 'aptitude',
-    subtest: 'abstract',
-    title: 'Abstract Reasoning',
-    source: 'Differential Aptitude Tests (DAT)',
-    summary: 'Spotting the rule in a sequence of figures.',
-    instructions: 'Study the four problem figures. Pick the answer figure that comes next in the series.',
-    itemCount: 20,
-    timeLimitMinutes: 15,
-    typicalMinutes: 15,
+    section: 'verbal',
+    sectionNumber: 3,
+    title: 'Aptitude 3: Verbal Ability',
+    source: 'Career Clarity Plus Aptitude Test',
+    summary: 'Vocabulary, reading and grammar.',
+    instructions: 'Read the directions and examples, then start the section. The timer starts only when you press Start section.',
+    itemCount: 12,
+    timeLimitMinutes: 8,
+    typicalMinutes: 8,
   },
-  aptitude_spatial: {
-    id: 'aptitude_spatial',
+  apt_spatial: {
+    id: 'apt_spatial',
     family: 'aptitude',
-    subtest: 'spatial',
-    title: 'Spatial Relations',
-    source: 'Differential Aptitude Tests (DAT)',
-    summary: 'Imagining how a flat pattern folds into a 3D shape.',
-    instructions: 'Look at the flat pattern. Pick the shape that can be made by folding it.',
-    itemCount: 25,
-    timeLimitMinutes: 15,
-    typicalMinutes: 15,
+    section: 'spatial',
+    sectionNumber: 4,
+    title: 'Aptitude 4: Spatial Ability',
+    source: 'Career Clarity Plus Aptitude Test',
+    summary: 'Picturing folded shapes, rotations, views from above, maps and directions.',
+    instructions: 'Read the directions and examples, then start the section. The timer starts only when you press Start section.',
+    itemCount: 12,
+    timeLimitMinutes: 6.5,
+    typicalMinutes: 6.5,
   },
-  aptitude_mechanical: {
-    id: 'aptitude_mechanical',
+  apt_abstract: {
+    id: 'apt_abstract',
     family: 'aptitude',
-    subtest: 'mechanical',
-    title: 'Mechanical Reasoning',
-    source: 'Differential Aptitude Tests (DAT)',
-    summary: 'Everyday physics: gears, levers, pulleys, balance and motion.',
-    instructions: 'Read each question, study the drawing, and pick the best answer.',
-    itemCount: 30,
-    timeLimitMinutes: 20,
-    typicalMinutes: 20,
+    section: 'abstract',
+    sectionNumber: 5,
+    title: 'Aptitude 5: Abstract Reasoning',
+    source: 'Career Clarity Plus Aptitude Test',
+    summary: 'Logic, number and letter patterns, ordering by rules, and re-sorting by new rules.',
+    instructions: 'Read the directions and examples, then start the section. The timer starts only when you press Start section.',
+    itemCount: 18,
+    timeLimitMinutes: 10.5,
+    typicalMinutes: 10.5,
   },
 };
+
+/** A room's tests in the order students take them (catalog order), dropping ids no longer in the catalog. */
+export function orderedInstruments(ids: readonly string[]): InstrumentId[] {
+  return INSTRUMENT_IDS.filter((id) => ids.includes(id));
+}
 
 export function isInstrumentId(value: string): value is InstrumentId {
   return (INSTRUMENT_IDS as readonly string[]).includes(value);

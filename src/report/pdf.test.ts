@@ -4,7 +4,7 @@ import { layoutReport, reportFileName } from './pdf';
 
 const input: ReportInput = {
   student: { name: 'Asha Rao', age: 15, gender: 'Female', className: '10', testedOn: '2026-12-10' },
-  aptitude: { verbal: 17, numerical: 19, abstract: 10, mechanical: 6, spatial: 22 },
+  aptitude: { perceptual: 12, numerical: 9, verbal: 10, spatial: 6, abstract: 14 },
   interest: { A: 21, B: 32, C: 34, D: 12, E: 21, F: 15, G: 23 },
   personality: {
     scores: { ACH: 28, DEF: 20, ORD: 14, EXH: 8, AUT: 21, AFF: 7, INT: 25, SUC: 0, DOM: 15, ABA: 6, NUR: 12, CHG: 13, END: 16, HET: 9, AGG: 2 },
@@ -28,10 +28,10 @@ async function checkLayout(r: ReturnType<typeof buildReport>) {
 }
 
 describe('report PDF', () => {
-  it('lays out the sample report with a cover and four sections', async () => {
+  it('lays out the sample report with a cover and three sections', async () => {
     const r = buildReport(input);
-    expect(r.sections).toHaveLength(4);
-    expect(await checkLayout(r)).toBe(11);
+    expect(r.sections.map((s) => s.id)).toEqual(['aptitude', 'interest', 'personality']);
+    await checkLayout(r);
   }, 30_000);
 
   it('adds the Career Interest Schedule and Personal Preference Schedule sections', async () => {
@@ -40,7 +40,7 @@ describe('report PDF', () => {
       riasec: { R: 18, I: 36, A: 29, S: 12, E: 25, C: 8 },
       pps: { ACH: 13, DEF: 7, ORD: 9, EXH: 4, AUT: 10, AFF: 3, INT: 11, SUC: 2, DOM: 8, ABA: 6, NUR: 7, CHG: 5, END: 9, HET: 1, ASS: 10 },
     });
-    expect(r.sections.map((s) => s.id)).toEqual(['aptitude', 'interest', 'riasec', 'personality', 'pps', 'stream']);
+    expect(r.sections.map((s) => s.id)).toEqual(['aptitude', 'interest', 'riasec', 'personality', 'pps']);
     await checkLayout(r);
   }, 30_000);
 
@@ -50,15 +50,9 @@ describe('report PDF', () => {
     await checkLayout(r);
   }, 30_000);
 
-  it('renders a partial report and a no-fit stream page', async () => {
+  it('renders a partial report', async () => {
     await checkLayout(buildReport({ ...input, personality: null }));
-    const weak = buildReport({
-      ...input,
-      aptitude: { verbal: 1, numerical: 1, abstract: 1, mechanical: 1, spatial: 1 },
-      interest: { A: 5, B: 0, C: 0, D: 0, E: 0, F: 0, G: 4 },
-    });
-    expect(weak.stream?.status).toBe('NO CLEAR FIT');
-    await checkLayout(weak);
+    await checkLayout(buildReport({ ...input, aptitude: { perceptual: 0 } }));
   }, 30_000);
 
   it('names the file after the student', () => {

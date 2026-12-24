@@ -18,7 +18,7 @@ export async function joinRoomAction(_prev: FormState, form: FormData): Promise<
   const parsed = joinSchema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return fieldErrors(parsed.error, form);
   const values = echo(form);
-  const { name, className, age, gender } = parsed.data;
+  const { name, className, age, gender, stream } = parsed.data;
   const rollNo = normalizeRollNo(parsed.data.rollNo);
 
   const room = await db.room.findUnique({ where: { code: normalizeRoomCode(parsed.data.code) } });
@@ -36,13 +36,13 @@ export async function joinRoomAction(_prev: FormState, form: FormData): Promise<
       };
     }
     participantId = existing.id; // Same student on a new device or after clearing cookies: resume.
-    await db.participant.update({ where: { id: existing.id }, data: { className, age, gender } });
+    await db.participant.update({ where: { id: existing.id }, data: { className, age, gender, stream } });
   } else {
     if (room.capacity) {
       const count = await db.participant.count({ where: { roomId: room.id } });
       if (count >= room.capacity) return { values, error: 'This room is full. Ask your counsellor for help.' };
     }
-    const created = await db.participant.create({ data: { roomId: room.id, name, rollNo, className, age, gender } });
+    const created = await db.participant.create({ data: { roomId: room.id, name, rollNo, className, age, gender, stream } });
     participantId = created.id;
   }
 

@@ -28,6 +28,7 @@ export function Runner({
   items,
   initialAnswers,
   deadline,
+  mandatory = false,
 }: {
   attemptId: string;
   family: InstrumentFamily;
@@ -36,6 +37,8 @@ export function Runner({
   items: PublicItem[];
   initialAnswers: Answers;
   deadline: string | null;
+  /** Every question must be answered before the test can be submitted. */
+  mandatory?: boolean;
 }) {
   const backupKey = `cc-attempt-${attemptId}`;
   const [answers, setAnswers] = useState<Answers>(initialAnswers);
@@ -43,7 +46,9 @@ export function Runner({
     const firstOpen = items.findIndex((it) => !initialAnswers[String(it.id)]);
     return firstOpen === -1 ? 0 : firstOpen;
   });
-  const [showIntro, setShowIntro] = useState(Object.keys(initialAnswers).length === 0);
+  // Timed sections showed their directions before the timer started, so they skip this.
+  const [showIntro, setShowIntro] = useState(!deadline && Object.keys(initialAnswers).length === 0);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [showMap, setShowMap] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [saveState, setSaveState] = useState<SaveState>('idle');
@@ -138,9 +143,17 @@ export function Runner({
   const submit = useCallback(() => {
     if (submittingRef.current) return;
     submittingRef.current = true;
+    setSubmitError(null);
     startSubmit(async () => {
+      const result = await submitTestAction(attemptId, answersRef.current);
+      // Only reached when the server refused (e.g. unanswered questions); success redirects.
+      if (result?.error) {
+        submittingRef.current = false;
+        setSubmitError(result.error);
+        setConfirming(true);
+        return;
+      }
       localStorage.removeItem(backupKey);
-      await submitTestAction(attemptId, answersRef.current);
     });
   }, [attemptId, backupKey]);
 
@@ -163,10 +176,10 @@ export function Runner({
       if (e.key === 'ArrowRight') setIndex((i) => Math.min(i + 1, items.length - 1));
       else if (e.key === 'ArrowLeft') setIndex((i) => Math.max(i - 1, 0));
       else if (item) {
-        // The 0–4 rating scale is chosen with the matching digit; other tests use 1–5 or A–E.
+        // The 0–4 rating scale is chosen with the matching digit, Same/Different with S or D; other tests use 1–5 or A–E.
         const n =
-          family === 'riasec'
-            ? item.options.findIndex((o) => o.key === e.key)
+          family === 'riasec' || isSameDifferent(item)
+            ? item.options.findIndex((o) => o.key === e.key.toUpperCase())
             : /^[1-9]$/.test(e.key)
               ? Number(e.key) - 1
               : 'abcde'.indexOf(e.key.toLowerCase());
@@ -181,6 +194,8 @@ export function Runner({
   if (!item) return null;
   const selected = answers[String(item.id)];
   const isLast = index === items.length - 1;
+  const firstUnanswered = items.findIndex((it) => !answers[String(it.id)]);
+  const blocked = mandatory && unanswered > 0;
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -234,6 +249,7 @@ export function Runner({
             <li>• Choosing an answer takes you to the next question. Use Back to change an answer.</li>
             <li>• Your answers save automatically. You can close this page and come back.</li>
             {deadline && <li>• The timer keeps running even if you leave.</li>}
+            {mandatory && <li>• Every question must be answered before you can submit.</li>}
             <li className="hidden sm:list-item">• Keyboard: press {family === 'riasec' ? '0–4' : '1–5'} to choose, ← → to move.</li>
           </ul>
           <Button size="lg" className="mt-6 w-full" onClick={() => setShowIntro(false)}>
@@ -272,7 +288,13 @@ export function Runner({
 
       {confirming && (
         <Dialog title="Submit this test?" onClose={() => !submitting && setConfirming(false)}>
-          {unanswered > 0 ? (
+          {submitError && <p className="mb-3 text-[15px] font-medium text-danger">{submitError}</p>}
+          {blocked ? (
+            <p className="text-[15px] text-ink-soft">
+              Every question needs an answer before you can submit. <b className="text-warn">{unanswered} still to answer</b>: they are grey in the
+              question map.
+            </p>
+          ) : unanswered > 0 ? (
             <p className="text-[15px] text-ink-soft">
               You have <b className="text-warn">{unanswered} unanswered</b> {unanswered === 1 ? 'question' : 'questions'}. You can’t change
               answers after submitting.
@@ -284,9 +306,21 @@ export function Runner({
             <Button variant="secondary" onClick={() => setConfirming(false)} disabled={submitting}>
               Keep working
             </Button>
-            <Button onClick={submit} disabled={submitting}>
-              {submitting && <Loader2 className="size-4 animate-spin" aria-hidden />} Submit
-            </Button>
+            {blocked ? (
+              <Button
+                onClick={() => {
+                  setConfirming(false);
+                  setSubmitError(null);
+                  setIndex(firstUnanswered);
+                }}
+              >
+                Go to first unanswered
+              </Button>
+            ) : (
+              <Button onClick={submit} disabled={submitting}>
+                {submitting && <Loader2 className="size-4 animate-spin" aria-hidden />} Submit
+              </Button>
+            )}
           </div>
         </Dialog>
       )}
@@ -306,6 +340,9 @@ function Question({
   onChoose: (key: string) => void;
 }) {
   const imageOptions = item.options.some((o) => o.image);
+  // Options of a diagram question are drawn in the diagram, so the buttons carry only their letter.
+  const letterOnly = item.options.every((o) => !o.text && !o.image);
+  const sameDifferent = isSameDifferent(item);
   const heading =
     family === 'interest'
       ? 'Which would you rather do?'
@@ -319,27 +356,32 @@ function Question({
     <fieldset key={item.id} className="animate-[fadein_.12s_ease-out]">
       <legend className="mb-6 w-full">
         {heading && <span className="block text-sm font-medium text-muted">{heading}</span>}
-        {item.prompt && <span className="mt-1 block text-xl font-semibold leading-snug tracking-tight sm:text-2xl"><MathText text={item.prompt} /></span>}
+        {item.prompt && (
+          // pre-wrap: some prompts run over several lines, and in Same/Different items spacing can be the difference.
+          <span className="mt-1 block whitespace-pre-wrap text-xl font-semibold leading-snug tracking-tight sm:text-2xl">
+            <MathText text={item.prompt} />
+          </span>
+        )}
         {item.detail && <span className="mt-1.5 block text-[15px] text-muted">{item.detail}</span>}
       </legend>
 
       {item.image && (
         <div className="mb-6 overflow-hidden rounded-xl border border-line bg-white p-3">
-          <Image src={item.image} alt="Question figure" width={900} height={400} className="mx-auto h-auto max-h-[42vh] w-auto object-contain" unoptimized />
+          <Image src={item.image} alt="Question figure" width={1260} height={405} className="mx-auto h-auto max-h-[50vh] w-full object-contain" unoptimized />
         </div>
       )}
 
-      <div className={cx('grid gap-3', imageOptions ? 'grid-cols-2 sm:grid-cols-5' : family === 'values' ? 'sm:grid-cols-3' : family === 'riasec' ? 'sm:grid-cols-5' : '')}>
+      <div className={cx('grid gap-3', imageOptions ? 'grid-cols-2 sm:grid-cols-5' : letterOnly ? 'grid-cols-4' : sameDifferent ? 'grid-cols-2' : family === 'values' ? 'sm:grid-cols-3' : family === 'riasec' ? 'sm:grid-cols-5' : '')}>
         {item.options.map((o, i) => {
           const active = selected === o.key;
-          // Options may be shuffled, so label them by position, not by their stored key.
-          const label = family === 'values' ? String(i + 1) : family === 'riasec' ? o.key : 'ABCDEFGH'[i];
+          // Label by position, not by the stored key: a flipped PPS pair shows booklet B as option A.
+          const label = family === 'values' ? String(i + 1) : family === 'riasec' || sameDifferent ? o.key : 'ABCDEFGH'[i];
           return (
             <label
               key={o.key}
               className={cx(
                 'group relative flex cursor-pointer gap-3.5 rounded-xl border bg-surface p-4 transition-all sm:p-5',
-                imageOptions && 'flex-col items-center p-3',
+                (imageOptions || letterOnly) && 'flex-col items-center p-3',
                 active ? 'border-navy ring-2 ring-navy/15 shadow-sm' : 'border-line-strong hover:border-ink-soft hover:bg-subtle/50',
               )}
             >
@@ -355,6 +397,8 @@ function Question({
               </span>
               {o.image ? (
                 <Image src={o.image} alt={`Option ${label}`} width={160} height={160} className="h-auto max-h-28 w-auto object-contain" unoptimized />
+              ) : letterOnly ? (
+                <span className="sr-only">Option {label}</span>
               ) : (
                 <span className="self-center text-[15px] leading-relaxed sm:text-base"><MathText text={o.text ?? ''} /></span>
               )}
@@ -364,6 +408,11 @@ function Question({
       </div>
     </fieldset>
   );
+}
+
+/** Perceptual Speed items 1–16: answered S (Same) or D (Different). */
+function isSameDifferent(item: PublicItem): boolean {
+  return item.options.map((o) => o.key).join('') === 'SD';
 }
 
 function SaveIndicator({ state }: { state: SaveState }) {

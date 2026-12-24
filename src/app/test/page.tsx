@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import { CheckCircle2, Clock, ListChecks, LogOut, Timer } from 'lucide-react';
-import { CATALOG, isInstrumentId } from '@/instruments/catalog';
+import { CheckCircle2, Clock, ListChecks, Lock, LogOut, Timer } from 'lucide-react';
+import { APTITUDE_IDS, CATALOG, orderedInstruments } from '@/instruments/catalog';
 import { getAttempts, requireParticipant } from '@/server/auth/student';
 import { finalizeIfExpired, isRoomAcceptingWork } from '@/server/attempts';
 import { Alert, Badge, ButtonLink, Card, Logo, Meter } from '@/components/ui';
@@ -16,7 +16,12 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
   const { room } = participant;
   const attempts = await Promise.all((await getAttempts(participant.id)).map(finalizeIfExpired));
   const byInstrument = new Map(attempts.map((a) => [a.instrument, a]));
-  const instruments = room.instruments.filter(isInstrumentId);
+  const instruments = orderedInstruments(room.instruments);
+  const isDone = (id: string) => byInstrument.get(id)?.status === 'SUBMITTED';
+  // Tests unlock in order: the first one not yet submitted is the only one that can be started.
+  const next = instruments.find((id) => !isDone(id));
+  const aptitude = instruments.filter((id) => APTITUDE_IDS.includes(id));
+  const breakTime = aptitude.length > 0 && aptitude.every(isDone) && !!next && !aptitude.includes(next) && !byInstrument.has(next);
   const done = instruments.filter((id) => byInstrument.get(id)?.status === 'SUBMITTED').length;
   const open = isRoomAcceptingWork(room);
 
@@ -44,6 +49,9 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
         <div className="mt-6 space-y-3">
           {submitted && <Alert tone="success">Test submitted. Your answers are saved with your counsellor.</Alert>}
           {error && <Alert>{error}</Alert>}
+          {breakTime && (
+            <Alert tone="success">Aptitude Test finished. Take a short break of 5–10 minutes before you start the next test.</Alert>
+          )}
           {!open && <Alert tone="warn">This room is closed for new tests. You can still finish a test you’ve already started.</Alert>}
         </div>
 
@@ -68,6 +76,7 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
             const meta = CATALOG[id];
             const attempt = byInstrument.get(id);
             const status = attempt?.status ?? 'NEW';
+            const locked = status === 'NEW' && id !== next;
             return (
               <li key={id}>
                 <Card className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
@@ -79,6 +88,12 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
                       <h2 className="font-semibold">{meta.title}</h2>
                       {status === 'IN_PROGRESS' && <Badge tone="warn">In progress</Badge>}
                       {status === 'SUBMITTED' && <Badge tone="success">Submitted</Badge>}
+                      {locked && (
+                        <Badge>
+                          <Lock className="mr-1 inline size-3 align-[-1px]" aria-hidden />
+                          Locked
+                        </Badge>
+                      )}
                     </div>
                     <p className="mt-1 text-sm text-muted">{meta.summary}</p>
                     <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
@@ -98,12 +113,14 @@ export default async function StudentHome({ searchParams }: { searchParams: Prom
                   </div>
                   <div className="shrink-0">
                     {status === 'IN_PROGRESS' && <ButtonLink href={`/test/${id}`}>Resume</ButtonLink>}
-                    {status === 'NEW' && open && (
+                    {status === 'NEW' && open && !locked && meta.timeLimitMinutes && (
+                      // Timed sections open on their directions; the timer starts from there.
+                      <ButtonLink href={`/test/${id}`}>Start</ButtonLink>
+                    )}
+                    {status === 'NEW' && open && !locked && !meta.timeLimitMinutes && (
                       <form action={startTestAction}>
                         <input type="hidden" name="instrument" value={id} />
-                        <SubmitButton variant={index === 0 || done > 0 ? 'primary' : 'secondary'} pendingText="Starting…">
-                          Start
-                        </SubmitButton>
+                        <SubmitButton pendingText="Starting…">Start</SubmitButton>
                       </form>
                     )}
                   </div>

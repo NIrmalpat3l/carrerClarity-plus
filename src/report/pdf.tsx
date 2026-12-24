@@ -215,7 +215,7 @@ function ScoreTable({ section }: { section: Section }) {
 }
 
 const TABLE_NOTES: Record<Section['id'], string> = {
-  aptitude: 'Score = correct answers out of the number of questions; the bar shows the percentage correct. Bands follow the Career Clarity+ scoring table for each test.',
+  aptitude: 'Score = points out of the most possible; the bar shows the percentage. Perceptual Speed counts right minus wrong on the Same/Different items (never below 0), plus the figure item. Bands will follow once the norm study is complete.',
   interest: 'Score = number of times the area was chosen, out of 48. Equal scores share a preference.',
   personality: 'Score = number of times the style was chosen, out of 28. Bands show how strongly a style shows up; no band is good or bad.',
   riasec: 'Score = sum of the 0–4 ratings for the ten activities of each type, out of 40 (multiply by 2.5 for a percentage). The three highest make the Holland code.',
@@ -312,9 +312,11 @@ function SectionPage({ report, section, n, marks }: { report: Report; section: S
         </View>
       </View>
 
-      <Text style={s.h2} minPresenceAhead={90}>
-        {n}.3 {DETAIL_HEADINGS[section.id]}
-      </Text>
+      {(section.cards.length > 0 || section.message) && (
+        <Text style={s.h2} minPresenceAhead={90}>
+          {n}.3 {DETAIL_HEADINGS[section.id]}
+        </Text>
+      )}
       {section.message && <Text style={{ marginBottom: 6 }}>{section.message}</Text>}
       {section.cards.slice(0, -1).map((card, i) => (
         <Detail key={card.title} card={card} section={section} index={i} number={`${n}.3.${i + 1}`} />
@@ -362,7 +364,7 @@ function DetailsTable({ report }: { report: Report }) {
 }
 
 const CONTENTS_HINT: Record<Section['id'], string> = {
-  aptitude: 'Differential Aptitude Tests: what you can do well',
+  aptitude: 'Career Clarity Plus Aptitude Test: what you can do well',
   interest: 'Interest Record: what you enjoy',
   personality: 'Edwards Personal Preference Schedule: how you like to work',
   riasec: 'Career Interest Schedule: your Holland code',

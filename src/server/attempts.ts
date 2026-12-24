@@ -1,5 +1,5 @@
 import 'server-only';
-import { getMeta, type InstrumentId } from '@/instruments/catalog';
+import { MANDATORY, getMeta, orderedInstruments, type InstrumentId } from '@/instruments/catalog';
 import { getValidAnswerKeys } from '@/instruments/content';
 import { scoreAttempt } from '@/instruments/scoring';
 import type { Answers } from '@/instruments/types';
@@ -61,6 +61,17 @@ export async function startOrResumeAttempt(participantId: string, room: Room, in
 
   if (!isRoomAcceptingWork(room)) throw new AttemptError('This room is closed. Ask your counsellor to reopen it.');
 
+  // Tests are taken in order: each one unlocks when every test before it is submitted.
+  const order = orderedInstruments(room.instruments);
+  const earlier = order.slice(0, order.indexOf(instrument));
+  if (earlier.length) {
+    const attempts = await Promise.all(
+      (await db.attempt.findMany({ where: { participantId, instrument: { in: earlier } } })).map(finalizeIfExpired),
+    );
+    const blocking = earlier.find((id) => !attempts.some((a) => a.instrument === id && a.status === 'SUBMITTED'));
+    if (blocking) throw new AttemptError(`Finish “${getMeta(blocking).title}” first.`);
+  }
+
   const limit = getMeta(instrument).timeLimitMinutes;
   try {
     return await db.attempt.create({
@@ -98,13 +109,29 @@ export async function saveAnswers(participantId: string, attemptId: string, raw:
   return { status: count ? 'saved' : 'closed' };
 }
 
-export async function submitAttempt(participantId: string, attemptId: string, raw: unknown): Promise<void> {
+/** Submits the attempt and returns its instrument. */
+export async function submitAttempt(participantId: string, attemptId: string, raw: unknown): Promise<InstrumentId> {
   const attempt = await loadOwnAttempt(participantId, attemptId);
-  if (attempt.status !== 'IN_PROGRESS') return;
   const instrument = attempt.instrument as InstrumentId;
+  if (attempt.status !== 'IN_PROGRESS') return instrument;
   // After the deadline only what was saved in time counts.
-  const answers = isPastDeadline(attempt)
-    ? sanitizeAnswers(instrument, attempt.answers)
-    : sanitizeAnswers(instrument, raw);
+  const late = isPastDeadline(attempt);
+  const answers = late ? sanitizeAnswers(instrument, attempt.answers) : sanitizeAnswers(instrument, raw);
+  if (MANDATORY.has(instrument) && !late) {
+    const left = getValidAnswerKeys(instrument).size - Object.keys(answers).length;
+    if (left > 0) {
+      // Keep what they've done, but don't close the test.
+      await db.attempt.updateMany({ where: { id: attempt.id, status: 'IN_PROGRESS' }, data: { answers } });
+      throw new AttemptError(`Answer every question before submitting: ${left} still ${left === 1 ? 'needs' : 'need'} an answer.`);
+    }
+  }
   await finalize(attempt.id, instrument, answers);
+  return instrument;
+}
+
+/** True when every test in the participant's room is submitted. */
+export async function hasFinishedRoom(participantId: string, room: Pick<Room, 'instruments'>): Promise<boolean> {
+  const ids = orderedInstruments(room.instruments);
+  const done = await db.attempt.count({ where: { participantId, instrument: { in: ids }, status: 'SUBMITTED' } });
+  return ids.length > 0 && done === ids.length;
 }

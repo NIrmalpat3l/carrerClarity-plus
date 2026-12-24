@@ -8,12 +8,18 @@ Reads:
     docs/RIASEC/Career_Clarity_Plus_RIASEC60_Answer_Sheet_and_Key.docx
     docs/personality preference/Career_Clarity_Plus_Personal_Preference_Schedule-v5.docx
     docs/personality preference/Career_Clarity_Plus_PPS_Answer_Sheet_and_Key-v2.docx
+    docs/Career_Clarity_Plus_Shuffled_Config_raisec60_epps.json   (the fixed display order)
 
 Writes:
     src/instruments/content/riasec.json   (60 activities, rating scale, item -> scale key)
     src/instruments/content/pps.json      (105 pairs, option -> trait key)
     src/report/config/riasec.json         (interest levels, streams and career tracks, report wording)
     src/report/config/pps.json            (bands and report wording)
+
+Students see the items in the fixed order from the shuffled config (the same order for
+everyone). Answers are still stored by booklet item number and booklet A/B, so a PPS pair
+shown flipped (flip_ab) is stored in booklet terms. The config's texts and traits are
+checked against the booklets.
 
 The booklet and the answer key are checked against each other (item codes, the
 PPS hand-scoring matrix), so a typo in either stops the import.
@@ -64,6 +70,19 @@ def lines(path):
                 cells = [' '.join(''.join(n.text or '' for n in p.iter(qn('w:t'))) for p in tc.iter(qn('w:p'))).strip() for tc in tr.iter(qn('w:tc'))]
                 out.append(' | '.join(cells))
     return out
+
+
+SHUFFLED = 'Career_Clarity_Plus_Shuffled_Config_raisec60_epps.json'
+# The shuffled config calls Assertiveness 'AGG'; the PPS key calls it 'ASS'.
+CONFIG_TRAITS = {'AGG': 'ASS'}
+
+
+def norm(text):
+    return re.sub(r'\s+', ' ', text.replace('\u2019', "'")).strip()
+
+
+def shuffled():
+    return json.loads((DOCS / SHUFFLED).read_text(encoding='utf-8'))
 
 
 def write(path, data):
@@ -125,9 +144,20 @@ def riasec():
     if sorted(tracks) != sorted(by_code.values()):
         fail(f'streams table should list all six scales, found {sorted(tracks)}')
 
+    # Fixed display order: screen position -> booklet item.
+    order = sorted(shuffled()['riasec_60'], key=lambda e: e['display_order'])
+    if [e['display_order'] for e in order] != list(range(1, 61)) or sorted(e['master_num'] for e in order) != list(range(1, 61)):
+        fail('shuffled config: RIASEC display order must cover 1-60 once each')
+    by_id = {i['id']: i for i in items}
+    for e in order:
+        item = by_id[e['master_num']]
+        if e['master_id'] != f"Q{item['id']}" or norm(e['text']) != norm(item['text']) or e['category_code'] != item['scale'] or e['item_code'] != item['code']:
+            fail(f"shuffled config: RIASEC {e['master_id']} does not match booklet item {item['id']}")
+
     write(CONTENT / 'riasec.json', {
         'scales': [{'symbol': s, 'code': c, 'name': n} for s, c, n in RIASEC],
         'ratings': ratings,
+        'displayOrder': [e['master_num'] for e in order],
         'items': [{'id': i['id'], 'text': i['text'], 'scale': i['scale']} for i in items],
     })
 
@@ -234,8 +264,28 @@ def pps():
         if appearances != 14:
             fail(f'{t} appears in {appearances} pairs, expected 14')
 
+    # Fixed display order. A flipped pair shows booklet B as screen option A; the answer is still stored as booklet A/B.
+    order = sorted(shuffled()['epps_105'], key=lambda e: e['display_order'])
+    if [e['display_order'] for e in order] != list(range(1, 106)) or sorted(e['master_num'] for e in order) != list(range(1, 106)):
+        fail('shuffled config: PPS display order must cover 1-105 once each')
+    for e in order:
+        n = e['master_num']
+        screen = [e['display_a'], e['display_b']]
+        if [s['export_value_if_picked'] for s in screen] != (['B', 'A'] if e['flip_ab'] else ['A', 'B']):
+            fail(f"shuffled config: P{n} export values don't match flip_ab")
+        for s in screen:
+            side = s['export_value_if_picked']
+            trait = keyed[n][0 if side == 'A' else 1]
+            if norm(s['text']) != norm(pairs[n][side]) or CONFIG_TRAITS.get(s['trait_code'], s['trait_code']) != trait:
+                fail(f'shuffled config: P{n} option {side} does not match the booklet')
+    for t in PPS_TRAITS:
+        shown_first = sum(keyed[e['master_num']][1 if e['flip_ab'] else 0] == t for e in order)
+        if shown_first != 7:
+            fail(f'shuffled config: {t} is screen option A {shown_first} times, expected 7')
+
     write(CONTENT / 'pps.json', {
         'scales': [{'symbol': t, 'name': names[t]} for t in PPS_TRAITS],
+        'displayOrder': [{'id': e['master_num'], 'flip': e['flip_ab']} for e in order],
         'items': [
             {'id': n, 'options': [{'key': 'A', 'text': pairs[n]['A'], 'scale': keyed[n][0]}, {'key': 'B', 'text': pairs[n]['B'], 'scale': keyed[n][1]}]}
             for n in range(1, 106)

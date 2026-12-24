@@ -4,6 +4,7 @@ import { useActionState } from 'react';
 import { SubmitButton } from '@/components/client';
 import { Alert, Field, Input, inputClass } from '@/components/ui';
 import { GENDERS } from '@/lib/genders';
+import { STREAMS } from '@/lib/streams';
 import { joinRoomAction } from './actions';
 
 export function JoinForm({ code }: { code: string }) {
@@ -45,6 +46,16 @@ export function JoinForm({ code }: { code: string }) {
             </option>
             {GENDERS.map((g) => (
               <option key={g}>{g}</option>
+            ))}
+          </select>
+        </Field>
+        <Field label="Stream" error={err.stream} hint="Pick None if you haven't chosen a stream yet.">
+          <select name="stream" defaultValue={v.stream ?? ''} required aria-invalid={!!err.stream} className={inputClass}>
+            <option value="" disabled>
+              Choose
+            </option>
+            {STREAMS.map((x) => (
+              <option key={x}>{x}</option>
             ))}
           </select>
         </Field>

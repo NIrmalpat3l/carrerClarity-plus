@@ -2,7 +2,7 @@
 
 Counsellor-run career assessments. A counsellor creates a **room**, picks the assessments, and gets a **room code**. Students join from any device with the code plus their name and roll number. No student accounts are needed. Answers are saved as they go and scored on the server. The counsellor gets one combined PDF report per student: aptitude, interest and personality profiles, plus a stream recommendation for after Class 10.
 
-Assessments: Interest Record (R. P. Singh), EPPS personal preferences, the Career Clarity Plus Career Interest Schedule (RIASEC-60) and Personal Preference Schedule (PPS-105), Work Values, and five DAT aptitude subtests (verbal, numerical, abstract, spatial, mechanical).
+Assessments: the Career Clarity Plus battery (Aptitude Test in 5 timed sections, Career Interest Schedule RIASEC-60, Personal Preference Schedule PPS-105), plus Interest Record (R. P. Singh), EPPS personal preferences and Work Values. A counsellor can download each room's raw answers as an Excel file in the Career Clarity Plus 4-sheet export format.
 
 ## Stack
 
@@ -46,6 +46,7 @@ src/
     config/*.json       rules and wording, generated from the counsellor's workbooks
     build.ts            scores -> report model, including the stream engine (unit-tested)
     pdf.tsx             the A4 PDF (react-pdf); fonts and logo in assets/
+  export/room-export.ts the per-room 4-sheet Excel export
   server/               server-only domain logic
     auth/               counsellor sessions, student device sessions, tokens
     attempts.ts         start / autosave / submit, deadlines, expiry
@@ -64,7 +65,9 @@ prisma/schema.prisma    User, Session, Invite, Room, Participant, Attempt
 ### Rules the design depends on
 
 - **Answer keys never leave the server.** `getPublicItems()` is the only way items reach the browser, and a test asserts it never contains `answer`, `scale`, `factor` or `explanation`.
-- **Questions and options are shuffled per attempt** (`src/instruments/shuffle.ts`), seeded by the attempt id so a reload keeps the order and a retake gets a new one. Answers are stored by question id and option key, so scoring is unaffected. Options keep their order on rating scales (RIASEC, Work Values) and Mechanical Reasoning, whose options name the diagram's labels; "None of these" always stays last. Options are labelled by position on screen.
+- **Nothing is randomised.** RIASEC-60 and PPS-105 are shown in the fixed order from the Career Clarity Plus shuffled config (the same for every student); every other test is in booklet order. Answers are stored by booklet item number and booklet option, so a flipped PPS pair (booklet B shown as screen option A) is stored and exported in booklet A/B terms. Options are labelled by position on screen.
+- **Tests are taken in order** (`INSTRUMENT_IDS` in `catalog.ts`): Aptitude sections 1–5, RIASEC-60, PPS-105, then the older tests. Each unlocks when the one before it is submitted, so a finished aptitude section can't be reopened. A timed section shows its directions and examples first; its timer starts on **Start section**. RIASEC-60 and PPS-105 can't be submitted until every question is answered. After the last test in the room the student is signed out (`/done`), ready for the next student on a lab computer.
+- **Excel export** (`src/export/room-export.ts`, room page → Download Excel): `Student_Master`, `Aptitude_Raw` (Q1–Q71), `Interest_Raw` (Q1–Q60), `Personality_Raw` (P1–P105), headers exactly as in the template, one row per student sorted by roll number (= `Student_ID`). Only submitted tests are exported; unanswered items are truly blank cells.
 - **The server is the source of truth.** Rooms, answers, deadlines and scores all live in Postgres. The browser keeps a localStorage backup only to survive network drops.
 - **Time limits are enforced on the server.** A timed attempt is refused after its deadline plus 30 s of grace, and is automatically scored from its saved answers.
 - **Students are identified by roll number within a room.** Rejoining with the same name and roll number resumes, and signs out the old device. A different name with a taken roll number is refused.
@@ -73,11 +76,11 @@ prisma/schema.prisma    User, Session, Invite, Room, Participant, Attempt
 
 ## Scoring and the report
 
-The counsellor's Excel workbooks in `docs/` define the scoring, the report wording and the stream engine. `scripts/import-report-config.py` copies them into `src/report/config/` (`pip install openpyxl`, then `python scripts/import-report-config.py`). Rerun it whenever a workbook changes, then `npm test`. The RIASEC and PPS tests come from Word files instead: `python scripts/import-cc-tests.py` (`pip install python-docx`). Details and open items are in [src/instruments/SCORING-SOURCES.md](src/instruments/SCORING-SOURCES.md).
+The counsellor's Excel workbooks in `docs/` define the scoring, the report wording and the stream engine. `scripts/import-report-config.py` copies them into `src/report/config/` (`pip install openpyxl`, then `python scripts/import-report-config.py`). Rerun it whenever a workbook changes, then `npm test`. The Career Clarity Plus tests come from Word files instead: `python scripts/import-cc-tests.py` (RIASEC and PPS, with the fixed order from the shuffled config) and `python scripts/import-cc-aptitude.py` (`pip install python-docx`). Details and open items are in [src/instruments/SCORING-SOURCES.md](src/instruments/SCORING-SOURCES.md).
 
 - Reports are rebuilt from the stored answers each time they're opened, so rule changes reach every student.
 - A report is **held** when the personality consistency score is below 10/15. The counsellor still sees it, but the student can't open it, even if the room shows results to students.
-- The stream recommendation appears once a student has finished all five aptitude tests, the interest test and the personality test.
+- The aptitude page shows raw scores without bands, and the stream recommendation is switched off, until there are norms for the Career Clarity Plus Aptitude Test (see SCORING-SOURCES.md).
 - `node --import tsx scripts/render-sample-report.tsx out.pdf` renders a report from the sample scores, to check the layout.
 
 Bump `SCORING_VERSION` in `scoring.ts` whenever item keys change.

@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, CheckCircle2, Circle, CircleDashed, Lock, Unlock, Users } from 'lucide-react';
-import { CATALOG, isInstrumentId } from '@/instruments/catalog';
+import { ArrowLeft, CheckCircle2, Circle, CircleDashed, Download, Lock, Unlock, Users } from 'lucide-react';
+import { CATALOG, orderedInstruments } from '@/instruments/catalog';
 import { requireCounsellor } from '@/server/auth/counsellor';
 import { getOwnedRoom, getRoomWithProgress } from '@/server/rooms';
 import { baseUrl } from '@/server/base-url';
 import { isRoomAcceptingWork } from '@/server/attempts';
 import { formatRoomCode } from '@/lib/room-code';
-import { Alert, Badge, ButtonLink, Card, EmptyState, PageHeader } from '@/components/ui';
+import { Alert, Badge, ButtonLink, Card, EmptyState, PageHeader, buttonClass } from '@/components/ui';
 import { ConfirmSubmit, CopyButton, SubmitButton } from '@/components/client';
 import { AutoRefresh } from '@/components/auto-refresh';
 import { deleteRoomAction, setRoomStatusAction, setShowResultsAction } from '../actions';
@@ -21,7 +21,7 @@ export default async function RoomPage({ params, searchParams }: { params: Promi
   if (!(await getOwnedRoom(user, roomId))) notFound();
   const room = (await getRoomWithProgress(roomId))!;
 
-  const instruments = room.instruments.filter(isInstrumentId);
+  const instruments = orderedInstruments(room.instruments);
   const open = isRoomAcceptingWork(room);
   const code = formatRoomCode(room.code);
   const joinUrl = `${await baseUrl()}/join?code=${room.code}`;
@@ -91,6 +91,14 @@ export default async function RoomPage({ params, searchParams }: { params: Promi
           <div className="border-t border-line pt-5 text-sm text-muted">
             <p className="font-semibold text-ink">Assessments</p>
             <p className="mt-1">{instruments.map((id) => CATALOG[id].title).join(', ')}</p>
+            {room.school && <p className="mt-2">School: {room.school}</p>}
+          </div>
+          <div className="border-t border-line pt-5">
+            <p className="text-sm font-semibold">Export</p>
+            <p className="mt-1 text-sm text-muted">Raw answers for every student, in the Career Clarity Plus 4-sheet Excel format.</p>
+            <a href={`/counsellor/rooms/${room.id}/export.xlsx`} className={buttonClass('secondary', 'sm', 'mt-3')} download>
+              <Download className="size-4" aria-hidden /> Download Excel
+            </a>
           </div>
         </Card>
       </div>
@@ -119,7 +127,7 @@ export default async function RoomPage({ params, searchParams }: { params: Promi
                   <th className="px-3 py-3 font-semibold">Name</th>
                   {instruments.map((id) => (
                     <th key={id} className="px-2 py-3 text-center font-semibold" title={CATALOG[id].title}>
-                      {CATALOG[id].title.split(' ')[0]}
+                      {CATALOG[id].sectionNumber ? `Apt ${CATALOG[id].sectionNumber}` : CATALOG[id].title.split(' ')[0]}
                     </th>
                   ))}
                   <th className="px-5 py-3">

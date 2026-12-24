@@ -1,4 +1,4 @@
-import type { AptitudeSubtest, InstrumentId } from './catalog';
+import type { AptitudeSection, InstrumentId } from './catalog';
 
 /** Answers as stored on an Attempt: item id (as string) -> chosen option key. */
 export type Answers = Record<string, string>;
@@ -63,11 +63,16 @@ export interface ValuesResult {
 
 export interface AptitudeResult {
   kind: 'aptitude';
-  subtest: AptitudeSubtest;
+  section: AptitudeSection;
   answered: number;
   total: number;
   correct: number;
-  level: string;
+  /**
+   * Raw score. Perceptual Speed: max(0, right - wrong) on the Same/Different items (Q1-Q16)
+   * plus 1 for Q17. Every other section: the number of correct answers.
+   */
+  score: number;
+  max: number;
   /** Per-item breakdown — counsellor view only. */
   items: { id: number; given: string | null; correct: string; isCorrect: boolean }[];
 }
